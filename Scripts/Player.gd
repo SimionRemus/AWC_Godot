@@ -77,9 +77,11 @@ func _enter_tree():
 	set_multiplayer_authority(name.to_int())
 	
 func _ready():
-	print_debug(position)
+	#print_debug(position)
 	if not is_multiplayer_authority():
 		return
+	if not multiplayer.is_server():
+		request_spawn_point.rpc_id(1)
 	cam.current = is_multiplayer_authority()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	mouse_mode_captured=true
@@ -304,6 +306,17 @@ func spawnBullets(id,shoot):
 		shooting=Input.is_action_just_pressed("Shoot")&& aiming and not reloading
 		if shooting:
 			self.shoot_arrow()
+
+@rpc("any_peer","reliable")
+func request_spawn_point():
+	var asker=multiplayer.get_remote_sender_id()
+	var tf=get_node("/root/World").get_random_spawn_transform()
+	set_spawn.rpc_id(asker,tf)
+	
+@rpc("any_peer","reliable")
+func set_spawn(tf:Transform3D):
+	transform=tf
+	#print("spawned at ", tf.origin)
 
 func _on_timer_timeout():
 	if is_multiplayer_authority():

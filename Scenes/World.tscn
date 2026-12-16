@@ -154,7 +154,6 @@ material = SubResource("ShaderMaterial_slr3f")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Stage" unique_id=875933314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
-visible = false
 collision_layer = 255
 collision_mask = 255
 size = Vector3(50, 9.15448, 50)
@@ -162,7 +161,6 @@ material = SubResource("ShaderMaterial_iq080")
 
 [node name="CSGBox3D2" type="CSGBox3D" parent="Stage" unique_id=946685247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -21.3619)
-visible = false
 collision_layer = 255
 collision_mask = 255
 size = Vector3(50, 1, 20)
@@ -170,14 +168,15 @@ material = SubResource("StandardMaterial3D_r7sya")
 
 [node name="CSGBox3D3" type="CSGBox3D" parent="Stage" unique_id=215496415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0919, 0.781789, -19.0569)
-visible = false
 collision_layer = 255
 collision_mask = 255
 size = Vector3(20, 1, 20)
 material = SubResource("StandardMaterial3D_r7sya")
 
 [node name="Stage2" parent="." unique_id=476406491 instance=ExtResource("4_lb67m")]
+process_mode = 4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+visible = false
 
 [node name="UI" type="Control" parent="." unique_id=520944256]
 layout_mode = 3

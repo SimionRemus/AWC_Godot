@@ -11,12 +11,12 @@ var upnp_node:Node
 
 func _ready():
 	playerScene=preload("res://Scenes/player.tscn")
-	upnp=preload("res://Scenes/upnp.tscn")
-	upnp_node=upnp.instantiate()
-	get_tree().root.add_child.call_deferred(upnp_node)
-	await upnp_node.tree_entered
-	upnp_node.PORT=PORT
-	external_IP=upnp_node.external_ip
+	#upnp=preload("res://Scenes/upnp.tscn")
+	#upnp_node=upnp.instantiate()
+	#get_tree().root.add_child.call_deferred(upnp_node)
+	#await upnp_node.tree_entered
+	#upnp_node.PORT=PORT
+	#external_IP=upnp_node.external_ip
 #	print_debug(upnp_node.external_ip," on port ",PORT)
 
 func _on_host_game_pressed():
@@ -31,7 +31,7 @@ func _on_host_game_pressed():
 	## Setting up UPNP
 	
 
-func _on_join_game_pressed(ip="localhost"):
+func _on_join_game_pressed(ip="127.0.0.1"):
 	# print_debug(ip)
 	peer.create_client(str(ip),PORT)
 	multiplayer.multiplayer_peer=peer

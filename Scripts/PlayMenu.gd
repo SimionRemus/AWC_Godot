@@ -14,7 +14,10 @@ func _on_host_game_pressed():
 
 
 func _on_join_game_pressed():
-	NetworkManager._on_join_game_pressed(ip_to_join.text)
+	var current_ip=ip_to_join.text.strip_edges()
+	if current_ip=="":
+		current_ip="127.0.0.1"
+	NetworkManager._on_join_game_pressed(current_ip)
 	#to do: handle invalid IPs
 
 func _on_return_pressed():

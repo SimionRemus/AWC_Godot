@@ -1,16 +1,16 @@
 [gd_resource type="Environment" format=3 uid="uid://xwxsqngt4cnn"]
 
-[ext_resource type="Texture2D" uid="uid://dapwwki1pp3vb" path="res://_Assets/Sky_HDRI.exr" id="1_2ptn0"]
+[ext_resource type="Texture2D" uid="uid://dapwwki1pp3vb" path="res://_Assets/Sky_HDRI.exr" id="1_6j2d1"]
 
-[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_fniak"]
-panorama = ExtResource("1_2ptn0")
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_yc5ek"]
+panorama = ExtResource("1_6j2d1")
 
-[sub_resource type="Sky" id="Sky_2j8qv"]
-sky_material = SubResource("PanoramaSkyMaterial_fniak")
+[sub_resource type="Sky" id="Sky_6nmkn"]
+sky_material = SubResource("PanoramaSkyMaterial_yc5ek")
 
 [resource]
 background_mode = 2
-sky = SubResource("Sky_2j8qv")
+sky = SubResource("Sky_6nmkn")
 ambient_light_color = Color(1, 1, 0.764706, 1)
 tonemap_mode = 2
 tonemap_white = 5.0
