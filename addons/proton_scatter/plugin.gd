@@ -2,8 +2,6 @@
 extends EditorPlugin
 
 
-const ProtonScatter := preload("./src/scatter.gd")
-const ProtonScatterShape := preload("./src/scatter_shape.gd")
 const ModifierStackPlugin := preload("./src/stack/inspector_plugin/modifier_stack_plugin.gd")
 const ScatterGizmoPlugin := preload("./src/scatter_gizmo_plugin.gd")
 const ShapeGizmoPlugin := preload("./src/shapes/gizmos_plugin/shape_gizmo_plugin.gd")
@@ -11,6 +9,7 @@ const PathPanel := preload("./src/shapes/gizmos_plugin/components/path_panel.tsc
 const ScatterCachePlugin := preload("./src/cache/inspector_plugin/scatter_cache_plugin.gd")
 
 const GIZMO_SETTING := "addons/proton_scatter/always_show_gizmos"
+const MAX_PHYSICS_QUERIES_SETTING := "addons/proton_scatter/max_physics_queries_per_frame"
 
 var _modifier_stack_plugin := ModifierStackPlugin.new()
 var _scatter_gizmo_plugin := ScatterGizmoPlugin.new()
@@ -25,10 +24,8 @@ func _get_plugin_name():
 
 
 func _enter_tree():
-	if not ProjectSettings.has_setting(GIZMO_SETTING):
-		ProjectSettings.set_setting(GIZMO_SETTING, false)
-		ProjectSettings.set_initial_value(GIZMO_SETTING, false)
-		ProjectSettings.set_as_basic(GIZMO_SETTING, true)
+	_ensure_setting_exists(GIZMO_SETTING, true)
+	_ensure_setting_exists(MAX_PHYSICS_QUERIES_SETTING, 500)
 
 	add_inspector_plugin(_modifier_stack_plugin)
 	add_inspector_plugin(_scatter_cache_plugin)
@@ -45,31 +42,6 @@ func _enter_tree():
 	_shape_gizmo_plugin.set_path_gizmo_panel(_path_panel)
 	_shape_gizmo_plugin.set_editor_plugin(self)
 
-	add_custom_type(
-		"ProtonScatter",
-		"Node3D",
-		preload("./src/scatter.gd"),
-		preload("./icons/scatter.svg")
-	)
-	add_custom_type(
-		"ScatterItem",
-		"Node3D",
-		preload("./src/scatter_item.gd"),
-		preload("./icons/item.svg")
-	)
-	add_custom_type(
-		"ScatterShape",
-		"Node3D",
-		preload("./src/scatter_shape.gd"),
-		preload("./icons/shape.svg")
-	)
-	add_custom_type(
-		"ScatterCache",
-		"Node3D",
-		preload("./src/cache/scatter_cache.gd"),
-		preload("./icons/cache.svg")
-	)
-
 	var editor_selection = get_editor_interface().get_selection()
 	editor_selection.selection_changed.connect(_on_selection_changed)
 
@@ -77,10 +49,6 @@ func _enter_tree():
 
 
 func _exit_tree():
-	remove_custom_type("ProtonScatter")
-	remove_custom_type("ScatterItem")
-	remove_custom_type("ScatterShape")
-	remove_custom_type("ScatterCache")
 	remove_inspector_plugin(_modifier_stack_plugin)
 	remove_inspector_plugin(_scatter_cache_plugin)
 	remove_node_3d_gizmo_plugin(_shape_gizmo_plugin)
@@ -115,7 +83,17 @@ func _refresh_scatter_gizmos(nodes: Array[Node]) -> void:
 		if node is ProtonScatter:
 			node.update_gizmos()
 			for c in node.get_children():
-				c.update_gizmos()
+				if c is Node3D:
+					c.update_gizmos()
+
+
+func _ensure_setting_exists(setting: String, default_value) -> void:
+	if not ProjectSettings.has_setting(setting):
+		ProjectSettings.set_setting(setting, default_value)
+		ProjectSettings.set_initial_value(setting, default_value)
+
+		if ProjectSettings.has_method("set_as_basic"): # 4.0 backward compatibility
+			ProjectSettings.call("set_as_basic", setting, true)
 
 
 func _on_selection_changed() -> void:

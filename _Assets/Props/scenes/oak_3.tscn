@@ -91,13 +91,13 @@ data = PackedVector3Array(0.1749, 0, 0.2407, 0.3579, 1.1152, 0.148, 0.498, 1.091
 
 [node name="oak3" instance=ExtResource("1_61ue3")]
 
-[node name="Tree_0" parent="RootNode" index="0"]
+[node name="Tree_0" parent="." index="0"]
 mesh = SubResource("ArrayMesh_th8ow")
 
-[node name="Tree_1" parent="RootNode/Tree_0" index="0"]
+[node name="Tree_1" parent="Tree_0" index="0"]
 mesh = SubResource("ArrayMesh_4mrny")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="RootNode" index="1"]
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="1"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RootNode/StaticBody3D" index="0"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_u0bf4")

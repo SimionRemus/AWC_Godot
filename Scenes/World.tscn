@@ -1,22 +1,22 @@
-[gd_scene load_steps=29 format=3 uid="uid://b5bw37phe46ik"]
+[gd_scene format=3 uid="uid://b5bw37phe46ik"]
 
-[ext_resource type="Script" path="res://Scripts/World.gd" id="1_ux20h"]
+[ext_resource type="Script" uid="uid://b3oo1k70ijia5" path="res://Scripts/World.gd" id="1_ux20h"]
 [ext_resource type="Environment" uid="uid://xwxsqngt4cnn" path="res://_Assets/World.tres" id="2_ap2k5"]
-[ext_resource type="Shader" path="res://Shaders/GlobalScaleShader.gdshader" id="3_puoxg"]
+[ext_resource type="Shader" uid="uid://c8be8nner4tyl" path="res://Shaders/GlobalScaleShader.gdshader" id="3_puoxg"]
 [ext_resource type="PackedScene" uid="uid://ea8lrdk87m1" path="res://Scenes/Stage_1.tscn" id="4_lb67m"]
-[ext_resource type="Script" path="res://Scripts/FPS_Counter.gd" id="7_xel1g"]
+[ext_resource type="Script" uid="uid://dsvhf6r133uwk" path="res://Scripts/FPS_Counter.gd" id="7_xel1g"]
 [ext_resource type="Texture2D" uid="uid://dvqqflruxt06d" path="res://_Assets/Textures/kisspng-reticle.png" id="8_jwean"]
 [ext_resource type="AudioStream" uid="uid://ofc62kl6b3s7" path="res://audio/music/Be Forest - Florence_NOT COMMERCIAL USE.mp3" id="9_gxi3i"]
 [ext_resource type="Theme" uid="uid://bykobr3irqs7i" path="res://_Assets/UI/Theme_1.tres" id="10_nxyhw"]
 [ext_resource type="Texture2D" uid="uid://ds026xborfiv0" path="res://_Assets/UI/beautiful-shot-forest-with-tall-green-trees.jpg" id="13_1vofo"]
-[ext_resource type="Script" path="res://Scripts/OptionsMenu.gd" id="15_vxo4p"]
-[ext_resource type="Script" path="res://Scripts/PlayMenu.gd" id="15_xjmhj"]
+[ext_resource type="Script" uid="uid://bf7llsl7h5u83" path="res://Scripts/OptionsMenu.gd" id="15_vxo4p"]
+[ext_resource type="Script" uid="uid://tfye8lmmdejq" path="res://Scripts/PlayMenu.gd" id="15_xjmhj"]
 [ext_resource type="PackedScene" uid="uid://dfykhchivblic" path="res://Scenes/UI/sound_item.tscn" id="16_1f8sg"]
 [ext_resource type="PackedScene" uid="uid://d12uta6tgowkc" path="res://Scenes/UI/hotkey_rebind_item.tscn" id="16_6thak"]
-[ext_resource type="Script" path="res://Scripts/MainMenu.gd" id="16_r1qkm"]
+[ext_resource type="Script" uid="uid://bbmu8hmp018pv" path="res://Scripts/MainMenu.gd" id="16_r1qkm"]
 [ext_resource type="PackedScene" uid="uid://d4hgxuihgipq2" path="res://Scenes/UI/resolution_control.tscn" id="17_t8v0q"]
 [ext_resource type="PackedScene" uid="uid://7uyi7dxsm1s" path="res://Scenes/UI/window_mode_control.tscn" id="18_ycldp"]
-[ext_resource type="Script" path="res://Scripts/Environ_Options.gd" id="19_5abl2"]
+[ext_resource type="Script" uid="uid://dqvk4kkw05cs1" path="res://Scripts/Environ_Options.gd" id="19_5abl2"]
 
 [sub_resource type="Shader" id="Shader_7t750"]
 code = "shader_type fog;
@@ -54,15 +54,15 @@ use_hdr = true
 noise_type = 0
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_s5ljw"]
-seamless = true
 noise = SubResource("FastNoiseLite_6oqb3")
+seamless = true
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_slr3f"]
 shader = SubResource("Shader_7t750")
+shader_parameter/noise_tex = SubResource("NoiseTexture2D_s5ljw")
 shader_parameter/noise_scale = 0.05
 shader_parameter/flatness = 3.5
 shader_parameter/density = 0.05
-shader_parameter/noise_tex = SubResource("NoiseTexture2D_s5ljw")
 shader_parameter/grad_tex = SubResource("GradientTexture1D_llw0l")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iq080"]
@@ -113,25 +113,25 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tdpfx"]
 _data = {
-"MainScreenAnimation": SubResource("Animation_m7grl"),
-"RESET": SubResource("Animation_nxd5l")
+&"MainScreenAnimation": SubResource("Animation_m7grl"),
+&"RESET": SubResource("Animation_nxd5l")
 }
 
-[node name="World" type="Node3D"]
+[node name="World" type="Node3D" unique_id=1789709024]
 script = ExtResource("1_ux20h")
 
-[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
-_spawnable_scenes = PackedStringArray("res://Scenes/player.tscn")
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1428461900]
+_spawnable_scenes = PackedStringArray("uid://cob4ibqivgyq3")
 spawn_path = NodePath("..")
 spawn_limit = 8
 
-[node name="Environment" type="Node3D" parent="."]
+[node name="Environment" type="Node3D" parent="." unique_id=1116784225]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment" unique_id=349052334]
 unique_name_in_owner = true
 environment = ExtResource("2_ap2k5")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment"]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment" unique_id=431708363]
 unique_name_in_owner = true
 transform = Transform3D(-0.866024, -0.433016, 0.250001, 0, 0.499998, 0.866026, -0.500003, 0.749999, -0.43301, 0, 0, 0)
 light_color = Color(1, 1, 0.788235, 1)
@@ -144,14 +144,15 @@ shadow_reverse_cull_face = true
 shadow_opacity = 0.85
 directional_shadow_mode = 1
 
-[node name="FogVolume" type="FogVolume" parent="Environment"]
+[node name="FogVolume" type="FogVolume" parent="Environment" unique_id=688099081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+visible = false
 size = Vector3(120, 10, 120)
 material = SubResource("ShaderMaterial_slr3f")
 
-[node name="Stage" type="Node3D" parent="."]
+[node name="Stage" type="Node3D" parent="." unique_id=1164760997]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Stage"]
+[node name="CSGBox3D" type="CSGBox3D" parent="Stage" unique_id=875933314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
 visible = false
 collision_layer = 255
@@ -159,7 +160,7 @@ collision_mask = 255
 size = Vector3(50, 9.15448, 50)
 material = SubResource("ShaderMaterial_iq080")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Stage"]
+[node name="CSGBox3D2" type="CSGBox3D" parent="Stage" unique_id=946685247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -21.3619)
 visible = false
 collision_layer = 255
@@ -167,7 +168,7 @@ collision_mask = 255
 size = Vector3(50, 1, 20)
 material = SubResource("StandardMaterial3D_r7sya")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Stage"]
+[node name="CSGBox3D3" type="CSGBox3D" parent="Stage" unique_id=215496415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0919, 0.781789, -19.0569)
 visible = false
 collision_layer = 255
@@ -175,10 +176,10 @@ collision_mask = 255
 size = Vector3(20, 1, 20)
 material = SubResource("StandardMaterial3D_r7sya")
 
-[node name="Stage2" parent="." instance=ExtResource("4_lb67m")]
+[node name="Stage2" parent="." unique_id=476406491 instance=ExtResource("4_lb67m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
 
-[node name="UI" type="Control" parent="."]
+[node name="UI" type="Control" parent="." unique_id=520944256]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -189,10 +190,10 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("16_r1qkm")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+[node name="CanvasLayer" type="CanvasLayer" parent="UI" unique_id=931450250]
 follow_viewport_enabled = true
 
-[node name="MainMenu" type="Control" parent="UI/CanvasLayer"]
+[node name="MainMenu" type="Control" parent="UI/CanvasLayer" unique_id=295480500]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -201,7 +202,7 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_vertical = 4
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/MainMenu"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/MainMenu" unique_id=1271019117]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -209,34 +210,34 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/MainMenu/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/MainMenu/MarginContainer" unique_id=1099541002]
 layout_mode = 2
 size_flags_horizontal = 4
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer" unique_id=237818712]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
 text = "Archery Wars Clone"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Play_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer"]
+[node name="Play_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer" unique_id=2041659683]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Play"
 
-[node name="Options_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer"]
+[node name="Options_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer" unique_id=669230844]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Options"
 
-[node name="Quit_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer"]
+[node name="Quit_Button" type="Button" parent="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer" unique_id=668338727]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Quit"
 
-[node name="Background" type="TextureRect" parent="UI/CanvasLayer/MainMenu"]
+[node name="Background" type="TextureRect" parent="UI/CanvasLayer/MainMenu" unique_id=1845763786]
 modulate = Color(1, 1, 1, 0.501961)
 show_behind_parent = true
 layout_mode = 0
@@ -248,7 +249,7 @@ size_flags_vertical = 6
 mouse_filter = 2
 texture = ExtResource("13_1vofo")
 
-[node name="PlayMenu" type="Control" parent="UI/CanvasLayer"]
+[node name="PlayMenu" type="Control" parent="UI/CanvasLayer" unique_id=1966921620]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -258,7 +259,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("15_xjmhj")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/PlayMenu"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/PlayMenu" unique_id=814433912]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -266,12 +267,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer" unique_id=552668310]
 layout_mode = 2
 size_flags_horizontal = 4
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=49993818]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 32
@@ -279,38 +280,38 @@ text = "Play multiplayer"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=2060231167]
 layout_mode = 2
 
-[node name="HostGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="HostGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=121436163]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Host Game"
 
-[node name="External_IP" type="Label" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="External_IP" type="Label" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2129674087]
 layout_mode = 2
 text = "IP to join..."
 
-[node name="Join" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer"]
+[node name="Join" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=626973940]
 layout_mode = 2
 
-[node name="JoinGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join"]
+[node name="JoinGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join" unique_id=298267467]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Join Game"
 
-[node name="IP_to_join" type="LineEdit" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join"]
+[node name="IP_to_join" type="LineEdit" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join" unique_id=69647070]
 layout_mode = 2
 size_flags_horizontal = 3
 theme = ExtResource("10_nxyhw")
 placeholder_text = "IP"
 
-[node name="Return" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer"]
+[node name="Return" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=2071625871]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 text = "Return"
 
-[node name="Background2" type="TextureRect" parent="UI/CanvasLayer/PlayMenu"]
+[node name="Background2" type="TextureRect" parent="UI/CanvasLayer/PlayMenu" unique_id=1086757970]
 modulate = Color(1, 1, 1, 0.501961)
 show_behind_parent = true
 layout_mode = 0
@@ -322,7 +323,7 @@ size_flags_vertical = 6
 mouse_filter = 2
 texture = ExtResource("13_1vofo")
 
-[node name="Options" type="Control" parent="UI/CanvasLayer" node_paths=PackedStringArray("main_menu")]
+[node name="Options" type="Control" parent="UI/CanvasLayer" unique_id=216618464 node_paths=PackedStringArray("main_menu")]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -333,7 +334,7 @@ grow_vertical = 2
 script = ExtResource("15_vxo4p")
 main_menu = NodePath("../MainMenu")
 
-[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/Options"]
+[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayer/Options" unique_id=451461668]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -345,12 +346,12 @@ theme_override_constants/margin_top = 100
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 160
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer" unique_id=217282633]
 layout_mode = 2
 theme_override_constants/separation = 0
 alignment = 1
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer" unique_id=1118740480]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 48
@@ -358,14 +359,14 @@ text = "Options"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ScrollContainer" type="ScrollContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer" unique_id=774509634]
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 scroll_horizontal_custom_step = 1552.51
 horizontal_scroll_mode = 0
 
-[node name="Tabs" type="HBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer"]
+[node name="Tabs" type="HBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer" unique_id=1110358234]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -373,12 +374,12 @@ size_flags_vertical = 3
 theme_override_constants/separation = 300
 alignment = 1
 
-[node name="Input" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs"]
+[node name="Input" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs" unique_id=130716722]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input" unique_id=1756958284]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 size_flags_horizontal = 8
@@ -387,108 +388,108 @@ text = "Input Settings"
 horizontal_alignment = 1
 vertical_alignment = 3
 
-[node name="Container" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input"]
+[node name="Container" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input" unique_id=1524432896]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 20
 
-[node name="Hotkey_rebind_item" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1714476791 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Left"
 
-[node name="Hotkey_rebind_item2" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item2" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=959439689 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Right"
 
-[node name="Hotkey_rebind_item3" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item3" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=245236534 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Forward"
 
-[node name="Hotkey_rebind_item4" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item4" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1820181746 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Backward"
 
-[node name="Hotkey_rebind_item5" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item5" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=2110713802 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Jump"
 
-[node name="Hotkey_rebind_item6" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item6" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=691063517 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Crouch"
 
-[node name="Hotkey_rebind_item7" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item7" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1748193035 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Sprint"
 
-[node name="Hotkey_rebind_item8" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item8" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1395522434 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Dance"
 
-[node name="Hotkey_rebind_item9" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item9" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1812524606 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Die"
 
-[node name="Hotkey_rebind_item10" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item10" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1036036442 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "ToggleMouseCaptured"
 
-[node name="Hotkey_rebind_item11" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item11" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1011773351 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Skills"
 
-[node name="Hotkey_rebind_item12" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item12" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=497171991 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Trigger_Skill_1"
 
-[node name="Hotkey_rebind_item13" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item13" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=328762768 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Trigger_Skill_2"
 
-[node name="Hotkey_rebind_item14" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item14" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=111768500 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Trigger_Skill_3"
 
-[node name="Hotkey_rebind_item15" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" instance=ExtResource("16_6thak")]
+[node name="Hotkey_rebind_item15" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Input/Container" unique_id=1591624520 instance=ExtResource("16_6thak")]
 layout_mode = 2
 size_flags_horizontal = 0
 action_name = "Trigger_Skill_4"
 
-[node name="GFX" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs"]
+[node name="GFX" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs" unique_id=1024829454]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX" unique_id=1307833563]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Graphics Settings"
 horizontal_alignment = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX"]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX" unique_id=210422061]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_constants/separation = 45
 
-[node name="Resolution_Control" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer" instance=ExtResource("17_t8v0q")]
+[node name="Resolution_Control" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer" unique_id=1752314119 instance=ExtResource("17_t8v0q")]
 layout_mode = 2
 
-[node name="window_mode_control" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer" instance=ExtResource("18_ycldp")]
+[node name="window_mode_control" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer" unique_id=1414710337 instance=ExtResource("18_ycldp")]
 layout_mode = 2
 
-[node name="Environ_Options" type="GridContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer"]
+[node name="Environ_Options" type="GridContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer" unique_id=198980650]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
@@ -497,129 +498,129 @@ theme_override_constants/v_separation = 30
 columns = 3
 script = ExtResource("19_5abl2")
 
-[node name="SDFGI" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SDFGI" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=604542049]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 text = "SDFGI"
 
-[node name="VSeparator" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="VSeparator" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=2071283858]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="SDFGI_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SDFGI_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1538384506]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("10_nxyhw")
 button_pressed = true
 
-[node name="SSAO" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SSAO" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1955858625]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 text = "SSAO"
 
-[node name="VSeparator2" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="VSeparator2" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1899096783]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="SSAO_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SSAO_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1059889991]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("10_nxyhw")
 button_pressed = true
 
-[node name="GLOW" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="GLOW" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=930594304]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 text = "GLOW"
 
-[node name="VSeparator3" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="VSeparator3" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1419010142]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="GLOW_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="GLOW_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=873619491]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("10_nxyhw")
 button_pressed = true
 
-[node name="SHADOWS" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SHADOWS" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=992814075]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 text = "SHADOWS"
 
-[node name="VSeparator4" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="VSeparator4" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=779446510]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="SHADOWS_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="SHADOWS_BTN" type="CheckButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1620933667]
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme = ExtResource("10_nxyhw")
 button_pressed = true
 
-[node name="Shadow_Qual" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="Shadow_Qual" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=886417735]
 custom_minimum_size = Vector2(128, 0)
 layout_mode = 2
 text = "Shadow Quality"
 
-[node name="VSeparator5" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="VSeparator5" type="VSeparator" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1773345094]
 layout_mode = 2
 theme_override_constants/separation = 25
 
-[node name="Shadow_Qual_BTN" type="OptionButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options"]
+[node name="Shadow_Qual_BTN" type="OptionButton" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" unique_id=1808799628]
 custom_minimum_size = Vector2(128, 30)
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
 allow_reselect = true
 
-[node name="Sound" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs"]
+[node name="Sound" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs" unique_id=1218199898]
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" unique_id=1408270478]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Sound Settings"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="sound_item" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" instance=ExtResource("16_1f8sg")]
+[node name="sound_item" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" unique_id=1462117498 instance=ExtResource("16_1f8sg")]
 layout_mode = 2
 bus_name = "Master"
 
-[node name="sound_item2" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" instance=ExtResource("16_1f8sg")]
+[node name="sound_item2" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" unique_id=1187175988 instance=ExtResource("16_1f8sg")]
 layout_mode = 2
 bus_name = "Music"
 
-[node name="sound_item3" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" instance=ExtResource("16_1f8sg")]
+[node name="sound_item3" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Sound" unique_id=662919262 instance=ExtResource("16_1f8sg")]
 layout_mode = 2
 bus_name = "SFX"
 
-[node name="Access" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs"]
+[node name="Access" type="VBoxContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs" unique_id=342642338]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Access"]
+[node name="Label" type="Label" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Access" unique_id=1905298476]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Accesibility"
 horizontal_alignment = 1
 
-[node name="GridContainer" type="GridContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Access"]
+[node name="GridContainer" type="GridContainer" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/Access" unique_id=1919142618]
 layout_mode = 2
 columns = 2
 
-[node name="Return" type="Button" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer"]
+[node name="Return" type="Button" parent="UI/CanvasLayer/Options/MarginContainer/VBoxContainer" unique_id=695416119]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("10_nxyhw")
 text = "Return"
 
-[node name="Background2" type="TextureRect" parent="UI/CanvasLayer/Options"]
+[node name="Background2" type="TextureRect" parent="UI/CanvasLayer/Options" unique_id=1568530044]
 visible = false
 modulate = Color(1, 1, 1, 0.501961)
 show_behind_parent = true
@@ -632,7 +633,7 @@ size_flags_vertical = 6
 mouse_filter = 2
 texture = ExtResource("13_1vofo")
 
-[node name="GameplayUI" type="Control" parent="UI/CanvasLayer"]
+[node name="GameplayUI" type="Control" parent="UI/CanvasLayer" unique_id=906326871]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -643,7 +644,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="FPS_Counter" type="Label" parent="UI/CanvasLayer/GameplayUI"]
+[node name="FPS_Counter" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=737982581]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.957
@@ -658,10 +659,9 @@ horizontal_alignment = 2
 script = ExtResource("7_xel1g")
 metadata/_edit_use_anchors_ = true
 
-[node name="Reticle" type="TextureRect" parent="UI/CanvasLayer/GameplayUI"]
+[node name="Reticle" type="TextureRect" parent="UI/CanvasLayer/GameplayUI" unique_id=1117901691]
 visible = false
 custom_minimum_size = Vector2(16, 16)
-layout_direction = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -674,39 +674,38 @@ offset_right = 32.0
 offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
+layout_direction = 1
 texture = ExtResource("8_jwean")
 expand_mode = 1
 stretch_mode = 4
 metadata/_edit_use_anchors_ = true
 
-[node name="Cam_Pivot" type="Node3D" parent="."]
+[node name="Cam_Pivot" type="Node3D" parent="." unique_id=344252591]
 
-[node name="Camera3D" type="Camera3D" parent="Cam_Pivot"]
+[node name="Camera3D" type="Camera3D" parent="Cam_Pivot" unique_id=856167640]
 transform = Transform3D(-0.0145633, 0.490688, -0.871214, -0.0258456, 0.87083, 0.490904, 0.99956, 0.0296662, -3.8082e-08, -28.0659, 10.699, 3.14299)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1301639164]
 root_node = NodePath("../Cam_Pivot/Camera3D")
-libraries = {
-"": SubResource("AnimationLibrary_tdpfx")
-}
+libraries/ = SubResource("AnimationLibrary_tdpfx")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1307166260]
 stream = ExtResource("9_gxi3i")
 volume_db = -25.0
 bus = &"Music"
 
-[node name="Arrow_Holder" type="Node" parent="."]
+[node name="Arrow_Holder" type="Node" parent="." unique_id=760004337]
 
-[node name="SpawnPoints" type="Node3D" parent="."]
+[node name="SpawnPoints" type="Node3D" parent="." unique_id=269674105]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 
-[node name="SP_1" type="Node3D" parent="SpawnPoints"]
+[node name="SP_1" type="Node3D" parent="SpawnPoints" unique_id=46569768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.5669)
 
-[node name="SP_2" type="Node3D" parent="SpawnPoints"]
+[node name="SP_2" type="Node3D" parent="SpawnPoints" unique_id=800128071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.9343, 0, 0)
 
-[node name="SP_3" type="Node3D" parent="SpawnPoints"]
+[node name="SP_3" type="Node3D" parent="SpawnPoints" unique_id=1256715245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
 
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Play_Button" to="UI" method="_on_play_button_pressed"]

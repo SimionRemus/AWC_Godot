@@ -1,0 +1,81 @@
+# AWC architecture (current state)
+
+This describes how the game works today (Godot 4.7, after the 4.1 upgrade). For the planned changes, see [refactor-plan.md](refactor-plan.md).
+
+## Detailed diagrams
+
+- [architecture-detail.svg](architecture-detail.svg): every script and node group, with the calls, signals, RPCs and replication between them.
+- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which one has code (only Disguise).
+
+## Scene and node layout (overview)
+
+```mermaid
+flowchart TD
+	subgraph Autoloads
+		NM[NetworkManager<br/>ENet peer, UPnP, add_player]
+		SR[SignalRouter<br/>pause / unpause / disguise relay]
+		CY[CyclopsAutoload<br/>editor addon, unused at runtime]
+	end
+	subgraph World.tscn [World.tscn - main scene]
+		MS[MultiplayerSpawner<br/>spawns player.tscn under World]
+		ENV[Environment<br/>WorldEnvironment, light, fog]
+		ST[Stage2 = Stage_1.tscn<br/>CSG ground + ProtonScatter props]
+		UI[UI/CanvasLayer<br/>MainMenu, PlayMenu, Options, GameplayUI]
+		SP[SpawnPoints SP_1..3]
+		P1[Player '1' host]
+		P2[Player '&lt;peer id&gt;' client]
+	end
+	NM -- instance_player signal --> World.tscn
+	UI -- host / join --> NM
+	MS -. replicates .-> P1
+	MS -. replicates .-> P2
+```
+
+- **World.tscn** is a single big scene: level, lighting, all menus, spawn points, the menu camera animation and music.
+- **player.tscn** (6.8 MB) has the character controller, the Mixamo skeleton and its animations embedded inline, bow and arrow attachments, IK, two audio players, name and score labels, a skill tree UI, and a decoy tree.
+- **arrow.tscn** is a `RigidBody3D` with a lifetime timer and its own synchronizer.
+
+## Networking model
+
+- Listen server over ENet, port 12121. The host is peer `1`.
+- The host creates every player node (`NetworkManager.add_player`, called for itself and on `peer_connected`). `MultiplayerSpawner` copies it to the clients.
+- Each player node is named after its peer id. `_enter_tree` sets the multiplayer authority to that id, so **each client simulates its own movement** and the `MultiplayerSynchronizer` sends it to the others.
+- The synchronizer replicates 22 properties: position, rotation, head pitch, 15 `AnimationTree` parameters, nocked arrow visibility, and the name and score label texts.
+- A 0.01 s timer (`RPC_Timer`) sends two **reliable** RPCs from every player at up to 100 Hz: `updateAim` and `spawnBullets`.
+- Arrows are not spawned through the network. Every peer creates its own local arrow when it receives `spawnBullets`. Every peer runs the hit logic on its own copy.
+
+## Gameplay flow
+
+1. Main menu, then Play, then Host or Join (IP field).
+2. The player spawns at a random spawn point (joining players currently end up at the origin, see Problems below).
+3. Hold RMB to aim (IK bends the chest towards the camera target), press LMB to shoot, then a reload timer runs.
+4. An arrow hitting a player sets `is_dead` and increments the shooter's `score`. There is a 5 s respawn at a random spawn point.
+5. Tab opens the skill tree. Key 1 triggers Disguise: you get slower, your archer is hidden, and a tree is shown instead. Disguise ends when you aim.
+
+## Scripts
+
+| Script | Role | Lines |
+|---|---|---|
+| `Scripts/Player.gd` | input, movement, crouch, animation conditions, aim/IK, shooting, respawn, pause, RPCs | ~300 |
+| `Scripts/arrow.gd` | arrow flight and hit handling | ~30 |
+| `Scripts/Autoloads/NetworkManager.gd` | host/join, player creation, UPnP, (broken) player removal | ~50 |
+| `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
+| `Scripts/World.gd` | places new players at spawn points, menu animation | ~20 |
+| `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
+| `Scripts/Skills/*` | skill tree buttons, `BaseSkill`, `Disguise` | small |
+| `Scripts/UPNP.gd` | port mapping (blocks for 2 s at startup) | ~40 |
+
+## Problems found
+
+The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Architectural problems:
+
+1. **Authority is mixed.** Movement belongs to each client, but hits, deaths and scores are computed on every peer separately and then partly synced. Peers can disagree, and any client could cheat.
+2. **Too much network traffic for too little state.** It sends 100 reliable RPCs per second per player for two booleans, and replicates 15 animation-tree parameters every tick instead of the few gameplay states they come from.
+3. **Player spawn position is not authoritative.** Joining players appear at (0, 0, 0). Cause not yet confirmed.
+4. **Player removal is broken.** `delete_player` looks for `"player " + id`, but nodes are named `id`. `peer_disconnected` is connected only inside `exit_game`, which nothing calls.
+5. **Signals connected repeatedly.** `Player.gd` connects `pause`, `unpause` and `player_disguise_finished` to the router every time they fire. This raises "already connected" errors and adds duplicate calls.
+6. **`Player.gd` does everything.** Input, physics, animation, combat, networking and UI toggling are interleaved in `_physics_process` and the RPC handlers, so a change in one area easily breaks another.
+7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`.
+8. **UI lives inside the level scene.** Menus, settings and gameplay HUD are all in `World.tscn`. Standalone `Scenes/UI/main_menu.tscn` and `play_menu.tscn` exist but are stale and unused.
+9. **Dead code and runtime baggage.** The Cyclops level-builder autoload loads in the shipped game. (The HTerrain addon, `GFX_other` and the empty `Draw_Strength` stub were already removed.) There is an unused `world_environment` variable in `OptionsMenu.gd`, and wrong node paths in `Player.gd` and `Target.gd`.
+10. **UPnP blocks startup** for 2 s on every launch, including on clients that never host.

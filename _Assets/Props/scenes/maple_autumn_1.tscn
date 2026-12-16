@@ -50,8 +50,8 @@ data = PackedVector3Array(0.1661, 0, 0.2877, 0.0869, 1.1971, 0.1161, 0.2263, 1.1
 
 [node name="maple_autumn_1" instance=ExtResource("1_pdfau")]
 
-[node name="Tree_1" parent="RootNode/Tree_0" index="0"]
+[node name="Tree_1" parent="Tree_0" index="0"]
 mesh = SubResource("ArrayMesh_l5hap")
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="RootNode/StaticBody3D" index="0"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_soutk")

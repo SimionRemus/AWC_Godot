@@ -39,3 +39,48 @@ Findings are from static inspection only (nothing has been run). Items marked "v
 
 ## Ideas for "bringing it to life" (not yet agreed, for discussion)
 Server-authoritative hit detection and respawn, proper lobby/dedicated or relay hosting, arrow ballistics tuning (draw strength skill), more skills, HUD (health/score/scoreboard), second map, bots/test dummies. Pick scope with the owner first.
+
+## Upgrade progress log (2026-12-14, headless 4.7.2, no editor session yet)
+Done:
+- Deleted `addons/godot-jolt/` (built-in Jolt used; no gdextension errors).
+- Replaced `addons/proton_scatter` with upstream main (4.2.0). Old 4.0 failed to parse on 4.7 (missing `Util.string_to_curve`, `compute_relax.glsl` import). Stage_1 still needs the addon's `demos/assets/*.tscn` (rock, grass, bush, pine), so do not strip `demos/`.
+- All `*.fbx.import`: `fbx/importer=1` (FBX2glTF external tool, not installed, error 127) changed to `0` (built-in ufbx). Re-imported cleanly. Imports lost their old UIDs, so some scenes fall back to text paths with a warning until re-saved in the editor.
+- ufbx drops the old `RootNode` wrapper: fixed parent paths in `_Assets/Props/scenes/{oak_1,oak_2,oak_3,maple_autumn_1,maple_autumn_2}.tscn` (`RootNode/X` -> `X`, `RootNode` -> `.`).
+- `project.godot`: added `[filesystem] import/blender/enabled=false` (a missing Blender made headless import abort before importing textures/audio; `.blend` files are not used by any scene), `config/features` set to `4.7`.
+- Verified headless: project imports with no errors, main scene loads, a scripted host spawns player `1` at a spawn point and `shoot_arrow()` creates an arrow. SkeletonIK3D `start()/stop()` and `clear_bones_global_pose_override()` ran without error (deprecated but still present).
+
+Remaining warnings/errors seen (not yet fixed, believed pre-existing):
+- `Player.gd:38` `$IK_Target_Slot` not found (node is under `Head/`), `Target.gd` `$"../../Head/Camera3D"` wrong path. Both only produce null vars.
+- 386 "couldn't resolve track" warnings: 193 animation tracks in player.tscn point to `Armature_001/Skeleton3D:mixamorig_*` (stale, other tracks use `%GeneralSkeleton`). Likely harmless leftovers; check visually.
+- "old surface format" warnings: meshes in arrow/player/tree scenes upgrade at every load until re-saved in the editor.
+- `UPNP.gd` `_exit_tree` errors when no UPnP gateway exists (as predicted).
+- `base_skill_button.gd` debug prints; UID duplicate warning for `pine_tree.tscn` (addon demo vs `_Assets/Textures/pine_tree.tscn`).
+- 311 `.uid` files were generated: commit them.
+- Not tested: real window rendering/visual look, two-instance networking, animation/IK visuals, UI interaction, export.
+- HTerrain: removed (see Cleanup log below).
+
+## Editor first-open log (user opened project in 4.7.2 editor; deferred, user said "leave for now")
+- **zylann.hterrain 1.7.2 does not compile on 4.7**: "Not all code paths return a value" in `hterrain.gd:383,430`, `tools/util/interval_slider.gd:41,51`, `hterrain_detail_layer.gd:253,260`, `hterrain_texture_set.gd:90,97`; cascades to `terrain_painter.gd`, `brush_editor.gd`, `detail_editor.gd`, `texture_set_editor.gd` ("Failed to compile depended scripts"). Plugin is still enabled in `[editor_plugins]`. HTerrain is unused by any scene, so the planned fix is removing the addon, `TerrainData/` and its plugin entry (needs owner's go-ahead), not patching it.
+- Old-surface-format warnings (arrow.tscn, player.tscn, oak_1/oak_3, maple_autumn_1/2): fixed by saving those scenes once in the editor.
+- `graph_offset property is deprecated` (a VisualShader resource, harmless).
+- "Add Autoload" line in output (editor message, probably from the Cyclops plugin autoload).
+- UID duplicate: `addons/proton_scatter/demos/assets/pine_tree.tscn` vs `_Assets/Textures/pine_tree.tscn` (the latter is a copy; Stage_1 uses the addon one).
+- `addons/proton_scatter/demos/assets/materials/m_leaves.tres:4` has an invalid texture UID, falls back to text path `textures/t_leaves_1.png` (harmless, resolves on re-save).
+
+## Fixed: player ran extremely fast / drifted on host
+- Cause: the hidden `Decoy` (oak_1.tscn instance, child of the Player) contains an active `StaticBody3D` with a concave collider on layer 1. It moved with the player and collided with the player's own CharacterBody3D, so depenetration pushed the player at ~33 m/s even with no input. It only started after the FBX node-path fix (`RootNode` removal) made that body load again.
+- Fix: in `Scenes/player.tscn`, override `Decoy/StaticBody3D` with `collision_layer=0`, `collision_mask=0`. Verified headless: idle velocity 0, Forward gives 5 m/s.
+- Side effect to remember: the decoy is not solid to other players or arrows. If the Disguise skill should be hit-testable, add a dedicated hitbox instead of a StaticBody child.
+
+## Fixed: archers T-posing, bow floating
+- Cause: `Archer_packed/Armature/GeneralSkeleton/Akai` (MeshInstance3D) loaded with an empty `skeleton` path in 4.7 (the 4.1 scene omitted the line because `..` was the default). Bones animated (bow `BoneAttachment3D` followed them) but the skinned mesh stayed in bind pose.
+- Fix: added `skeleton = NodePath("..")` to the Akai node in `Scenes/player.tscn`. Verified with a windowed render: idle pose, bow in hand.
+- Lesson: other scenes with skinned meshes that relied on the old default may need the same explicit path. Only `Akai` uses a `Skin` in this project.
+- Handy: windowed screenshot test = Godot script with `-s` that hosts, adds a Camera3D in front of `World/1`, and saves `root.get_texture().get_image()`; run via `flatpak run --filesystem=/tmp/gd org.godotengine.Godot --path . -s /tmp/gd/shot.gd` (display is available from the agent shell).
+
+## Cleanup log (owner approved agent-run cleanup)
+- Removed `addons/zylann.hterrain/` and `TerrainData/` (unused, did not compile on 4.7; editor had already dropped it from `[editor_plugins]`).
+- Removed `Scenes/Skills/Draw_Strength.tscn` (empty stub; design text lives in the skill tooltips) and the unreferenced `Scenes/UI/GFX_other.tscn` + `Scripts/UI/GFX_other.gd`. Kept `Scenes/Skills/BaseSkill.tscn` (Disguise instances it).
+- Verified: headless import has no errors (after a second import pass cleared stale HTerrain loader/saver registrations), main scene loads, host spawns, an arrow flies, hits `Ground`, freezes and reparents.
+- Left on purpose: `*.tmp`/`*.blend1` files (owner: later), Cyclops addon and autoload (decision pending), stale `Scenes/UI/main_menu.tscn`/`play_menu.tscn` (delete when `Main.tscn` replaces the menus), `SignalRouter` (will be slimmed during the networking refactor).
+- Design note from owner: skills "Uncanny Reflexes" and "Blur" intentionally share the same text. Each chance is rolled separately and both can be active.

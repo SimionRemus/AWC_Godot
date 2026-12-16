@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1620" height="1044" viewBox="0 0 1620 1044" font-family="DejaVu Sans, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fafafa"/>
+<text x="24" y="34" font-size="22" font-weight="bold" fill="#111">AWC skill tree (as defined in Scenes/Skills/skill_tree.tscn)</text>
+<text x="24" y="56" font-size="12" fill="#333">Every skill has 3 levels (max_level = 3 in base_skill_button.gd). Level-dependent values are written (level 1 / level 2 / level 3). "TBD" and "X" come from the original tooltips.</text>
+<text x="24" y="76" font-size="12" fill="#333">Left click on a skill: +1 level. Right click: -1 level, only if none of its child skills has points. Dashed box = child skill, unlocked only when its parent is 3/3.</text>
+<text x="24" y="96" font-size="12" fill="#333">Green thick border = has working code (only Disguise, via Trigger_Skill_1 / key 1). All other skills are UI-only: buttons and tooltips, no gameplay code, no skill points or gold cost yet.</text>
+<text x="24" y="116" font-size="12" fill="#333">Open with Tab in game. 26 skills in 5 categories (21 root skills + 5 child skills). The bottom bar has 11 empty "Active Skills" slots. Input actions Trigger_Skill_1..4 exist, only slot 1 is wired.</text>
+<rect x="24" y="142" width="300" height="28" rx="6" fill="#2f6f9f"/>
+<text x="174.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Mobility</text>
+<rect x="24" y="176" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
+<rect x="24" y="176" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="32" y="192" font-size="13" font-weight="bold" fill="#222">Athlete</text>
+<text x="316" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="32" y="214" font-size="11" fill="#333">Increase movement and sprint speed by</text>
+<text x="32" y="228" font-size="11" fill="#333">X*(1.1, 1.25, 1.5). (TBD)</text>
+<rect x="24" y="262" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
+<rect x="24" y="262" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="32" y="278" font-size="13" font-weight="bold" fill="#222">Blink</text>
+<text x="316" y="278" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="32" y="300" font-size="11" fill="#333">Teleport where you are targeting up to</text>
+<text x="32" y="314" font-size="11" fill="#333">X*(1, 1.5, 2) meters. (TBD)</text>
+<line x1="46" y1="336" x2="46" y2="350" stroke="#2f6f9f" stroke-width="2"/>
+<rect x="46" y="350" width="278" height="88" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="46" y="350" width="278" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="54" y="366" font-size="13" font-weight="bold" fill="#222">Arrow Swap</text>
+<text x="316" y="366" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="54" y="388" font-size="11" fill="#333">Teleport where your arrow lands. Arrow</text>
+<text x="54" y="402" font-size="11" fill="#333">speed is (50%/75%/100%) of your normal</text>
+<text x="54" y="416" font-size="11" fill="#333">arrow speed.</text>
+<rect x="24" y="450" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
+<rect x="24" y="450" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="32" y="466" font-size="13" font-weight="bold" fill="#222">Dodge</text>
+<text x="316" y="466" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="32" y="488" font-size="11" fill="#333">Become invulnerable for X*(1, 1.5, 2)</text>
+<text x="32" y="502" font-size="11" fill="#333">seconds. (TBD)</text>
+<rect x="24" y="536" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
+<rect x="24" y="536" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="32" y="552" font-size="13" font-weight="bold" fill="#222">Uncanny Reflexes</text>
+<text x="316" y="552" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="32" y="574" font-size="11" fill="#333">Has a chance of (3%/7%/10%) of not being</text>
+<text x="32" y="588" font-size="11" fill="#333">killed when hit.</text>
+<rect x="342" y="142" width="300" height="28" rx="6" fill="#9f4f2f"/>
+<text x="492.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Marskmanship</text>
+<rect x="342" y="176" width="300" height="74" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5"/>
+<rect x="342" y="176" width="300" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="350" y="192" font-size="13" font-weight="bold" fill="#222">Quickdraw</text>
+<text x="634" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="350" y="214" font-size="11" fill="#333">Reload time reduced by X*(1, 1.5, 2)</text>
+<text x="350" y="228" font-size="11" fill="#333">seconds. (TBD)</text>
+<line x1="364" y1="250" x2="364" y2="264" stroke="#9f4f2f" stroke-width="2"/>
+<rect x="364" y="264" width="278" height="74" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="364" y="264" width="278" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="372" y="280" font-size="13" font-weight="bold" fill="#222">Quickshot</text>
+<text x="634" y="280" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="372" y="302" font-size="11" fill="#333">Shoots 4/5/6 arrows in quick</text>
+<text x="372" y="316" font-size="11" fill="#333">succession.</text>
+<rect x="342" y="350" width="300" height="74" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5"/>
+<rect x="342" y="350" width="300" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="350" y="366" font-size="13" font-weight="bold" fill="#222">Multishot</text>
+<text x="634" y="366" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="350" y="388" font-size="11" fill="#333">Shoot (3/5/5) arrows every (7th/7th/5th)</text>
+<text x="350" y="402" font-size="11" fill="#333">shot.</text>
+<line x1="364" y1="424" x2="364" y2="438" stroke="#9f4f2f" stroke-width="2"/>
+<rect x="364" y="438" width="278" height="88" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="364" y="438" width="278" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="372" y="454" font-size="13" font-weight="bold" fill="#222">Explosive Shot</text>
+<text x="634" y="454" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="372" y="476" font-size="11" fill="#333">Shoots an arrow that will kill</text>
+<text x="372" y="490" font-size="11" fill="#333">everyone in a X*(1, 1.5, 2) meter area</text>
+<text x="372" y="504" font-size="11" fill="#333">around the point of contact.</text>
+<rect x="342" y="538" width="300" height="60" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5"/>
+<rect x="342" y="538" width="300" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="350" y="554" font-size="13" font-weight="bold" fill="#222">Draw Strength</text>
+<text x="634" y="554" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="350" y="576" font-size="11" fill="#333">Arrow speed is increased by (1.5, 2, 2.5).</text>
+<line x1="364" y1="598" x2="364" y2="612" stroke="#9f4f2f" stroke-width="2"/>
+<rect x="364" y="612" width="278" height="74" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="364" y="612" width="278" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="372" y="628" font-size="13" font-weight="bold" fill="#222">Piercing Shot</text>
+<text x="634" y="628" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="372" y="650" font-size="11" fill="#333">3%/6%/9% chance of shooting an arrow</text>
+<text x="372" y="664" font-size="11" fill="#333">that pierces people and objects.</text>
+<rect x="342" y="698" width="300" height="88" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5"/>
+<rect x="342" y="698" width="300" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="350" y="714" font-size="13" font-weight="bold" fill="#222">Ethereal Shot</text>
+<text x="634" y="714" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="350" y="736" font-size="11" fill="#333">If the target evades the arrow, their</text>
+<text x="350" y="750" font-size="11" fill="#333">movement is slowed by (20%/40%/60%) for</text>
+<text x="350" y="764" font-size="11" fill="#333">the next (1/1.5/2) seconds.</text>
+<line x1="364" y1="786" x2="364" y2="800" stroke="#9f4f2f" stroke-width="2"/>
+<rect x="364" y="800" width="278" height="102" rx="6" fill="#ffffff" stroke="#9f4f2f" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="364" y="800" width="278" height="22" rx="6" fill="#9f4f2f" opacity="0.18"/>
+<text x="372" y="816" font-size="13" font-weight="bold" fill="#222">Ensnaring Shot</text>
+<text x="634" y="816" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="372" y="838" font-size="11" fill="#333">Shoots an arrow that slows everyone in</text>
+<text x="372" y="852" font-size="11" fill="#333">a X*(1, 1.5, 2) meter area around the</text>
+<text x="372" y="866" font-size="11" fill="#333">point of contact for X*(1, 1.5, 2)</text>
+<text x="372" y="880" font-size="11" fill="#333">seconds. (TBD)</text>
+<rect x="660" y="142" width="300" height="28" rx="6" fill="#6f4f9f"/>
+<text x="810.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Deception</text>
+<rect x="660" y="176" width="300" height="88" rx="6" fill="#ffffff" stroke="#6f4f9f" stroke-width="1.5"/>
+<rect x="660" y="176" width="300" height="22" rx="6" fill="#6f4f9f" opacity="0.18"/>
+<text x="668" y="192" font-size="13" font-weight="bold" fill="#222">Illusion</text>
+<text x="952" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="668" y="214" font-size="11" fill="#333">Create (1, 2, 3) illusions that follow</text>
+<text x="668" y="228" font-size="11" fill="#333">your movement but in different random</text>
+<text x="668" y="242" font-size="11" fill="#333">directions in a +/-45 deg arc.</text>
+<rect x="660" y="276" width="300" height="74" rx="6" fill="#ffffff" stroke="#6f4f9f" stroke-width="1.5"/>
+<rect x="660" y="276" width="300" height="22" rx="6" fill="#6f4f9f" opacity="0.18"/>
+<text x="668" y="292" font-size="13" font-weight="bold" fill="#222">Hide</text>
+<text x="952" y="292" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="668" y="314" font-size="11" fill="#333">Invisible (immobile, 1/2 speed, full</text>
+<text x="668" y="328" font-size="11" fill="#333">speed) for X seconds. (TBD)</text>
+<rect x="660" y="362" width="300" height="88" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3"/>
+<rect x="660" y="362" width="300" height="22" rx="6" fill="#1a9a3a" opacity="0.18"/>
+<text x="668" y="378" font-size="13" font-weight="bold" fill="#222">Disguise</text>
+<text x="952" y="378" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
+<text x="668" y="400" font-size="11" fill="#333">Become part of the environment until</text>
+<text x="668" y="414" font-size="11" fill="#333">aiming. Movement during disguise is (0%,</text>
+<text x="668" y="428" font-size="11" fill="#333">50%, 100%).</text>
+<rect x="660" y="462" width="300" height="102" rx="6" fill="#ffffff" stroke="#6f4f9f" stroke-width="1.5"/>
+<rect x="660" y="462" width="300" height="22" rx="6" fill="#6f4f9f" opacity="0.18"/>
+<text x="668" y="478" font-size="13" font-weight="bold" fill="#222">Blur</text>
+<text x="952" y="478" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="668" y="500" font-size="11" fill="#333">Has a chance of (3%/7%/10%) of not being</text>
+<text x="668" y="514" font-size="11" fill="#333">killed when hit. (same text as Uncanny</text>
+<text x="668" y="528" font-size="11" fill="#333">Reflexes on purpose: each is rolled</text>
+<text x="668" y="542" font-size="11" fill="#333">separately and both can be used)</text>
+<rect x="660" y="576" width="300" height="102" rx="6" fill="#ffffff" stroke="#6f4f9f" stroke-width="1.5"/>
+<rect x="660" y="576" width="300" height="22" rx="6" fill="#6f4f9f" opacity="0.18"/>
+<text x="668" y="592" font-size="13" font-weight="bold" fill="#222">Sound Decoy</text>
+<text x="952" y="592" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="668" y="614" font-size="11" fill="#333">Shoots an arrow that makes noise in a</text>
+<text x="668" y="628" font-size="11" fill="#333">X*(1, 1.5, 2) meter area around the point</text>
+<text x="668" y="642" font-size="11" fill="#333">of contact for X*(1, 1.5, 2) seconds.</text>
+<text x="668" y="656" font-size="11" fill="#333">(TBD)</text>
+<rect x="978" y="142" width="300" height="28" rx="6" fill="#2f8f6f"/>
+<text x="1128.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Detection</text>
+<rect x="978" y="176" width="300" height="88" rx="6" fill="#ffffff" stroke="#2f8f6f" stroke-width="1.5"/>
+<rect x="978" y="176" width="300" height="22" rx="6" fill="#2f8f6f" opacity="0.18"/>
+<text x="986" y="192" font-size="13" font-weight="bold" fill="#222">On The Wind</text>
+<text x="1270" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="986" y="214" font-size="11" fill="#333">Show pointers in the direction of all</text>
+<text x="986" y="228" font-size="11" fill="#333">enemies for the next X*(1, 1.5, 2)</text>
+<text x="986" y="242" font-size="11" fill="#333">seconds. (TBD)</text>
+<rect x="978" y="276" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f8f6f" stroke-width="1.5"/>
+<rect x="978" y="276" width="300" height="22" rx="6" fill="#2f8f6f" opacity="0.18"/>
+<text x="986" y="292" font-size="13" font-weight="bold" fill="#222">Keen Eyes</text>
+<text x="1270" y="292" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="986" y="314" font-size="11" fill="#333">Reveals the fog around you in a X*(1, 1.5,</text>
+<text x="986" y="328" font-size="11" fill="#333">2) meter radius. (TBD)</text>
+<rect x="978" y="362" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f8f6f" stroke-width="1.5"/>
+<rect x="978" y="362" width="300" height="22" rx="6" fill="#2f8f6f" opacity="0.18"/>
+<text x="986" y="378" font-size="13" font-weight="bold" fill="#222">Eldritch Sight</text>
+<text x="1270" y="378" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="986" y="400" font-size="11" fill="#333">Reveals hidden enemies in a X*(1, 1.5, 2)</text>
+<text x="986" y="414" font-size="11" fill="#333">meter radius. (TBD)</text>
+<rect x="978" y="448" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f8f6f" stroke-width="1.5"/>
+<rect x="978" y="448" width="300" height="22" rx="6" fill="#2f8f6f" opacity="0.18"/>
+<text x="986" y="464" font-size="13" font-weight="bold" fill="#222">Look Beyond</text>
+<text x="1270" y="464" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="986" y="486" font-size="11" fill="#333">Reveals disguised enemies in a X*(1, 1.5,</text>
+<text x="986" y="500" font-size="11" fill="#333">2) meter radius. (TBD)</text>
+<rect x="978" y="534" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f8f6f" stroke-width="1.5"/>
+<rect x="978" y="534" width="300" height="22" rx="6" fill="#2f8f6f" opacity="0.18"/>
+<text x="986" y="550" font-size="13" font-weight="bold" fill="#222">Pixie Dust</text>
+<text x="1270" y="550" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="986" y="572" font-size="11" fill="#333">Reveals illusions in a X*(1, 1.5, 2) meter</text>
+<text x="986" y="586" font-size="11" fill="#333">radius. (TBD)</text>
+<rect x="1296" y="142" width="300" height="28" rx="6" fill="#9f8a2f"/>
+<text x="1446.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Marcantilism</text>
+<rect x="1296" y="176" width="300" height="88" rx="6" fill="#ffffff" stroke="#9f8a2f" stroke-width="1.5"/>
+<rect x="1296" y="176" width="300" height="22" rx="6" fill="#9f8a2f" opacity="0.18"/>
+<text x="1304" y="192" font-size="13" font-weight="bold" fill="#222">Greed Is Good</text>
+<text x="1588" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="1304" y="214" font-size="11" fill="#333">50% chance to get 2x/3x/4x money on kills.</text>
+<text x="1304" y="228" font-size="11" fill="#333">Guaranteed 2x/3x/4x money on quadruple</text>
+<text x="1304" y="242" font-size="11" fill="#333">kills and beyond.</text>
+<rect x="1296" y="276" width="300" height="88" rx="6" fill="#ffffff" stroke="#9f8a2f" stroke-width="1.5"/>
+<rect x="1296" y="276" width="300" height="22" rx="6" fill="#9f8a2f" opacity="0.18"/>
+<text x="1304" y="292" font-size="13" font-weight="bold" fill="#222">Gambler</text>
+<text x="1588" y="292" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="1304" y="314" font-size="11" fill="#333">30%/25%/20% chance to get no money on</text>
+<text x="1304" y="328" font-size="11" fill="#333">kills, and 70%/75%/80% chance to get</text>
+<text x="1304" y="342" font-size="11" fill="#333">2x/2x/3x the money.</text>
+<rect x="1296" y="376" width="300" height="88" rx="6" fill="#ffffff" stroke="#9f8a2f" stroke-width="1.5"/>
+<rect x="1296" y="376" width="300" height="22" rx="6" fill="#9f8a2f" opacity="0.18"/>
+<text x="1304" y="392" font-size="13" font-weight="bold" fill="#222">Investor</text>
+<text x="1588" y="392" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="1304" y="414" font-size="11" fill="#333">If you can afford 3 skills (minimum 10</text>
+<text x="1304" y="428" font-size="11" fill="#333">gold) and don't spend it, you gain +3 gold</text>
+<text x="1304" y="442" font-size="11" fill="#333">per kill.</text>
+<rect x="24" y="924" width="1572" height="100" rx="6" fill="#f4f4f4" stroke="#bbb"/>
+<text x="34" y="942" font-size="11" fill="#222" font-weight="bold">Observations for the redesign:</text>
+<text x="34" y="956" font-size="11" fill="#222" >- 'Uncanny Reflexes' and 'Blur' share the same text on purpose: each chance is rolled one by one, and a build can use both to be very elusive.</text>
+<text x="34" y="970" font-size="11" fill="#222" >- Several skills mention gold/money (Marcantilism, Investor) but no economy exists in code.</text>
+<text x="34" y="984" font-size="11" fill="#222" >- Skill levels live only in the button's label; they are not saved, not networked, and not read by any gameplay code.</text>
+<text x="34" y="998" font-size="11" fill="#222" >- Category label typos in the scene: 'Marskmanship', 'Marcantilism'.</text>
+<text x="34" y="1012" font-size="11" fill="#222" >- Active vs passive skills are not distinguished in data yet. Natural actives: Blink, Dodge, Illusion, Hide, Disguise, Sound Decoy, On The Wind, Quickshot, Explosive Shot, Ensnaring Shot, Arrow Swap.</text>
+</svg>

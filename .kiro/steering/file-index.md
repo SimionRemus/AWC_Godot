@@ -1,0 +1,63 @@
+---
+inclusion: always
+---
+
+# File index (what is what, so you don't have to open every file)
+
+Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used" = referenced by a scene/script (by text scan, not a guarantee).
+
+## Entry points
+- Main scene: `Scenes/World.tscn` (project.godot `run/main_scene`). Autoloads: `NetworkManager`, `SignalRouter`, `CyclopsAutoload`.
+- Physics: Jolt (built in). Renderer: Forward+. Window 1920x1080, vsync off.
+
+## Scripts (`Scripts/`, ~940 lines total)
+| File | Lines | Attached to | Purpose / key members |
+|---|---|---|---|
+| `Player.gd` | 319 | `Scenes/player.tscn` root (CharacterBody3D, `class_name Player`) | Everything player: `_enter_tree` (authority=int(name)), `_input` (mouse look, Esc pause), `_physics_process` (movement + AnimationTree params), `shoot_arrow()`, `respawn_timer()`, RPCs `updateAim`, `spawnBullets`, `_on_timer_timeout` (RPC_Timer). State: `is_dead`, `score`, `aiming`, `reloading`, `walkSpeed/runSpeed/crouchSpeed`. Bugs: see docs/architecture.md |
+| `arrow.gd` | 32 | `Scenes/arrow.tscn` (RigidBody3D) | Flight (`apply_impulse` after `ready_to_shoot`), `_on_body_entered` hit logic, 100 s timer |
+| `Target.gd` | 16 | `Head/IK_Target_Slot/Target` (Marker3D) | Copies head pitch to IK target. Wrong node path to Camera3D |
+| `World.gd` | 22 | World root | `instance_player()`, random spawn point, plays menu animation |
+| `MainMenu.gd` | 47 | `UI/CanvasLayer` menu control | show/hide panels, pause/unpause, quit |
+| `PlayMenu.gd` | 23 | PlayMenu control | Host/Join buttons, IP field (no validation) |
+| `OptionsMenu.gd` | 8 | Options control | Return button |
+| `Environ_Options.gd` | 30 | GFX options GridContainer | SDFGI/SSAO/glow/shadow toggles on WorldEnvironment (`%WorldEnvironment`, `%DirectionalLight3D`) |
+| `FPS_Counter.gd` | 4 | Label | FPS text |
+| `UPNP.gd` | 44 | `Scenes/upnp.tscn` | UPnP discovery (blocks 2 s) + port mapping, deletes mapping on exit |
+| `Autoloads/NetworkManager.gd` | 56 | autoload | ENet host/join, `add_player`, signals `disable_ui`, `instance_player`; `delete_player` is broken |
+| `Autoloads/Signal_Router.gd` | 34 | autoload | signals `pause`, `unpause`, `player_disguise_finished` + relay funcs |
+| `Skills/BaseSkill.gd` | 23 | `Scenes/Skills/BaseSkill.tscn` | `class_name BaseSkill`: `skill_name`, `icon`, `is_activateable_skill`, unused `_temp_code_holder` |
+| `Skills/Disguise.gd` | 39 | `Scenes/Skills/Disguise.tscn` | RPC `use_skill`/`skill_ended`, speed scaling, visibility swap Archer/Decoy; `skill_level=3` hard-coded |
+| `Skills/base_skill_button.gd` | 56 | `Scenes/Skills/base_skill_button.tscn` | `class_name SkillNode`: level 0..3, left/right click, unlock children, Line2D connector |
+| `Skills/skill_tree.gd` | 18 | skill_tree root | `class_name SkillTree`; key `Trigger_Skill_1` -> `Disguise.rpc("use_skill")` |
+| `UI/hotkey_rebind_item.gd` | 90 | `Scenes/UI/hotkey_rebind_item.tscn` | rebind InputMap actions (first event only) |
+| `UI/resolution_control.gd`, `window_mode_control.gd` | 22, 32 | option controls | DisplayServer size / mode |
+| `UI/sound_item_slider.gd`, `sound_item_top.gd` | 18, 9 | `Scenes/UI/sound_item.tscn` | bus volume slider (`bus_name` export) |
+
+## Scenes (`Scenes/`)
+- `World.tscn` (29 KB): everything menu + level wiring. Node paths: `MultiplayerSpawner` (spawnable `player.tscn`, limit 8), `Environment/{WorldEnvironment,DirectionalLight3D,FogVolume}` (unique names), `Stage` (3 CSG placeholder boxes), `Stage2` (= Stage_1.tscn), `UI/CanvasLayer/{MainMenu,PlayMenu,Options,GameplayUI}`, `Cam_Pivot/Camera3D`, `AnimationPlayer` (MainScreenAnimation), `AudioStreamPlayer` (Music bus), `Arrow_Holder` (empty, unused), `SpawnPoints/SP_1..3`.
+- `player.tscn` (6.8 MB, skeleton + 22 animations embedded inline; do not read whole). Paths: `RPC_Timer`, `Reload_Timer`, `AP_container/{AP_nock,AP_release}`, `CollisionShape3D`, `CollisionShape3D_crouch`, `RayCast3D`, `Decoy` (oak_1 instance, hidden; its StaticBody layer/mask overridden to 0), `Archer_packed/Armature/GeneralSkeleton/{Akai (skeleton=".." fix), BoneAttachment3D_head, BA3D_ArrowHand/ArrowSlot/Nocked_arrow, BA3D_BowHand/BowSlot/Bow, Aim_IK}`, `Archer_packed/AnimationPlayer`, `Head/{Camera3D, IK_Target_Slot/Target}`, `AnimationTree`, `Name`, `Score` (Label3D), `MultiplayerSynchronizer`, `ArrowsHit`, `Skill_tree`. Group `Players`. Collision layer/mask 255.
+- `arrow.tscn` (24 KB): RigidBody3D, `Arrow_mesh/{Shaft,Tip,Fearhers}`, `Arrow_Collision`, `Timer` (100 s), `MultiplayerSynchronizer`. Mass 0.5, continuous CD, contact monitor.
+- `Stage_1.tscn` + `Stage_1.tres` (13 MB scatter cache): CSG ground `Ground`, ProtonScatter groups Rocks/Grass/Flowers/Trees, uses `addons/proton_scatter/demos/assets/*.tscn`.
+- `upnp.tscn`, `Skills/{BaseSkill,Disguise,base_skill_button,skill_tree}.tscn`, `UI/{hotkey_rebind_item,resolution_control,sound_item,window_mode_control}.tscn`.
+- Stale (unreferenced, remove when `Main.tscn` exists): `UI/main_menu.tscn`, `UI/play_menu.tscn`. Duplicate unused FBX copies: `Scenes/Arrow 1.fbx`, `Scenes/FirstBow 1.fbx` (the used ones are in `_Assets/ArcherAssets/Bow_and_arrow/`).
+- Leftover temp files: `Scenes/*.tmp`, `Scenes/Skills/skiF95A.tmp`, `_Assets/Props/Tre8BDD.tmp`, `*.blend1` (owner: clean later).
+
+## Assets (`_Assets/`, 383 MB)
+- Used: `ArcherAssets/Archer_packed_akai_diffuse.png` (the only archer texture used), `ArcherAssets/Bow_and_arrow/*.fbx`, `Props/oak1-3.fbx` + `Props/scenes/{oak_1,oak_2,oak_3,maple_autumn_1,maple_autumn_2}.tscn` (node paths fixed after ufbx import), `Textures/kisspng-reticle.png`, `UI/Theme_1.tres` (5 MB), UI textures, `World.tres` (Environment, panorama sky `Sky_HDRI.exr` 97 MB), `Game_icon.png/.ico`.
+- Candidates to delete or dedupe (text scan found no reference; verify before removing): most of `ArcherAssets/*_diffuse/_normal/_StdNM.png` (same images repeated per Mixamo animation), `Archer_packed.glb`, `AnimationLibrary.res`, `akai_e_espiritu.*`, `Props/TreeSet.*`, `Props/scenes/autumn_tree.tscn` (40 MB), `Textures/slot*_*.png` (old terrain splat slots), `Terrain_heightmap.raw`, extra ground/rock PBR textures.
+- `audio/`: `sfx/Bow_draw.wav`, `sfx/arrow_fly.mp3`, `sfx/Skills/Disguise/*.wav`, `music/Be Forest - Florence_NOT COMMERCIAL USE.mp3` (license: not for commercial use, replace before any release). Buses (`default_bus_layout.tres`): Master, Music, SFX.
+- `Shaders/GlobalScaleShader.gdshader` (world-space measurement grid, used by World's CSG boxes), `GridShader.gdshader` (unused).
+
+## Addons
+- `proton_scatter` 4.2.0 (replaced; needed by Stage_1), `cyclops_level_builder` 1.0.1 (KEEP, see below), `ScreenSwitcher` 1.0 (editor window placement helper). Removed: godot-jolt, zylann.hterrain.
+
+## Cyclops (owner decision, 2026-12-16)
+- Kept on purpose: used to block out mock maps to test mechanics and skills quickly.
+- **It must stay out of shippable builds.** Release checklist item: exclude the addon and the mock maps from the export, and deal with the `CyclopsAutoload` autoload entry (it points at an addon scene, so an export without the addon needs that entry removed; test this when the first export is made, not verified yet). `export_presets.cfg` is git-ignored, so presets are not in the repo.
+- Convention: put mock/test maps in `res://dev/maps/` so a single export exclude filter (`dev/*`) covers them.
+
+## Input actions
+Forward Backward Left Right (WASD + arrows), Jump, Sprint, Crouch, Dance (P), Die (L, debug), ToggleMouseCaptured (Esc), Aim (RMB), Shoot (LMB), Skills (Tab), Trigger_Skill_1..4 (1..4).
+
+## Dev helpers (`dev/`, not shipped, headers explain usage)
+`smoke_host_shoot.gd` (headless host + shoot), `two_peer_move.gd` (host/client processes, movement), `inspect_animation.gd` (animation state dump), `screenshot_player.gd` (windowed screenshot of player 1; needs a display). Run with `flatpak run org.godotengine.Godot ... -s res://dev/<file>.gd`.

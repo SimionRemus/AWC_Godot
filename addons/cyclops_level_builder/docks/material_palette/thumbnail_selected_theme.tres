@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=2 format=3 uid="uid://c0gpl22e2g6ay"]
+[gd_resource type="Theme" format=3 uid="uid://c0gpl22e2g6ay"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amf1g"]
 bg_color = Color(0, 0, 0, 1)
