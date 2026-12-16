@@ -18,12 +18,12 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 | `Target.gd` | 16 | `Head/IK_Target_Slot/Target` (Marker3D) | Copies head pitch to IK target. Wrong node path to Camera3D |
 | `World.gd` | 22 | World root | `instance_player()`, random spawn point, plays menu animation |
 | `MainMenu.gd` | 47 | `UI/CanvasLayer` menu control | show/hide panels, pause/unpause, quit |
-| `PlayMenu.gd` | 23 | PlayMenu control | Host/Join buttons, IP field (no validation) |
+| `PlayMenu.gd` | ~30 | PlayMenu control | `_on_host_local_pressed`, `_on_join_local_pressed` (blank IP -> 127.0.0.1), `_on_host_steam_pressed`; buttons `HostLocal_btn`, `HostLSteam_btn`, `JoinLocal_btn`; IP not validated |
 | `OptionsMenu.gd` | 8 | Options control | Return button |
 | `Environ_Options.gd` | 30 | GFX options GridContainer | SDFGI/SSAO/glow/shadow toggles on WorldEnvironment (`%WorldEnvironment`, `%DirectionalLight3D`) |
 | `FPS_Counter.gd` | 4 | Label | FPS text |
 | `UPNP.gd` | 44 | `Scenes/upnp.tscn` | UPnP discovery (blocks 2 s) + port mapping, deletes mapping on exit |
-| `Autoloads/NetworkManager.gd` | 56 | autoload | ENet host/join, `add_player`, signals `disable_ui`, `instance_player`; `delete_player` is broken |
+| `Autoloads/NetworkManager.gd` | ~85 | autoload | Steam init + `run_callbacks`, `host_local`/`join_local` (ENet), `host_steam`/`_on_lobby_created` (Steam lobby + `SteamMultiplayerPeer`), `add_player`, signals `disable_ui`, `instance_player`; UPnP commented out; `delete_player` is broken |
 | `Autoloads/Signal_Router.gd` | 34 | autoload | signals `pause`, `unpause`, `player_disguise_finished` + relay funcs |
 | `Skills/BaseSkill.gd` | 23 | `Scenes/Skills/BaseSkill.tscn` | `class_name BaseSkill`: `skill_name`, `icon`, `is_activateable_skill`, unused `_temp_code_holder` |
 | `Skills/Disguise.gd` | 39 | `Scenes/Skills/Disguise.tscn` | RPC `use_skill`/`skill_ended`, speed scaling, visibility swap Archer/Decoy; `skill_level=3` hard-coded |
@@ -49,7 +49,7 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 - `Shaders/GlobalScaleShader.gdshader` (world-space measurement grid, used by World's CSG boxes), `GridShader.gdshader` (unused).
 
 ## Addons
-- `proton_scatter` 4.2.0 (replaced; needed by Stage_1), `cyclops_level_builder` 1.0.1 (KEEP, see below), `ScreenSwitcher` 1.0 (editor window placement helper). Removed: godot-jolt, zylann.hterrain.
+- `godotsteam` 4.24 GDExtension (Steam API + `SteamMultiplayerPeer`; trimmed to `linux64`/`win64`, `godotsteam.gdextension` edited to match; editor plugin not enabled), `proton_scatter` 4.2.0 (replaced; needed by Stage_1), `cyclops_level_builder` 1.0.1 (KEEP, see below), `ScreenSwitcher` 1.0 (editor window placement helper). Removed: godot-jolt, zylann.hterrain.
 
 ## Cyclops (owner decision, 2026-12-16)
 - Kept on purpose: used to block out mock maps to test mechanics and skills quickly.
@@ -60,4 +60,4 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 Forward Backward Left Right (WASD + arrows), Jump, Sprint, Crouch, Dance (P), Die (L, debug), ToggleMouseCaptured (Esc), Aim (RMB), Shoot (LMB), Skills (Tab), Trigger_Skill_1..4 (1..4).
 
 ## Dev helpers (`dev/`, not shipped, headers explain usage)
-`smoke_host_shoot.gd` (headless host + shoot), `two_peer_move.gd` (host/client processes, movement), `inspect_animation.gd` (animation state dump), `screenshot_player.gd` (windowed screenshot of player 1; needs a display). Run with `flatpak run org.godotengine.Godot ... -s res://dev/<file>.gd`.
+`smoke_host_shoot.gd` (headless host + shoot), `two_peer_move.gd` (host/client processes, movement), `inspect_animation.gd` (animation state dump), `screenshot_player.gd` (windowed screenshot of player 1; needs a display). Also `time_startup.gd`, `time_upnp.gd`, `steam_init_check.gd`, `steam_host_check.gd` (`-- button` presses the real Steam host button). Run with `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 [--headless] --path . -s res://dev/<file>.gd`.

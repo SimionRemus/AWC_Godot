@@ -282,10 +282,15 @@ vertical_alignment = 1
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=2060231167]
 layout_mode = 2
 
-[node name="HostGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=121436163]
+[node name="HostLocal_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=121436163]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
-text = "Host Game"
+text = "Host Local Game"
+
+[node name="HostLSteam_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1523784819]
+layout_mode = 2
+theme = ExtResource("10_nxyhw")
+text = "Host Steam Game"
 
 [node name="External_IP" type="Label" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer" unique_id=2129674087]
 layout_mode = 2
@@ -294,10 +299,10 @@ text = "IP to join..."
 [node name="Join" type="HBoxContainer" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer" unique_id=626973940]
 layout_mode = 2
 
-[node name="JoinGame_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join" unique_id=298267467]
+[node name="JoinLocal_btn" type="Button" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join" unique_id=298267467]
 layout_mode = 2
 theme = ExtResource("10_nxyhw")
-text = "Join Game"
+text = "Join Local Game"
 
 [node name="IP_to_join" type="LineEdit" parent="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join" unique_id=69647070]
 layout_mode = 2
@@ -713,8 +718,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Options_Button" to="UI/CanvasLayer/MainMenu" method="_on_options_button_pressed" flags=18]
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Quit_Button" to="UI" method="_on_quit_button_pressed"]
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Quit_Button" to="UI/CanvasLayer/MainMenu" method="_on_quit_button_pressed" flags=18]
-[connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer/HostGame_btn" to="UI/CanvasLayer/PlayMenu" method="_on_host_game_pressed"]
-[connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join/JoinGame_btn" to="UI/CanvasLayer/PlayMenu" method="_on_join_game_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer/HostLocal_btn" to="UI/CanvasLayer/PlayMenu" method="_on_host_local_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/HBoxContainer/HostLSteam_btn" to="UI/CanvasLayer/PlayMenu" method="_on_host_steam_pressed"]
+[connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Join/JoinLocal_btn" to="UI/CanvasLayer/PlayMenu" method="_on_join_local_pressed"]
 [connection signal="pressed" from="UI/CanvasLayer/PlayMenu/MarginContainer/VBoxContainer/Return" to="UI/CanvasLayer/PlayMenu" method="_on_return_pressed"]
 [connection signal="toggled" from="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options/SDFGI_BTN" to="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" method="_on_sdfgi_btn_toggled"]
 [connection signal="toggled" from="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options/SSAO_BTN" to="UI/CanvasLayer/Options/MarginContainer/VBoxContainer/ScrollContainer/Tabs/GFX/VBoxContainer/Environ_Options" method="_on_ssao_btn_toggled"]

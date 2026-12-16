@@ -4,10 +4,12 @@ inclusion: always
 
 # AWC (Archery Wars Clone) - Project Overview
 
+Inspired by the Warcraft 3 custom map "Archery Wars" (top-down); this game takes the same ideas to first-person 3D. "AWC" is a working title and will change, so do not hardwire it: the Steam lobby tag uses `ProjectSettings.get_setting("application/config/name")`.
+
 Multiplayer 3D archer-shooter prototype in Godot. Repo: github.com/SimionRemus/AWC_Godot (branch `main`). Owner: remus (Python-first, new to large Godot codebases: explain non-obvious steps).
 
 ## State (inspected 2026-12-14)
-- Last saved with Godot **4.1** (`config/features=("4.1","Forward Plus")`). Target: **4.7**. Flatpak Godot on this machine is 4.7.2 (`flatpak run org.godotengine.Godot`). The project has NOT been opened or upgraded yet.
+- Last saved with Godot **4.1** (`config/features=("4.1","Forward Plus")`). Upgraded to **4.7.2** (done). Godot on this machine: official native binary `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64` (the Flatpak was removed 2026-12-16 because Steam networking crashes inside the Flatpak sandbox, see handover).
 - `git` is not on PATH in the agent shell; history was not inspected. The tree is exactly the GitHub checkout.
 - Prototype scale: ~1 level, 1 player scene, 1 weapon (bow), 1 skill (Disguise). About 25 small GDScript files, ~950 lines total in `Scripts/`.
 - Main scene: `res://Scenes/World.tscn` (contains menus, environment, Stage_1 instance, spawn points).
@@ -17,7 +19,7 @@ Multiplayer 3D archer-shooter prototype in Godot. Repo: github.com/SimionRemus/A
 - `Scripts/` all project GDScript. `Autoloads/` = NetworkManager, Signal_Router.
 - `Shaders/` GlobalScaleShader (world-space measurement grid), GridShader.
 - `_Assets/` 383 MB: archer (Mixamo-rigged, `Archer_packed.glb`, `AnimationLibrary.res`), bow/arrow FBX, props (trees), textures, UI theme, HDRI sky (97 MB .exr).
-- `addons/`: ScreenSwitcher, cyclops_level_builder, proton_scatter (godot-jolt and zylann.hterrain were removed; `TerrainData/` deleted).
+- `addons/`: godotsteam (Steam networking), ScreenSwitcher, cyclops_level_builder, proton_scatter (godot-jolt and zylann.hterrain were removed; `TerrainData/` deleted).
 - `Stage_1.tres` (13 MB): ProtonScatter cache for Stage_1.
 - `audio/` bow sfx, one skill sfx, one music track (filename says NOT COMMERCIAL USE).
 
@@ -31,7 +33,7 @@ Forward/Backward/Left/Right (WASD + arrows), Jump (Space), Sprint (Shift), Crouc
 - Indent with **tabs**. Match existing GDScript style (untyped, `@onready` node lookups, snake/camel mix). Do not introduce new patterns without discussing.
 - Targeted edits, not rewrites. No docs, no tests unless asked.
 - Never hand-edit the huge `.tscn` files (`player.tscn` is 6.8 MB, `*/scenes/*.tscn` props up to 41 MB) with text tools beyond targeted `str_replace`; never read them whole. Use `grep -n '^\[node'` outlines.
-- Godot CLI: `flatpak run org.godotengine.Godot --headless --path <project> ...`. Back up / branch before any import or upgrade, since opening the project rewrites resources.
+- Godot CLI: `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path <project> ...` (native, no sandbox: `-s /tmp/x.gd` works without extra flags). Game logs: `~/.local/share/godot/app_userdata/AWC/logs/` (last 5 kept). Editor settings: `~/.config/godot/`. Back up / branch before any import or upgrade, since opening the project rewrites resources.
 
 ## Documentation
 - `docs/` is the human-facing documentation (owner asked for it): `docs/architecture.md` (current state and problems), `docs/refactor-plan.md` (proposed decisions D1–D6 and phases). Keep them updated when architecture changes. Steering files stay agent-facing.

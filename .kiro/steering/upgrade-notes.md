@@ -76,7 +76,7 @@ Remaining warnings/errors seen (not yet fixed, believed pre-existing):
 - Cause: `Archer_packed/Armature/GeneralSkeleton/Akai` (MeshInstance3D) loaded with an empty `skeleton` path in 4.7 (the 4.1 scene omitted the line because `..` was the default). Bones animated (bow `BoneAttachment3D` followed them) but the skinned mesh stayed in bind pose.
 - Fix: added `skeleton = NodePath("..")` to the Akai node in `Scenes/player.tscn`. Verified with a windowed render: idle pose, bow in hand.
 - Lesson: other scenes with skinned meshes that relied on the old default may need the same explicit path. Only `Akai` uses a `Skin` in this project.
-- Handy: windowed screenshot test = Godot script with `-s` that hosts, adds a Camera3D in front of `World/1`, and saves `root.get_texture().get_image()`; run via `flatpak run --filesystem=/tmp/gd org.godotengine.Godot --path . -s /tmp/gd/shot.gd` (display is available from the agent shell).
+- Handy: windowed screenshot test = Godot script with `-s` that hosts, adds a Camera3D in front of `World/1`, and saves `root.get_texture().get_image()`; now `dev/screenshot_player.gd` with the native binary (Flatpak removed 2026-12-16) (display is available from the agent shell).
 
 ## Cleanup log (owner approved agent-run cleanup)
 - Removed `addons/zylann.hterrain/` and `TerrainData/` (unused, did not compile on 4.7; editor had already dropped it from `[editor_plugins]`).

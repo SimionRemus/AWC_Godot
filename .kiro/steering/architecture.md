@@ -4,8 +4,8 @@ inclusion: always
 
 # Architecture (as found, Godot 4.1 code)
 
-## Networking (high-level multiplayer API, ENet, listen-server)
-- `NetworkManager.gd` (autoload): `ENetMultiplayerPeer`, `PORT=12121`. Host: `create_server`, `add_player()` for itself and on `peer_connected`. Client: `create_client(ip, PORT)`. Spawns a UPnP node (`Scenes/upnp.tscn`, `UPNP.gd`) at startup for port mapping (blocking `discover(2000ms)` in `_ready`).
+## Networking (high-level multiplayer API, listen-server; updated 2026-12-16)
+- `NetworkManager.gd` (autoload): two transports. **Local**: `ENetMultiplayerPeer`, `PORT=12121`, `host_local()` (`create_server`, `add_player()` for itself and on `peer_connected`) and `join_local(ip)` (`create_client`). **Steam**: `steamInitEx(480,false)` in `_ready` (`steam_ok`), `Steam.run_callbacks()` in `_process`, `host_steam()` -> `createLobby(FRIENDS_ONLY, 8)` -> `_on_lobby_created` (lobby data `game`, `SteamMultiplayerPeer.host_with_lobby`, then as host_local). Join via invite in progress (see handover). The UPnP node creation (`Scenes/upnp.tscn`, `UPNP.gd`) is commented out (it blocked startup 8 s).
 - `add_player(id)` instantiates `player.tscn`, names it `str(id)`, emits `instance_player`. `World.gd` adds it as child of World at a random `SpawnPoints/SP_*`.
 - `World.tscn` has a `MultiplayerSpawner` (spawn_path `..`, scene `player.tscn`, limit 8) which replicates the host-added players to clients.
 - Authority: `Player._enter_tree` sets `multiplayer_authority = name.to_int()`. Only the authority processes input/physics.

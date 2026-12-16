@@ -57,10 +57,10 @@ Nothing here is implemented yet. Each phase is small enough to test with two ins
 ## Phases
 
 1. **Cleanup** (D6). No behavior change. Removes compile errors and noise.
-2. **Network core.** Host-chosen spawn point applied correctly (via `MultiplayerSpawner.spawn_function` with spawn data). Working disconnect and player removal. UPnP only when hosting, off the main thread, with the external IP shown in the Play menu. Remove `RPC_Timer`.
+2. **Network core.** Host-chosen spawn point applied correctly (done 2026-12-16 with a request/answer RPC pair; `spawn_function` can replace it later). Steam transport via GodotSteam (host done, join in progress), ENet kept as the "local" path. Working disconnect and player removal. Remove `RPC_Timer`. UPnP dropped in favour of the Steam relay.
 3. **Player structure and animation** (D3, D4). Local and remote players animate from the same synced state.
 4. **Combat** (D1, D2). The fire RPC, host-side hit detection, death, respawn and score owned by the host. The scoreboard is replicated from the host.
 5. **Scenes and UI** (D5). Menus out of the level. The pause menu works per window.
-6. **Then features:** Disguise with real solid objects chosen from a list, more skills, and internet hosting (UPnP fallback, port-forward instructions, or a relay).
+6. **Then features:** Disguise with real solid objects chosen from a list, more skills, and internet hosting (decided: Steam relay; a real AppID at release).
 
 After each phase: two-instance test in the editor (host plus `127.0.0.1` join), plus a scripted headless check for the parts that can be measured (spawn positions, movement speed, hits).

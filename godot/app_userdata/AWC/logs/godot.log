@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.flathub.ed1daf0bf - https://godotengine.org
+
+WARNING: At least one surface uses an old surface format and needs to be upgraded. The upgrade happens automatically at load time every time until the mesh is saved again or re-imported. Once saved (or re-imported), this mesh will be incompatible with earlier versions of Godot.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2172)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_t3yg7 uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_hd0gl uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_23ja7 uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_exxv5 uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_yfx2t uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://Scenes/arrow.tscn::ArrayMesh_5tpvm uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+WARNING: A surface of res://_Assets/Props/scenes/maple_autumn_1.tscn::ArrayMesh_ykx42 uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/maple_autumn_1.tscn::ArrayMesh_l5hap uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/maple_autumn_2.tscn::ArrayMesh_vtt1o uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/maple_autumn_2.tscn::ArrayMesh_4p1k4 uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/oak_3.tscn::ArrayMesh_kbmdy uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/oak_3.tscn::ArrayMesh_th8ow uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/oak_3.tscn::ArrayMesh_ci57q uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+WARNING: A surface of res://_Assets/Props/scenes/oak_3.tscn::ArrayMesh_4mrny uses an old surface format and needs to be upgraded.
+   at: fix_surface_compatibility (servers/rendering/rendering_server.cpp:2175)
+   GDScript backtrace (most recent call first):
+       [0] @path_setter (res://addons/proton_scatter/src/scatter_item.gd:171)
+       [1] _initialize (res://dev/steam_host_check.gd:7)
+Steam init: { "status": 1, "verbal": "Failed to load module \'(null)/.steam/sdk64/steamclient.so\'" }
+Session World:<Node3D#95965677033> started.
+CHECK steam_ok=false calling host_steam
+CHECK emitting pressed on HostLSteam_btn
+ERROR: Matchmaking class not found, Steam may not be initialized: createLobby
+   at: createLobby (godotsteam.cpp:2894)
+   GDScript backtrace (most recent call first):
+       [0] host_steam (res://Scripts/Autoloads/NetworkManager.gd:35)
+       [1] _on_host_steam_pressed (res://Scripts/PlayMenu.gd:28)
+       [2] _process (res://dev/steam_host_check.gd:17)
+CHECK host_steam returned
+CHECK alive at ms 6560
+CHECK alive at ms 10700
+CHECK alive at ms 14840
+CHECK alive at ms 18980
+CHECK alive at ms 23120
+CHECK alive at ms 27260
+CHECK alive at ms 31400
+CHECK peer=<OfflineMultiplayerPeer#-9223372009759570462> id=1 World/1=<Object#null>

@@ -1,6 +1,6 @@
 # DEV ONLY, not shipped. Hosts a game, puts a camera in front of player 1 and saves a screenshot.
 # Run (needs a display, not --headless):
-#   flatpak run org.godotengine.Godot --path . --resolution 960x720 -s res://dev/screenshot_player.gd -- /tmp/out.png
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path . --resolution 960x720 -s res://dev/screenshot_player.gd -- /tmp/out.png
 extends SceneTree
 var f := 0
 func _initialize():
@@ -8,7 +8,7 @@ func _initialize():
 func _process(d):
 	f += 1
 	if f == 5:
-		root.get_node("NetworkManager")._on_host_game_pressed()
+		root.get_node("NetworkManager").host_local()
 	if f == 120:
 		var p = root.get_node("World/1")
 		p.get_node("Head/Camera3D").current = false

@@ -1,5 +1,5 @@
 # DEV ONLY, not shipped. Headless: hosts, then prints AnimationTree/AnimationPlayer state and bone poses.
-#   flatpak run org.godotengine.Godot --headless --path . -s res://dev/inspect_animation.gd
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://dev/inspect_animation.gd
 extends SceneTree
 var f := 0
 func _initialize():
@@ -7,7 +7,7 @@ func _initialize():
 func _process(d):
 	f += 1
 	if f == 5:
-		root.get_node("NetworkManager")._on_host_game_pressed()
+		root.get_node("NetworkManager").host_local()
 	if f == 150:
 		var p = root.get_node("World/1")
 		var at: AnimationTree = p.get_node("AnimationTree")

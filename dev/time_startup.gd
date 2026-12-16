@@ -1,5 +1,5 @@
 # DEV ONLY, not shipped. Prints startup timings (ms since engine start).
-#   flatpak run org.godotengine.Godot --path . -s res://dev/time_startup.gd
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --path . -s res://dev/time_startup.gd
 #   ... -s res://dev/time_startup.gd -- nosky   (removes the sky at runtime, file is not modified)
 # Add --headless to skip rendering (then GPU/shader time is not measured).
 extends SceneTree

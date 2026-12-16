@@ -1,5 +1,5 @@
 # DEV ONLY, not shipped. Times the same UPnP discover call that Scripts/UPNP.gd makes at startup.
-#   flatpak run org.godotengine.Godot --headless --path . -s res://dev/time_upnp.gd
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://dev/time_upnp.gd
 extends SceneTree
 func _initialize():
 	var t = Time.get_ticks_msec()

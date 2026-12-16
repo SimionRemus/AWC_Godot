@@ -1,6 +1,6 @@
 # DEV ONLY, not shipped. Two-process network test. Start the host first, then the client (separate terminals):
-#   flatpak run org.godotengine.Godot --headless --path . -s res://dev/two_peer_move.gd -- host
-#   flatpak run org.godotengine.Godot --headless --path . -s res://dev/two_peer_move.gd -- client
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://dev/two_peer_move.gd -- host
+#   ~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path . -s res://dev/two_peer_move.gd -- client
 # The client joins 127.0.0.1, holds Forward after ~14 s wall clock and both print player positions.
 extends SceneTree
 var f := 0
@@ -19,8 +19,8 @@ func _process(d):
 	f += 1
 	var t = Time.get_ticks_msec() / 1000.0
 	var nm = root.get_node("NetworkManager")
-	if role == "host" and f == 5: nm._on_host_game_pressed()
-	if role == "client" and f == 60: nm._on_join_game_pressed("127.0.0.1")
+	if role == "host" and f == 5: nm.host_local()
+	if role == "client" and f == 60: nm.join_local("127.0.0.1")
 	var start = 24.0 if role == "client" else 0.0
 	if role == "client" and t > 14.0 and not pressed:
 		pressed = true

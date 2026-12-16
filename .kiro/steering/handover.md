@@ -4,42 +4,59 @@ inclusion: always
 
 # Handover (read first in a new session)
 
-Last updated 2026-12-16. Read also: `project-overview.md`, `architecture.md`, `file-index.md`, `upgrade-notes.md` (all auto-included) and `docs/refactor-plan.md`, `docs/architecture.md`, `docs/architecture-detail.svg`, `docs/skill-tree.svg`.
+Last updated 2026-12-16 (end of day). Read also: `project-overview.md`, `architecture.md`, `file-index.md`, `upgrade-notes.md` (all auto-included) and `docs/refactor-plan.md`, `docs/architecture.md`, `docs/architecture-detail.svg`, `docs/skill-tree.svg`.
 
 ## How we work (owner's rules)
 - **The owner writes the gameplay code to learn.** The agent proposes one small numbered step at a time: what to change, which file and lines, why, how to test. Then wait. No gameplay code/scene edits by the agent unless a specific change is requested.
 - Exceptions granted: the agent may do cleanup/removals of unused files and may write debug/test helpers outside the shipped game (`dev/`).
-- Style: concise, tabs, metric units, back claims with evidence, explain non-obvious steps. No unrequested extras.
+- Style: concise, tabs, metric units, back claims with evidence, explain non-obvious steps. No unrequested extras. Give exact code and exact editor clicks; long option comparisons lose the owner.
 
 ## Where the project is
-- Upgraded from Godot 4.1 to 4.7.2 (flatpak `org.godotengine.Godot`). Opens in the editor, hosting and joining on one machine works (join with `127.0.0.1`, the IP field starts empty).
-- Fixed during upgrade (details in `upgrade-notes.md`): godot-jolt removed, ProtonScatter replaced, FBX importer switched to built-in ufbx, tree prop scene paths fixed, decoy collider disabled (player was flying at 33 m/s), `Akai` mesh `skeleton=".."` (T-pose), HTerrain and a few unused scenes deleted. Cyclops kept deliberately.
-- Owner has pushed `.kiro/` once; later changes (docs/, dev/, deletions, newer steering) need pushing.
+- Godot 4.7.2, **official native binary** `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64` (open with `--path ~/Documents/GameDev/AWC_Godot --editor`). The Flatpak was removed on 2026-12-16 (Steam crash, see below). Never open the project in two editors at once.
+- Upgrade fixes (details in `upgrade-notes.md`): godot-jolt removed, ProtonScatter replaced, FBX importer ufbx, tree prop paths fixed, decoy collider disabled, `Akai` mesh `skeleton=".."`, HTerrain and unused scenes deleted. Cyclops kept deliberately.
+- Local (ENet) host and join on one machine work; a blank IP joins `127.0.0.1`.
+- Owner committed and pushed mid-session on 2026-12-16; everything after that (GodotSteam addon, NetworkManager Steam code, PlayMenu renames, World.tscn buttons, dev/ helpers, steering) still needs a commit.
 
-## Known open problems (priority order)
-1. ~~One joined player cannot move~~ Closed 2026-12-16: owner concluded it was window keyboard focus between two instances on KDE/Wayland; movement works when testing again.
-2. ~~Joining player spawns at (0,0,0)~~ Fixed 2026-12-16 by the owner: `Player._ready` (non-host authority) calls `request_spawn_point.rpc_id(1)`; the host answers via `set_spawn.rpc_id(asker, World.get_random_spawn_transform())`. Verified with two instances (joiner at SP_2). Leftover: the host also picks a spawn in `World.instance_player` (double pick, harmless); can go away with `spawn_function` later.
-2b. **Startup time**: measured with `dev/time_startup.gd` and `dev/time_upnp.gd`. UPnP `discover(2000)` blocks 8.0 s here (router does not answer); HDRI sky costs 0 s (`World.tres` sky restored by hand after an accidental removal); scatter stage ~0.5 s. Step 1 done by the owner: UPnP node creation commented out in `NetworkManager._ready`, startup is now a few seconds. Step 2 (not done): UPnP only when hosting, in a thread, or drop it for a relay.
-2c. **Steam test plan (owner decision)**: friends test via Steam Spacewar (AppID 480, `steam_appid.txt`), GodotSteam 4.20 (Godot 4.7 compatible) with `SteamMultiplayerPeer`. Steps: (1) init check in the Flatpak Godot environment (Steam client may be unreachable from the sandbox), (2) swap ENet for SteamMultiplayerPeer plus lobby/invite, (3) Windows export (Cyclops autoload issue) and test with one friend. Open doubts: conflicting sources on whether 480 supports lobby peers; peer ID 1 spoofing issue in older SteamMultiplayerPeer (check fixed version). Steam Direct fee only needed at release (recoupable at $1000 revenue). Not started.
-3. Remote animations: only partly verified. Animation transitions "too snappy" (owner, later).
-4. Duplicate signal connections in `Player.gd`, broken `NetworkManager.delete_player`, 100 Hz reliable RPC timer, hits/score computed on every peer, UPnP blocking startup. All in `docs/architecture.md` "Problems found".
-5. Wrong node paths: `Player.gd` `$IK_Target_Slot` (should be `Head/IK_Target_Slot`), `Target.gd` `$"../../Head/Camera3D"`.
-6. Editor warnings still open: old mesh surface format (save scenes once), duplicate `pine_tree.tscn` UID, 193 stale `Armature_001/Skeleton3D` animation tracks.
+## Done on 2026-12-16
+- **Joiner spawn fix** (owner): `Player._ready` (non-host authority) calls `request_spawn_point.rpc_id(1)`; host answers `set_spawn.rpc_id(asker, World.get_random_spawn_transform())`; both RPCs `any_peer`. Verified (joiner at SP_2). Leftover: host also picks a spawn in `World.instance_player` (harmless double pick; goes away with `spawn_function`).
+- **Window focus**: the "joined player can only turn" report was keyboard focus between two windows on KDE Wayland. Closed.
+- **Startup time**: measured with `dev/time_startup.gd`/`dev/time_upnp.gd`. UPnP `discover(2000)` blocked 8.0 s (router does not answer); HDRI sky 0 s; scatter ~0.5 s. Owner commented out the UPnP node creation in `NetworkManager._ready`; startup is a few seconds now.
+- **GodotSteam 4.24** GDExtension (has the peer-ID-claim fix) in `addons/godotsteam/`, trimmed to linux64+win64 (93 -> 18 MB, `godotsteam.gdextension` edited; re-trim after any AssetLib update). Editor plugin not enabled (not needed).
+- **NetworkManager** (owner): `steamInitEx(480,false)` in `_ready` + `steam_ok`, `Steam.run_callbacks()` in `_process`. ENet path renamed `host_local`/`join_local`; PlayMenu handlers `_on_host_local_pressed`/`_on_join_local_pressed`; buttons `HostLocal_btn`/`JoinLocal_btn` ("Host Local Game"). `host_steam()` + `_on_lobby_created` (friends-only lobby, 8 slots, lobby data `game`, `SteamMultiplayerPeer.host_with_lobby`, then same as host_local). Button `HostLSteam_btn` (stray L, harmless) -> `_on_host_steam_pressed`. **Verified from the editor: F5 + Host Steam Game creates a lobby and spawns the host.**
+- **Flatpak gotcha (verified)**: in a Flatpak sandbox, a Steam-using game whose PID is not ~2 (always true for editor F5 runs) is killed by steamclient after lobby/peer setup: `CCrossProcessPipe::BWrite ... Broken pipe`, `pipes.cpp (903) : Fatal assert; application exiting`, then Steam uploads a minidump. Proven: PID 2 works, PID 804 crashes, same code. Cause inferred: sandbox PID namespace. Code, `--wid` embedding, x11 driver and debugger ruled out. Exported builds run natively, so friends are unaffected. Steam's own Godot was rejected (newer than 4.7).
+
+## Steam join code: written by the owner, compiles, Steam host still works (confirmed 2026-12-16). Real join untested (needs a friend or a second account). Owner paused here; resume at "Next steps" 2.
+- **Step 4, Steam join** (given to the owner, verified against the installed API: `join_requested(lobby_id, steam_id)`, `lobby_joined(lobby, permissions, locked, response)`, `Steam.CHAT_ROOM_ENTER_RESPONSE_SUCCESS`, `SteamMultiplayerPeer.connect_to_lobby`). In `_ready` (if `steam_ok`) connect both signals once. `_on_join_requested` -> `Steam.joinLobby`. `_on_lobby_joined`: return if `Steam.getLobbyOwner(id) == Steam.getSteamID()` (host also receives lobby_joined; do not use `multiplayer.is_server()`, the offline peer reports true), check response, check lobby data `game`, else `leaveLobby`; then `connect_to_lobby`, set `multiplayer.multiplayer_peer`, emit `disable_ui`.
+- **Lobby tag not hardwired** (owner request): `var game_tag:String=ProjectSettings.get_setting("application/config/name")` in NetworkManager, used in both `setLobbyData` and the join check. "AWC" (Archery Wars Clone) is a working title. Renaming `config/name` also moves `user://` (`~/.local/share/godot/app_userdata/<name>/`) unless Use Custom User Dir is set. Later: add a `version` lobby key from `application/config/version` (currently empty) and reject mismatches.
+- Host alone should still work and print no `Steam connect_to_lobby` line (owner check). A real join needs a friend or a second PC with another Steam account (one account cannot join itself).
+
+## Next steps
+1. ~~Confirm step 4 + `game_tag` compile and host still works.~~ Done.
+2. Windows export (win64 GodotSteam untested; Cyclops autoload entry must be handled; `steam_appid.txt` not needed because `steamInitEx(480)` sets the app ID). Friends must start the game before accepting an invite; overlay/invite dialog untested (Steam friends list "Invite to game" is the fallback).
+3. Test with one friend. Open doubt: sources disagree on whether AppID 480 supports Godot lobby peers.
+4. Then back to network core: disconnect/removal (`delete_player` is broken), remove the 100 Hz `RPC_Timer`, UPnP code removal or host-only/threaded.
+
+## Known open problems
+1. Remote animations only partly verified; transitions "too snappy" (owner, later).
+2. Duplicate signal connections in `Player.gd`, broken `NetworkManager.delete_player`, 100 Hz reliable RPC timer, hits/score computed on every peer. All in `docs/architecture.md` "Problems found".
+3. Wrong node paths: `Player.gd` `$IK_Target_Slot` (should be `Head/IK_Target_Slot`), `Target.gd` `$"../../Head/Camera3D"`.
+4. Editor warnings: old mesh surface format (save scenes once), duplicate `pine_tree.tscn` UID, `m_leaves.tres` invalid UID, 193 stale `Armature_001/Skeleton3D` animation tracks.
+5. Owner comments out debug prints instead of deleting them; a comments pass is planned (`base_skill_button.gd` prints, `Player.gd:80` position print, spawn print).
 
 ## Decisions taken (docs/refactor-plan.md)
 D1 host referee + periodic movement plausibility check; D2 one `fire` RPC, cosmetic arrows local, host checks hits; D3 sync a compact gameplay state (maybe one integer bitmask), host can withhold hidden states; D4 child-node components `Movement`, `Bow`, `AnimationDriver`; D5 `Main.tscn` for menus, level in its own scene (more maps later); D6 removals: HTerrain, GFX_other, Draw_Strength stub done; Cyclops KEPT (not in release builds); stale `main_menu.tscn`/`play_menu.tscn` go with D5; `SignalRouter` slimmed during networking work; `*.tmp`/`*.blend1` later.
+- Networking transport (2026-12-16): Steam relay via GodotSteam `SteamMultiplayerPeer` for internet play (Spacewar 480 until a real AppID; Steam Direct fee only at release, recoupable at $1000 revenue). ENet "local" path kept for same-machine tests. UPnP/port-forward no longer the plan. Spawn/RPC/authority code stays transport-agnostic.
 
-## Phases and the next step
-1. Cleanup: done (except the later items above).
-2. **Network core (next).** First step for the owner to do: fix the spawn position bug. Teach why: `World.instance_player` runs on the host only and sets `position` after `add_child`; the client's copy is created by `MultiplayerSpawner` with the scene's default transform, and the `MultiplayerSynchronizer` replicates `position` from the authority (the joining client), which starts at 0,0,0. Options: spawn data via `spawn_function`, or let the authority set its own position in `_ready` from a host-chosen spawn id. Then: disconnect/removal, UPnP only when hosting and off the main thread, remove `RPC_Timer`.
-3. Player components + synced state (D3, D4). 4. Combat (D1, D2). 5. Scenes/UI (D5). 6. Features (Disguise as real solid object chosen randomly from a list, skills, internet hosting).
-- Internet play: friends cannot use Tailscale, so plan UPnP/port-forward (UDP 12121) first, relay later if needed.
+## Phases
+1. Cleanup: done (except later items). 2. **Network core (in progress)**: spawn fix done, Steam host done, Steam join in progress, then disconnect/removal and `RPC_Timer`. 3. Player components + synced state (D3, D4). 4. Combat (D1, D2). 5. Scenes/UI (D5). 6. Features (Disguise as a real solid object chosen randomly from a list, skills).
 
 ## Skills (facts, details in docs/skill-tree.svg)
 26 skills (21 root + 5 children), 3 levels each, only Disguise coded. Blur and Uncanny Reflexes share text on purpose (separate rolls, stackable). No skill points or gold economy exists yet.
 
 ## Testing recipes
-- Two instances in the editor: Debug > Customize Run Instances > enable multiple instances, 2. Host in one, in the other type `127.0.0.1` and Join. Esc releases the mouse in a window.
-- Headless checks: `dev/*.gd` (see `file-index.md`). Import check: `flatpak run org.godotengine.Godot --headless --path . --import` and read errors.
-- Screenshot/visual check from the agent shell works (display is available), SVG check via headless Firefox `--screenshot`.
-- The agent shell has no `git`.
+- Two instances in the editor: Debug > Customize Run Instances > enable multiple instances, 2. Host Local in one, Join Local with a blank IP in the other. Click a window to give it keyboard focus. Esc releases the mouse.
+- Steam host check without the editor: `<binary> --headless --path . -s res://dev/steam_host_check.gd -- button`.
+- Headless checks: `dev/*.gd` (see `file-index.md`). Import check: `<binary> --headless --path . --import`. `<binary>` = `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64`.
+- Game logs: `~/.local/share/godot/app_userdata/AWC/logs/` (last 5 kept). Read the newest log before running any agent test when the owner reports a crash.
+- Screenshot/visual check from the agent shell works (display available); SVG check via headless Firefox `--screenshot`.
+- The agent shell has no `git` and its `ps` cannot see the owner's processes.
