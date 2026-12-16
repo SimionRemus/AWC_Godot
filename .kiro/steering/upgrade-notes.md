@@ -31,7 +31,7 @@ Findings are from static inspection only (nothing has been run). Items marked "v
 - `spawnBullets` (authority RPC) on remote peers calls `get_node("/root/World/"+name).shoot_arrow()`: node path assumes player is a direct child of World with that name. Duplicate arrow logic for authority/non-authority.
 - Arrow hit logic runs on every peer (not server-authoritative): `is_dead`/`score` mutated locally, then relies on synchronizer. Cheating and desync risk. Arrow `arrow_speed` is hard-coded to 10 in `shoot_arrow`.
 - 100 Hz RPC timer (`wait_time=0.01`) for aim and shoot state is wasteful. Reliable RPCs at that rate will saturate.
-- `NetworkManager`: `exit_game`/`delete_player` target `get_node("player "+id)` (name mismatch with `str(id)`), `peer_disconnected.connect` is added inside `exit_game`. UPnP discovery blocks startup 2 s and `_exit_tree` can crash if `upnp` setup failed. External IP label is commented out.
+- (FIXED 2026-12-16, replaced by `remove_player`) `NetworkManager`: `exit_game`/`delete_player` target `get_node("player "+id)` (name mismatch with `str(id)`), `peer_disconnected.connect` is added inside `exit_game`. UPnP discovery blocks startup 2 s and `_exit_tree` can crash if `upnp` setup failed. External IP label is commented out.
 - `PlayMenu.gd`: no validation of IP text ("to do: handle invalid IPs").
 - `hotkey_rebind_item.gd`: only the first event of an action is shown/bound; `Shoot`/`Aim` are mouse buttons (`physical_keycode` on those would be wrong if listed).
 - `base_skill_button.gd`: debug `print_debug` calls and Line2D drawing via global positions at `_ready`.
@@ -54,7 +54,7 @@ Remaining warnings/errors seen (not yet fixed, believed pre-existing):
 - 386 "couldn't resolve track" warnings: 193 animation tracks in player.tscn point to `Armature_001/Skeleton3D:mixamorig_*` (stale, other tracks use `%GeneralSkeleton`). Likely harmless leftovers; check visually.
 - "old surface format" warnings: meshes in arrow/player/tree scenes upgrade at every load until re-saved in the editor.
 - `UPNP.gd` `_exit_tree` errors when no UPnP gateway exists (as predicted).
-- `base_skill_button.gd` debug prints; UID duplicate warning for `pine_tree.tscn` (addon demo vs `_Assets/Textures/pine_tree.tscn`).
+- `base_skill_button.gd` debug prints; UID duplicate warning for `pine_tree.tscn` (FIXED 2026-12-16: the `_Assets/Textures` copy was deleted).
 - 311 `.uid` files were generated: commit them.
 - Not tested: real window rendering/visual look, two-instance networking, animation/IK visuals, UI interaction, export.
 - HTerrain: removed (see Cleanup log below).

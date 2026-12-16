@@ -310,7 +310,7 @@ func spawnBullets(id,shoot):
 @rpc("any_peer","reliable")
 func request_spawn_point():
 	var asker=multiplayer.get_remote_sender_id()
-	var tf=get_node("/root/World").get_random_spawn_transform()
+	var tf=get_node("/root/World").get_free_spawn_transform()
 	set_spawn.rpc_id(asker,tf)
 	
 @rpc("any_peer","reliable")

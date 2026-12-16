@@ -21,9 +21,6 @@ func _initialize():
 	if "noscatter" in OS.get_cmdline_user_args():
 		w.get_node("Stage2").free()
 		print("T Stage2 (scatter) removed")
-	if "noupnp" in OS.get_cmdline_user_args():
-		root.get_node("NetworkManager").upnp_node.set_script(null)
-		print("T upnp script removed (an error from NetworkManager is expected)")
 	root.add_child(w)
 	t_prev = Time.get_ticks_msec()
 func _process(_d):

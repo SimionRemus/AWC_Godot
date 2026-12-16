@@ -14,7 +14,6 @@
 <text x="48" y="162" font-size="10.5" fill="#333">join(ip): create_client(ip, PORT)</text>
 <text x="48" y="175" font-size="10.5" fill="#333">add_player(id): instantiate player.tscn, name = id</text>
 <text x="48" y="188" font-size="10.5" fill="#333">signals: disable_ui, instance_player(node)</text>
-<text x="48" y="201" font-size="10.5" fill="#333">child node UPNP.gd: port mapping, blocks 2 s at startup</text>
 <rect x="460" y="90" width="360" height="120" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="468" y="107" font-size="12" font-weight="bold" fill="#111">SignalRouter.gd</text>
 <text x="468" y="123" font-size="10.5" fill="#333">signals: pause, unpause, player_disguise_finished</text>

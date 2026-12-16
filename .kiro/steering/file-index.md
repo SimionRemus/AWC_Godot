@@ -16,14 +16,13 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 | `Player.gd` | 319 | `Scenes/player.tscn` root (CharacterBody3D, `class_name Player`) | Everything player: `_enter_tree` (authority=int(name)), `_input` (mouse look, Esc pause), `_physics_process` (movement + AnimationTree params), `shoot_arrow()`, `respawn_timer()`, RPCs `updateAim`, `spawnBullets`, `_on_timer_timeout` (RPC_Timer). State: `is_dead`, `score`, `aiming`, `reloading`, `walkSpeed/runSpeed/crouchSpeed`. Bugs: see docs/architecture.md |
 | `arrow.gd` | 32 | `Scenes/arrow.tscn` (RigidBody3D) | Flight (`apply_impulse` after `ready_to_shoot`), `_on_body_entered` hit logic, 100 s timer |
 | `Target.gd` | 16 | `Head/IK_Target_Slot/Target` (Marker3D) | Copies head pitch to IK target. Wrong node path to Camera3D |
-| `World.gd` | 22 | World root | `instance_player()`, random spawn point, plays menu animation |
+| `World.gd` | ~40 | World root | `instance_player()`, `get_free_spawn_transform()` (skips occupied spawn points), `use_full_stage` export (frees `$Stage` or `$Stage2` in `_ready`), plays menu animation |
 | `MainMenu.gd` | 47 | `UI/CanvasLayer` menu control | show/hide panels, pause/unpause, quit |
 | `PlayMenu.gd` | ~30 | PlayMenu control | `_on_host_local_pressed`, `_on_join_local_pressed` (blank IP -> 127.0.0.1), `_on_host_steam_pressed`; buttons `HostLocal_btn`, `HostLSteam_btn`, `JoinLocal_btn`; IP not validated |
 | `OptionsMenu.gd` | 8 | Options control | Return button |
 | `Environ_Options.gd` | 30 | GFX options GridContainer | SDFGI/SSAO/glow/shadow toggles on WorldEnvironment (`%WorldEnvironment`, `%DirectionalLight3D`) |
 | `FPS_Counter.gd` | 4 | Label | FPS text |
-| `UPNP.gd` | 44 | `Scenes/upnp.tscn` | UPnP discovery (blocks 2 s) + port mapping, deletes mapping on exit |
-| `Autoloads/NetworkManager.gd` | ~85 | autoload | Steam init + `run_callbacks`, `host_local`/`join_local` (ENet), `host_steam`/`_on_lobby_created` (Steam lobby + `SteamMultiplayerPeer`), `add_player`, signals `disable_ui`, `instance_player`; UPnP commented out; `delete_player` is broken |
+| `Autoloads/NetworkManager.gd` | ~85 | autoload | Steam init + `run_callbacks`, `host_local`/`join_local` (ENet), `host_steam`/`_on_lobby_created` (Steam lobby + `SteamMultiplayerPeer`), `add_player`, signals `disable_ui`, `instance_player`; `remove_player` frees a player node on `peer_disconnected` (UPnP removed) |
 | `Autoloads/Signal_Router.gd` | 34 | autoload | signals `pause`, `unpause`, `player_disguise_finished` + relay funcs |
 | `Skills/BaseSkill.gd` | 23 | `Scenes/Skills/BaseSkill.tscn` | `class_name BaseSkill`: `skill_name`, `icon`, `is_activateable_skill`, unused `_temp_code_holder` |
 | `Skills/Disguise.gd` | 39 | `Scenes/Skills/Disguise.tscn` | RPC `use_skill`/`skill_ended`, speed scaling, visibility swap Archer/Decoy; `skill_level=3` hard-coded |
@@ -38,7 +37,7 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 - `player.tscn` (6.8 MB, skeleton + 22 animations embedded inline; do not read whole). Paths: `RPC_Timer`, `Reload_Timer`, `AP_container/{AP_nock,AP_release}`, `CollisionShape3D`, `CollisionShape3D_crouch`, `RayCast3D`, `Decoy` (oak_1 instance, hidden; its StaticBody layer/mask overridden to 0), `Archer_packed/Armature/GeneralSkeleton/{Akai (skeleton=".." fix), BoneAttachment3D_head, BA3D_ArrowHand/ArrowSlot/Nocked_arrow, BA3D_BowHand/BowSlot/Bow, Aim_IK}`, `Archer_packed/AnimationPlayer`, `Head/{Camera3D, IK_Target_Slot/Target}`, `AnimationTree`, `Name`, `Score` (Label3D), `MultiplayerSynchronizer`, `ArrowsHit`, `Skill_tree`. Group `Players`. Collision layer/mask 255.
 - `arrow.tscn` (24 KB): RigidBody3D, `Arrow_mesh/{Shaft,Tip,Fearhers}`, `Arrow_Collision`, `Timer` (100 s), `MultiplayerSynchronizer`. Mass 0.5, continuous CD, contact monitor.
 - `Stage_1.tscn` + `Stage_1.tres` (13 MB scatter cache): CSG ground `Ground`, ProtonScatter groups Rocks/Grass/Flowers/Trees, uses `addons/proton_scatter/demos/assets/*.tscn`.
-- `upnp.tscn`, `Skills/{BaseSkill,Disguise,base_skill_button,skill_tree}.tscn`, `UI/{hotkey_rebind_item,resolution_control,sound_item,window_mode_control}.tscn`.
+- `Skills/{BaseSkill,Disguise,base_skill_button,skill_tree}.tscn`, `UI/{hotkey_rebind_item,resolution_control,sound_item,window_mode_control}.tscn`.
 - Stale (unreferenced, remove when `Main.tscn` exists): `UI/main_menu.tscn`, `UI/play_menu.tscn`. Duplicate unused FBX copies: `Scenes/Arrow 1.fbx`, `Scenes/FirstBow 1.fbx` (the used ones are in `_Assets/ArcherAssets/Bow_and_arrow/`).
 - Leftover temp files: `Scenes/*.tmp`, `Scenes/Skills/skiF95A.tmp`, `_Assets/Props/Tre8BDD.tmp`, `*.blend1` (owner: clean later).
 
@@ -60,4 +59,4 @@ Verified 2026-12-16 against the working tree. Paths are `res://` relative. "Used
 Forward Backward Left Right (WASD + arrows), Jump, Sprint, Crouch, Dance (P), Die (L, debug), ToggleMouseCaptured (Esc), Aim (RMB), Shoot (LMB), Skills (Tab), Trigger_Skill_1..4 (1..4).
 
 ## Dev helpers (`dev/`, not shipped, headers explain usage)
-`smoke_host_shoot.gd` (headless host + shoot), `two_peer_move.gd` (host/client processes, movement), `inspect_animation.gd` (animation state dump), `screenshot_player.gd` (windowed screenshot of player 1; needs a display). Also `time_startup.gd`, `time_upnp.gd`, `steam_init_check.gd`, `steam_host_check.gd` (`-- button` presses the real Steam host button). Run with `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 [--headless] --path . -s res://dev/<file>.gd`.
+`smoke_host_shoot.gd` (headless host + shoot), `two_peer_move.gd` (host/client processes, movement), `inspect_animation.gd` (animation state dump), `screenshot_player.gd` (windowed screenshot of player 1; needs a display). Also `time_startup.gd`, `steam_init_check.gd`, `steam_host_check.gd` (`-- button` presses the real Steam host button). Run with `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 [--headless] --path . -s res://dev/<file>.gd`.

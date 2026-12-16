@@ -41,7 +41,7 @@ flowchart TD
 	- **Local**: ENet on port 12121 (`host_local` / `join_local`, blank IP = `127.0.0.1`). For tests on one machine.
 	- **Steam**: GodotSteam `SteamMultiplayerPeer` over Steam's relay, AppID 480 (Spacewar) until the game has its own. The host creates a friends-only lobby tagged with the project name (`host_steam`); friends join by Steam invite (`join_requested` -> `joinLobby` -> `lobby_joined` -> `connect_to_lobby`). No IPs or port forwarding. `Steam.run_callbacks()` runs every frame in `NetworkManager._process`.
 	- Steam does not work when Godot runs as a Flatpak (the sandbox's PID namespace makes the Steam client kill the game). Use the official Godot binary or an exported build.
-- UPnP port mapping is disabled (it blocked startup for 8 s on this network).
+- UPnP port mapping was removed (it blocked startup for 8 s on this network; Steam relay replaces it).
 - The host creates every player node (`NetworkManager.add_player`, called for itself and on `peer_connected`). `MultiplayerSpawner` copies it to the clients.
 - Each player node is named after its peer id. `_enter_tree` sets the multiplayer authority to that id, so **each client simulates its own movement** and the `MultiplayerSynchronizer` sends it to the others.
 - The synchronizer replicates 22 properties: position, rotation, head pitch, 15 `AnimationTree` parameters, nocked arrow visibility, and the name and score label texts.
@@ -67,7 +67,6 @@ flowchart TD
 | `Scripts/World.gd` | places new players at spawn points, menu animation | ~20 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
 | `Scripts/Skills/*` | skill tree buttons, `BaseSkill`, `Disguise` | small |
-| `Scripts/UPNP.gd` | port mapping; currently not instantiated (blocked startup for 8 s) | ~40 |
 
 ## Problems found
 
@@ -82,4 +81,4 @@ The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Arc
 7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`.
 8. **UI lives inside the level scene.** Menus, settings and gameplay HUD are all in `World.tscn`. Standalone `Scenes/UI/main_menu.tscn` and `play_menu.tscn` exist but are stale and unused.
 9. **Dead code and runtime baggage.** The Cyclops level-builder autoload loads in the shipped game. (The HTerrain addon, `GFX_other` and the empty `Draw_Strength` stub were already removed.) There is an unused `world_environment` variable in `OptionsMenu.gd`, and wrong node paths in `Player.gd` and `Target.gd`.
-10. ~~**UPnP blocks startup**~~ Measured 8 s here (the router does not answer). The UPnP node creation is now commented out; Steam's relay replaces port mapping for internet play.
+10. ~~**UPnP blocks startup**~~ Measured 8 s here (the router does not answer). The UPnP code and scene were deleted (2026-12-16); Steam's relay replaces port mapping for internet play.

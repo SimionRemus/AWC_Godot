@@ -1,74 +1,51 @@
-[gd_scene load_steps=46 format=3 uid="uid://ea8lrdk87m1"]
+[gd_scene format=3 uid="uid://ea8lrdk87m1"]
 
 [ext_resource type="Texture2D" uid="uid://c1715xe5gb6al" path="res://_Assets/Textures/slot1_albedo_bump.png" id="1_7oljq"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter.gd" id="1_xcjun"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_v7ls0"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="3_lad65"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="4_5h65m"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="5_mph6q"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="6_1y63j"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_shape.gd" id="7_t0stj"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="8_30prv"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="9_n5vgn"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_7nr8y"]
-[ext_resource type="Script" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="12_yln4n"]
+[ext_resource type="Script" uid="uid://dgqq1tf8prx5s" path="res://addons/proton_scatter/src/scatter.gd" id="1_xcjun"]
+[ext_resource type="Script" uid="uid://ba8jou0xje0c7" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="2_v7ls0"]
+[ext_resource type="Script" uid="uid://gjjh4mw1wn51" path="res://addons/proton_scatter/src/modifiers/create_inside_random.gd" id="3_lad65"]
+[ext_resource type="Script" uid="uid://b0332hlb7q5t1" path="res://addons/proton_scatter/src/modifiers/randomize_transforms.gd" id="4_5h65m"]
+[ext_resource type="Script" uid="uid://b5s7ggmsi8g5u" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="4_b8u72"]
+[ext_resource type="Script" uid="uid://dc4rwlje6dfca" path="res://addons/proton_scatter/src/modifiers/relax.gd" id="5_mph6q"]
+[ext_resource type="Script" uid="uid://it6ja2wjneak" path="res://addons/proton_scatter/src/modifiers/project_on_geometry.gd" id="6_1y63j"]
+[ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="7_t0stj"]
+[ext_resource type="Script" uid="uid://devkng6iaf5do" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="8_30prv"]
+[ext_resource type="Script" uid="uid://stwgokpcvk0m" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="9_n5vgn"]
+[ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_7nr8y"]
+[ext_resource type="Script" uid="uid://6mvg0gb77knh" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="12_yln4n"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1moyx"]
 albedo_texture = ExtResource("1_7oljq")
 uv1_scale = Vector3(0.2, 0.2, 0.2)
 uv1_triplanar = true
 
-[sub_resource type="Resource" id="Resource_a3yyl"]
+[sub_resource type="Resource" id="Resource_xbh3k"]
 script = ExtResource("3_lad65")
 amount = 100
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_olohs"]
+[sub_resource type="Resource" id="Resource_f65i5"]
 script = ExtResource("4_5h65m")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_7t6bt"]
+[sub_resource type="Resource" id="Resource_j3e1v"]
 script = ExtResource("5_mph6q")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_ampme"]
+[sub_resource type="Resource" id="Resource_uxekn"]
 script = ExtResource("6_1y63j")
-ray_direction = Vector3(0, -1, 0)
 ray_length = 100.0
 ray_offset = 5.0
-remove_points_on_miss = true
-align_with_collision_normal = false
-max_slope = 90.0
-collision_mask = 1
-exclude_mask = 0
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_1v65o"]
+[sub_resource type="Resource" id="Resource_4sq3n"]
 script = ExtResource("2_v7ls0")
-stack = Array[Resource("res://addons/proton_scatter/src/modifiers/base_modifier.gd")]([SubResource("Resource_a3yyl"), SubResource("Resource_olohs"), SubResource("Resource_7t6bt"), SubResource("Resource_ampme")])
+stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_xbh3k"), SubResource("Resource_f65i5"), SubResource("Resource_j3e1v"), SubResource("Resource_uxekn")])
 
 [sub_resource type="Resource" id="Resource_ba0kw"]
 script = ExtResource("8_30prv")
@@ -88,57 +65,33 @@ closed = false
 thickness = 5.0
 curve = SubResource("Curve3D_xxcqg")
 
-[sub_resource type="Resource" id="Resource_yhwi4"]
+[sub_resource type="Resource" id="Resource_lascg"]
 script = ExtResource("3_lad65")
 amount = 100000
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_w5skh"]
+[sub_resource type="Resource" id="Resource_ot28h"]
 script = ExtResource("4_5h65m")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale = Vector3(0.5, 0.5, 0.5)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_eej4j"]
+[sub_resource type="Resource" id="Resource_6vl0h"]
 script = ExtResource("5_mph6q")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_juvmk"]
+[sub_resource type="Resource" id="Resource_enwe8"]
 script = ExtResource("6_1y63j")
-ray_direction = Vector3(0, -1, 0)
 ray_length = 100.0
 ray_offset = 5.0
-remove_points_on_miss = true
-align_with_collision_normal = false
-max_slope = 90.0
-collision_mask = 1
-exclude_mask = 0
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_1woqd"]
+[sub_resource type="Resource" id="Resource_t8dj8"]
 script = ExtResource("2_v7ls0")
-stack = Array[Resource("res://addons/proton_scatter/src/modifiers/base_modifier.gd")]([SubResource("Resource_yhwi4"), SubResource("Resource_w5skh"), SubResource("Resource_eej4j"), SubResource("Resource_juvmk")])
+stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_lascg"), SubResource("Resource_ot28h"), SubResource("Resource_6vl0h"), SubResource("Resource_enwe8")])
 
 [sub_resource type="Curve3D" id="Curve3D_bc0i1"]
 bake_interval = 1.0
@@ -158,57 +111,35 @@ curve = SubResource("Curve3D_bc0i1")
 script = ExtResource("8_30prv")
 size = Vector3(100, 1, 100)
 
-[sub_resource type="Resource" id="Resource_4gi3f"]
+[sub_resource type="Resource" id="Resource_xa126"]
 script = ExtResource("3_lad65")
 amount = 100
-enabled = true
 override_global_seed = true
 custom_seed = 3
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_cyxtp"]
+[sub_resource type="Resource" id="Resource_m81ty"]
 script = ExtResource("4_5h65m")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(20, 360, 20)
 scale = Vector3(0.1, 0.1, 0.1)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_41fe1"]
+[sub_resource type="Resource" id="Resource_005gm"]
 script = ExtResource("5_mph6q")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_pg7vi"]
+[sub_resource type="Resource" id="Resource_ymdf8"]
 script = ExtResource("6_1y63j")
-ray_direction = Vector3(0, -1, 0)
 ray_length = 100.0
 ray_offset = 5.0
-remove_points_on_miss = true
-align_with_collision_normal = false
-max_slope = 90.0
-collision_mask = 1
-exclude_mask = 0
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_xjgmk"]
+[sub_resource type="Resource" id="Resource_7owas"]
 script = ExtResource("2_v7ls0")
-stack = Array[Resource("res://addons/proton_scatter/src/modifiers/base_modifier.gd")]([SubResource("Resource_4gi3f"), SubResource("Resource_cyxtp"), SubResource("Resource_41fe1"), SubResource("Resource_pg7vi")])
+stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_xa126"), SubResource("Resource_m81ty"), SubResource("Resource_005gm"), SubResource("Resource_ymdf8")])
 
 [sub_resource type="Resource" id="Resource_gya2w"]
 script = ExtResource("8_30prv")
@@ -228,57 +159,34 @@ closed = false
 thickness = 5.0
 curve = SubResource("Curve3D_b7re6")
 
-[sub_resource type="Resource" id="Resource_ur4gu"]
+[sub_resource type="Resource" id="Resource_e0oj7"]
 script = ExtResource("3_lad65")
 amount = 700
-enabled = true
 override_global_seed = true
-custom_seed = 0
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_jx6wo"]
+[sub_resource type="Resource" id="Resource_urglv"]
 script = ExtResource("4_5h65m")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(7, 360, 7)
 scale = Vector3(0.3, 0.3, 0.3)
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_o4nsf"]
+[sub_resource type="Resource" id="Resource_t0pm4"]
 script = ExtResource("5_mph6q")
-iterations = 3
 offset_step = 0.2
 consecutive_step_multiplier = 0.75
-use_computeshader = true
-enabled = true
-override_global_seed = false
-custom_seed = 0
 restrict_height = true
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_qj1e8"]
+[sub_resource type="Resource" id="Resource_6lk1e"]
 script = ExtResource("6_1y63j")
-ray_direction = Vector3(0, -1, 0)
 ray_length = 100.0
 ray_offset = 5.0
-remove_points_on_miss = true
-align_with_collision_normal = false
-max_slope = 90.0
-collision_mask = 1
-exclude_mask = 0
-enabled = true
-override_global_seed = false
-custom_seed = 0
-restrict_height = false
-reference_frame = 0
 
-[sub_resource type="Resource" id="Resource_rlpy3"]
+[sub_resource type="Resource" id="Resource_hel7y"]
 script = ExtResource("2_v7ls0")
-stack = Array[Resource("res://addons/proton_scatter/src/modifiers/base_modifier.gd")]([SubResource("Resource_ur4gu"), SubResource("Resource_jx6wo"), SubResource("Resource_o4nsf"), SubResource("Resource_qj1e8")])
+stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_e0oj7"), SubResource("Resource_urglv"), SubResource("Resource_t0pm4"), SubResource("Resource_6lk1e")])
 
 [sub_resource type="Resource" id="Resource_akuxg"]
 script = ExtResource("8_30prv")
@@ -298,123 +206,123 @@ closed = false
 thickness = 5.0
 curve = SubResource("Curve3D_l6km3")
 
-[node name="Stage" type="Node3D"]
+[node name="Stage" type="Node3D" unique_id=1022267965]
 
-[node name="Ground" type="CSGBox3D" parent="."]
+[node name="Ground" type="CSGBox3D" parent="." unique_id=1439490872]
 use_collision = true
 collision_layer = 255
 collision_mask = 255
 size = Vector3(100, 10, 100)
 material = SubResource("StandardMaterial3D_1moyx")
 
-[node name="Rocks" type="Node3D" parent="."]
+[node name="Rocks" type="Node3D" parent="." unique_id=878642894]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 script = ExtResource("1_xcjun")
 keep_static_colliders = true
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_1v65o")
+modifier_stack = SubResource("Resource_4sq3n")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(10, 10, 10)
 
-[node name="ScatterShape" type="Node3D" parent="Rocks"]
+[node name="ScatterShape" type="Node3D" parent="Rocks" unique_id=871263430]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 shape = SubResource("Resource_ba0kw")
 
-[node name="ScatterShape2" type="Node3D" parent="Rocks"]
+[node name="ScatterShape2" type="Node3D" parent="Rocks" unique_id=1811135447]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_m5wyt")
 
-[node name="ScatterItem" type="Node3D" parent="Rocks"]
+[node name="ScatterItem" type="Node3D" parent="Rocks" unique_id=8435842]
 script = ExtResource("10_7nr8y")
 path = "res://addons/proton_scatter/demos/assets/large_rock.tscn"
 
-[node name="Grass" type="Node3D" parent="."]
+[node name="Grass" type="Node3D" parent="." unique_id=1715937768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 script = ExtResource("1_xcjun")
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_1woqd")
+modifier_stack = SubResource("Resource_t8dj8")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(10, 10, 10)
 
-[node name="ScatterShape2" type="Node3D" parent="Grass"]
+[node name="ScatterShape2" type="Node3D" parent="Grass" unique_id=1902187548]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_fw8vp")
 
-[node name="ScatterShape" type="Node3D" parent="Grass"]
+[node name="ScatterShape" type="Node3D" parent="Grass" unique_id=97420590]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 shape = SubResource("Resource_qgdba")
 
-[node name="ScatterItem" type="Node3D" parent="Grass"]
+[node name="ScatterItem" type="Node3D" parent="Grass" unique_id=1842227155]
 script = ExtResource("10_7nr8y")
 path = "res://addons/proton_scatter/demos/assets/grass_2.tscn"
 
-[node name="Flowers" type="Node3D" parent="."]
+[node name="Flowers" type="Node3D" parent="." unique_id=2034958920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 script = ExtResource("1_xcjun")
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_xjgmk")
+modifier_stack = SubResource("Resource_7owas")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(10, 10, 10)
 
-[node name="ScatterShape" type="Node3D" parent="Flowers"]
+[node name="ScatterShape" type="Node3D" parent="Flowers" unique_id=482354893]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 shape = SubResource("Resource_gya2w")
 
-[node name="ScatterShape2" type="Node3D" parent="Flowers"]
+[node name="ScatterShape2" type="Node3D" parent="Flowers" unique_id=1828409605]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_4m8ie")
 
-[node name="ScatterItem" type="Node3D" parent="Flowers"]
+[node name="ScatterItem" type="Node3D" parent="Flowers" unique_id=893235249]
 script = ExtResource("10_7nr8y")
 source_scale_multiplier = 3.0
 path = "res://addons/proton_scatter/demos/assets/bush.tscn"
 
-[node name="Trees" type="Node3D" parent="."]
+[node name="Trees" type="Node3D" parent="." unique_id=388055426]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, 0)
 script = ExtResource("1_xcjun")
 keep_static_colliders = true
 force_rebuild_on_load = false
-modifier_stack = SubResource("Resource_rlpy3")
+modifier_stack = SubResource("Resource_hel7y")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(10, 10, 10)
 
-[node name="ScatterShape2" type="Node3D" parent="Trees"]
+[node name="ScatterShape2" type="Node3D" parent="Trees" unique_id=944771019]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 shape = SubResource("Resource_akuxg")
 
-[node name="ScatterShape" type="Node3D" parent="Trees"]
+[node name="ScatterShape" type="Node3D" parent="Trees" unique_id=1489350224]
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_foppo")
 
-[node name="ScatterItem" type="Node3D" parent="Trees"]
+[node name="ScatterItem" type="Node3D" parent="Trees" unique_id=1551484085]
 script = ExtResource("10_7nr8y")
 source_scale_multiplier = 2.0
 path = "res://addons/proton_scatter/demos/assets/pine_tree.tscn"
 
-[node name="ScatterItem2" type="Node3D" parent="Trees"]
+[node name="ScatterItem2" type="Node3D" parent="Trees" unique_id=339563639]
 script = ExtResource("10_7nr8y")
 path = "res://_Assets/Props/scenes/oak_1.tscn"
 
-[node name="ScatterItem3" type="Node3D" parent="Trees"]
+[node name="ScatterItem3" type="Node3D" parent="Trees" unique_id=1895225089]
 script = ExtResource("10_7nr8y")
 path = "res://_Assets/Props/scenes/maple_autumn_2.tscn"
 
-[node name="ScatterItem4" type="Node3D" parent="Trees"]
+[node name="ScatterItem4" type="Node3D" parent="Trees" unique_id=1683881032]
 script = ExtResource("10_7nr8y")
 path = "res://_Assets/Props/scenes/oak_3.tscn"
 
-[node name="ScatterCache" type="Node3D" parent="."]
+[node name="ScatterCache" type="Node3D" parent="." unique_id=1702942198]
 script = ExtResource("12_yln4n")
 cache_file = "res://Stage_1.tres"

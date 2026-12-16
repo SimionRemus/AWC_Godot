@@ -15,7 +15,7 @@ Multiplayer 3D archer-shooter prototype in Godot. Repo: github.com/SimionRemus/A
 - Main scene: `res://Scenes/World.tscn` (contains menus, environment, Stage_1 instance, spawn points).
 
 ## Layout
-- `Scenes/` World, player, arrow, upnp, Stage_1, `UI/`, `Skills/`.
+- `Scenes/` World, player, arrow, Stage_1, `UI/`, `Skills/`.
 - `Scripts/` all project GDScript. `Autoloads/` = NetworkManager, Signal_Router.
 - `Shaders/` GlobalScaleShader (world-space measurement grid), GridShader.
 - `_Assets/` 383 MB: archer (Mixamo-rigged, `Archer_packed.glb`, `AnimationLibrary.res`), bow/arrow FBX, props (trees), textures, UI theme, HDRI sky (97 MB .exr).

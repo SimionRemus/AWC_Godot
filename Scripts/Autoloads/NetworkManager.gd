@@ -31,6 +31,7 @@ func host_local():
 	peer.create_server(PORT)
 	multiplayer.multiplayer_peer=peer
 	multiplayer.peer_connected.connect(add_player)
+	multiplayer.peer_disconnected.connect(remove_player)
 	add_player()
 #	cam.current = false
 #	ui.visible = false
@@ -52,6 +53,7 @@ func _on_lobby_created(result, lobby_id):
 		return
 	multiplayer.multiplayer_peer = steam_peer
 	multiplayer.peer_connected.connect(add_player)
+	multiplayer.peer_disconnected.connect(remove_player)
 	add_player()
 	emit_signal("disable_ui")
 
@@ -78,9 +80,6 @@ func _on_lobby_joined(lobby_id, _permissions, _locked, response):
 	emit_signal("disable_ui")
 
 
-
-
-
 	
 func join_local(ip="127.0.0.1"):
 	# print_debug(ip)
@@ -96,12 +95,7 @@ func add_player(id=1):
 #	call_deferred("add_child",player)
 	emit_signal("instance_player",player)
 
-func exit_game(id):
-	multiplayer.peer_disconnected.connect(delete_player)
-	delete_player(id)
-
-func delete_player(id):
-	rpc("_delete_player",id)
-	
-@rpc("any_peer","call_local") func _delete_player(id):
-	get_node("player "+str(id)).queue_free()
+func remove_player(id):
+	var p=get_node_or_null("/root/World/"+str(id))
+	if p:
+		p.queue_free()
