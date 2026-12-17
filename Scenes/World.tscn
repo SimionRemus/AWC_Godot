@@ -65,6 +65,9 @@ shader_parameter/flatness = 3.5
 shader_parameter/density = 0.05
 shader_parameter/grad_tex = SubResource("GradientTexture1D_llw0l")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7sya"]
+albedo_color = Color(0, 0.188235, 0, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_iq080"]
 render_priority = 0
 shader = ExtResource("3_puoxg")
@@ -75,9 +78,6 @@ shader_parameter/primary_tick_thickness = 0.01
 shader_parameter/secondary_tick_thickness = 0.005
 shader_parameter/primary_tick_increment = 10.0
 shader_parameter/secondary_tick_increment = 1.0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7sya"]
-albedo_color = Color(0, 0.188235, 0, 1)
 
 [sub_resource type="Animation" id="Animation_m7grl"]
 resource_name = "MainScreenAnimation"
@@ -119,7 +119,6 @@ _data = {
 
 [node name="World" type="Node3D" unique_id=1789709024]
 script = ExtResource("1_ux20h")
-use_full_stage = true
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1428461900]
 _spawnable_scenes = PackedStringArray("uid://cob4ibqivgyq3")
@@ -153,7 +152,15 @@ material = SubResource("ShaderMaterial_slr3f")
 
 [node name="Stage" type="Node3D" parent="." unique_id=1164760997]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Stage" unique_id=875933314]
+[node name="wall" type="CSGBox3D" parent="Stage" unique_id=1710423809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.161377, 8.9070635, -31.847242)
+use_collision = true
+collision_layer = 255
+collision_mask = 255
+size = Vector3(25.677246, 13.5224, 1.6713867)
+material = SubResource("StandardMaterial3D_r7sya")
+
+[node name="floor" type="CSGBox3D" parent="Stage" unique_id=875933314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4.5, 0)
 use_collision = true
 collision_layer = 255
@@ -161,7 +168,7 @@ collision_mask = 255
 size = Vector3(50, 9.15448, 50)
 material = SubResource("ShaderMaterial_iq080")
 
-[node name="CSGBox3D2" type="CSGBox3D" parent="Stage" unique_id=946685247]
+[node name="platform" type="CSGBox3D" parent="Stage" unique_id=946685247]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -21.3619)
 use_collision = true
 collision_layer = 255
@@ -169,7 +176,7 @@ collision_mask = 255
 size = Vector3(50, 1, 20)
 material = SubResource("StandardMaterial3D_r7sya")
 
-[node name="CSGBox3D3" type="CSGBox3D" parent="Stage" unique_id=215496415]
+[node name="step" type="CSGBox3D" parent="Stage" unique_id=215496415]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.0919, 0.781789, -19.0569)
 use_collision = true
 collision_layer = 255
@@ -179,6 +186,7 @@ material = SubResource("StandardMaterial3D_r7sya")
 
 [node name="Stage2" parent="." unique_id=476406491 instance=ExtResource("4_lb67m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+visible = false
 
 [node name="UI" type="Control" parent="." unique_id=520944256]
 layout_mode = 3
@@ -706,13 +714,13 @@ bus = &"Music"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
 
 [node name="SP_1" type="Node3D" parent="SpawnPoints" unique_id=46569768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 13.5669)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4414549, 13.5669)
 
 [node name="SP_2" type="Node3D" parent="SpawnPoints" unique_id=800128071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.9343, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.356731, 2.964057, -20.222414)
 
 [node name="SP_3" type="Node3D" parent="SpawnPoints" unique_id=1256715245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.4414549, 0)
 
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Play_Button" to="UI" method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Play_Button" to="UI/CanvasLayer/MainMenu" method="_on_play_button_pressed" flags=18]

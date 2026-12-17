@@ -10,6 +10,7 @@ extends Control
 
 func _ready():
 	NetworkManager.disable_ui.connect(_show_game_UI)
+	NetworkManager.server_lost.connect(_on_server_lost)
 	SignalRouter.pause.connect(_pause)
 	SignalRouter.unpause.connect(_unpause)
 
@@ -45,3 +46,11 @@ func _unpause():
 	play_button.show()
 	main_menu.hide()
 	options_menu.hide()
+
+func _on_server_lost():
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	gameplay_ui.hide()
+	options_menu.hide()
+	play_menu.hide()
+	main_menu.show()
+	play_button.show()

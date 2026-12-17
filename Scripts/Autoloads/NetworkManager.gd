@@ -9,11 +9,14 @@ var game_tag:String=ProjectSettings.get_setting("application/config/name")
 @export var playerScene: PackedScene
 signal disable_ui()
 signal instance_player(player_node)
+signal server_lost()
 @export var PORT:int=12121
 @export var external_IP:String
 
 func _ready():
 	playerScene=preload("res://Scenes/player.tscn")
+	multiplayer.server_disconnected.connect(_on_server_disconnected)
+
 	### Steam stuff
 	var r=Steam.steamInitEx(480,false)
 	print("Steam init: ",r)
@@ -99,3 +102,11 @@ func remove_player(id):
 	var p=get_node_or_null("/root/World/"+str(id))
 	if p:
 		p.queue_free()
+
+func _on_server_disconnected():
+	print("host lost")
+	multiplayer.multiplayer_peer=OfflineMultiplayerPeer.new()
+	peer=ENetMultiplayerPeer.new()
+	for p in get_tree().get_nodes_in_group("Players"):
+		p.queue_free()
+	server_lost.emit()

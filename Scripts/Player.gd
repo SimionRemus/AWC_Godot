@@ -62,6 +62,8 @@ var arrow_scene=preload("res://Scenes/arrow.tscn")
 @export var arrow_speed:float
 signal ready_to_shoot
 var reloading=false
+const draw_time:float=1.07
+var aim_started_ms:int=0
 var shooting:bool=false
 var shooting_sound_started:bool=false
 @export var is_dead:bool
@@ -78,6 +80,7 @@ func _enter_tree():
 	
 func _ready():
 	#print_debug(position)
+	nocked_arrow.visible=false
 	if not is_multiplayer_authority():
 		return
 	if not multiplayer.is_server():
@@ -110,6 +113,10 @@ func _input(event):
 			head.rotation.x=clamp(head.rotation.x,deg_to_rad(-85),deg_to_rad(90))
 			head.rotation.y=0
 			head.rotation.z=0
+	if Input.is_action_just_pressed("Aim") or Input.is_action_just_released("Aim"):
+		rpc("updateAim",name,Input.is_action_pressed("Aim"))
+	if Input.is_action_just_pressed("Shoot") and aiming and not reloading and !crouch_raycast and Time.get_ticks_msec()-aim_started_ms>=draw_time*1000:
+		rpc("spawnBullets")
 	if Input.is_action_just_pressed("ToggleMouseCaptured"):
 		if mouse_mode_captured:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -246,6 +253,12 @@ func shoot_arrow():
 	reload_timer.start()
 	reloading=true
 	_on_reload_timer()
+	aiming=false
+	aim_ik.stop()
+	general_skeleton.clear_bones_global_pose_override()
+	animation_tree.set("parameters/conditions/Aim",false)
+	animation_tree.set("parameters/conditions/NotAim",true)
+
 	
 
 func end_of_dance():
@@ -269,6 +282,9 @@ func respawn_timer():
 func _on_reload_timer():
 	await reload_timer.timeout
 	reloading=false
+	if aiming:
+		nocked_arrow.visible=true
+
 
 ###RPCs
 
@@ -283,6 +299,7 @@ func updateAim(id,aim):
 			return
 	
 	if aiming and !crouch_raycast:
+		aim_started_ms=Time.get_ticks_msec()
 		aim_ik.start()
 		animation_tree.set("parameters/conditions/Aim",aiming)
 		animation_tree.set("parameters/conditions/NotAim",!aiming)
@@ -296,16 +313,9 @@ func updateAim(id,aim):
 		nocked_arrow.visible=false
 
 @rpc("reliable","authority","call_local")
-func spawnBullets(id,shoot):
-	if not is_multiplayer_authority():
-		if name==id:
-			shooting=shoot
-			if shooting:
-				get_node("/root/World/"+name).shoot_arrow()
-	else:
-		shooting=Input.is_action_just_pressed("Shoot")&& aiming and not reloading
-		if shooting:
-			self.shoot_arrow()
+func spawnBullets():
+	shoot_arrow()
+
 
 @rpc("any_peer","reliable")
 func request_spawn_point():
@@ -317,12 +327,6 @@ func request_spawn_point():
 func set_spawn(tf:Transform3D):
 	transform=tf
 	#print("spawned at ", tf.origin)
-
-func _on_timer_timeout():
-	if is_multiplayer_authority():
-		rpc("updateAim",name,Input.is_action_pressed("Aim"))
-		rpc("spawnBullets",name,Input.is_action_just_pressed("Shoot")&& aiming and not reloading)
-
 
 func connect_skill_signals()->void:
 	skill_tree.get_node("Skill_container/Disguise").connect("disguise_triggered",on_disguise_triggered)

@@ -21,8 +21,8 @@ func _ready():
 #		get_global_rect().size
 		line_2d.add_point(global_position+size/2)
 		line_2d.add_point(get_parent().global_position + get_parent().size/2)
-		print_debug(global_position+size/2)
-		print_debug(get_global_rect().position+get_global_rect().size/2)
+		#print_debug(global_position+size/2)
+		#print_debug(get_global_rect().position+get_global_rect().size/2)
 #		print_debug(get_parent().global_position + get_parent().size/2)
 func _on_gui_input(event):
 	if not disabled:
