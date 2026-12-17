@@ -1,6 +1,6 @@
 extends Marker3D
 
-@onready var camera_3d = $"../../Head/Camera3D"
+@onready var camera_3d = $"../../Camera3D"
 @onready var head = $"../.."
 
 # Called when the node enters the scene tree for the first time.

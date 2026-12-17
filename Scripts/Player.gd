@@ -35,7 +35,7 @@ signal unpause
 @onready var spawn_points=get_node("/root/World/SpawnPoints")
 
 
-@onready var ik_target_slot = $IK_Target_Slot
+@onready var ik_target_slot = $Head/IK_Target_Slot
 @onready var nocked_arrow = $Archer_packed/Armature/GeneralSkeleton/BA3D_ArrowHand/ArrowSlot
 
 const default_walkSpeed:float= 5.0
@@ -102,6 +102,10 @@ func _process(delta):
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			pause_mouse_movement=false
+	if animation_tree.get("parameters/playback").get_current_node()=="Death" and aim_ik.is_running(): # Maybe allow this as a feature?
+		aim_ik.stop()
+		nocked_arrow.visible=false
+
 
 func _input(event):
 	if not is_multiplayer_authority():
@@ -114,8 +118,8 @@ func _input(event):
 			head.rotation.y=0
 			head.rotation.z=0
 	if Input.is_action_just_pressed("Aim") or Input.is_action_just_released("Aim"):
-		rpc("updateAim",name,Input.is_action_pressed("Aim"))
-	if Input.is_action_just_pressed("Shoot") and aiming and not reloading and !crouch_raycast and Time.get_ticks_msec()-aim_started_ms>=draw_time*1000:
+		rpc("updateAim",name,Input.is_action_pressed("Aim") and not pause_mouse_movement)
+	if Input.is_action_just_pressed("Shoot") and not pause_mouse_movement and aiming and not reloading and !crouch_raycast and Time.get_ticks_msec()-aim_started_ms>=draw_time*1000 and not is_dead:
 		rpc("spawnBullets")
 	if Input.is_action_just_pressed("ToggleMouseCaptured"):
 		if mouse_mode_captured:
@@ -173,7 +177,7 @@ func _physics_process(delta):
 		if(is_on_floor()):
 			velocity.x = move_toward(velocity.x, 0, 0.00001)
 			velocity.z = move_toward(velocity.z, 0, 0.00001)
-
+			
 	#Animation stuff
 	animation_tree.set("parameters/Onground/Crouch_walk/blend_position",input_dir)
 	animation_tree.set("parameters/Onground/Stand_walk/blend_position",input_dir)
@@ -186,8 +190,10 @@ func _physics_process(delta):
 	animation_tree.set("parameters/Onground/conditions/standing",!Input.is_action_pressed("Crouch") and !Input.is_action_pressed("Sprint") and is_on_floor() and !crouch_raycast)
 	animation_tree.set("parameters/conditions/jump",!is_on_floor())
 	animation_tree.set("parameters/conditions/landed",!was_on_floor and is_on_floor())
-	animation_tree.set("parameters/Onground/conditions/outside",!is_on_floor() or !was_on_floor and is_on_floor() or Input.is_action_just_pressed("Dance") or Input.is_action_just_pressed("Aim"))
+	animation_tree.set("parameters/Onground/conditions/outside",!is_on_floor() or !was_on_floor and is_on_floor() or Input.is_action_just_pressed("Dance") or (Input.is_action_just_pressed("Aim") and not pause_mouse_movement))
 	animation_tree.set("parameters/conditions/dance", Input.is_action_just_pressed("Dance"))
+	if Input.is_action_just_pressed("Die"):
+		is_dead=true
 	animation_tree.set("parameters/conditions/death", Input.is_action_just_pressed("Die") or is_dead)
 	
 	if(was_respawned):
@@ -278,6 +284,12 @@ func respawn_timer():
 	spawn_rand_point()
 	for a in arrows_hit.get_children():
 		a.queue_free()
+	aiming=false
+	aim_ik.stop()
+	animation_tree.set("parameters/conditions/Aim",false)
+	animation_tree.set("parameters/conditions/NotAim",true)
+	nocked_arrow.visible=false
+
 
 func _on_reload_timer():
 	await reload_timer.timeout
@@ -294,9 +306,8 @@ func updateAim(id,aim):
 		if name==id:
 			aiming=aim
 	else:
-		aiming=Input.is_action_pressed("Aim")
-		if pause_mouse_movement:
-			return
+		aiming=Input.is_action_pressed("Aim") and not pause_mouse_movement
+
 	
 	if aiming and !crouch_raycast:
 		aim_started_ms=Time.get_ticks_msec()
