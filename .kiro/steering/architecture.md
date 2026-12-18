@@ -10,18 +10,25 @@ inclusion: always
 - `World.tscn` has a `MultiplayerSpawner` (spawn_path `..`, scene `player.tscn`, limit 8) which replicates the host-added players to clients.
 - Authority: `Player._enter_tree` sets `multiplayer_authority = name.to_int()`. Only the authority processes input/physics.
 - `Player.tscn` `MultiplayerSynchronizer` replicates: position, Head rotation, rotation, AnimationTree condition params (dance/death/jump/...), and others (see `SceneReplicationConfig_ngspo`).
-- `RPC_Timer` (0.01 s, physics callback) in the player calls `_on_timer_timeout` which RPCs `updateAim` (any_peer, reliable, call_local) and `spawnBullets` (authority, reliable, call_local) at ~100 Hz.
-- Arrows are NOT spawner-replicated. Each peer instantiates its own arrow via the `spawnBullets` RPC and simulates it locally; arrow has a synchronizer for position/rotation/visible.
+- RPCs are event-driven (updated 2026-12-17; the 100 Hz `RPC_Timer` is gone): `updateAim(id, aim)` (any_peer, reliable, call_local) is sent from `_input` when Aim is pressed or released, with `aim` = RMB held and not `pause_mouse_movement`; `spawnBullets()` (authority, reliable, call_local) is sent once per shot and runs `shoot_arrow()` on every peer. Shot condition: aiming, drawn for `draw_time` (1.07 s), not reloading, not under a ceiling, not dead, skill tree closed. A shot ends the aim state on every peer (RMB must be pressed again).
+- Not synced by the `MultiplayerSynchronizer` (only position, rotation, head rotation, AnimationTree conditions are): `aiming`, `is_dead`, `score`. Each peer keeps its own copy, set by RPC or by its own arrow hit logic. A late joiner does not see an ongoing aim.
+- `NetworkManager` connects `multiplayer.server_disconnected` once; on a client it swaps in an offline peer, a fresh ENet peer, frees all `Players` nodes and emits `server_lost`; `MainMenu` then shows the main menu and releases the mouse.
+- Arrows are NOT spawner-replicated. Each peer instantiates its own arrow via the `spawnBullets` RPC and simulates it locally; arrow has a synchronizer for position/rotation/visible (position/rotation are local to the parent, which changes when the arrow is reparented on a hit; possible jitter on remote peers, untested).
 
 ## Player (`Scripts/Player.gd`, `CharacterBody3D`, group `Players`)
 - FPS controller: walk/run/crouch, jump, mouse look (Head pitch, body yaw), crouch with ceiling `RayCast3D`.
 - Mixamo archer skeleton (`GeneralSkeleton`), `AnimationTree` state machine driven by `conditions/*` params set every physics frame; `SkeletonIK3D` (`Aim_IK`, chest -> head top, target `Head/IK_Target_Slot/Target`, script `Target.gd` copies Head pitch) for aim pose.
 - Bow and arrow on `BoneAttachment3D` nodes (`BA3D_BowHand`, `BA3D_ArrowHand/ArrowSlot`).
-- Death: `is_dead` set by arrow hit, 5 s `respawn_timer`, random spawn. Score = arrows that killed a player.
+- Death: `is_dead` set by an arrow hit (or by the debug key `L`), which triggers the `death` condition. The state machine has `Aim -> Death` too. `respawn_timer` is called by a method track at the end of the Death animation on every peer; it waits 5 s, clears `is_dead` and the aim state, and picks a random spawn point (not yet `get_free_spawn_transform`). While in the `Death` state `_process` stops `aim_ik` and hides the nocked arrow on every peer. Score = arrows that killed a player.
+- Aim: hold RMB; `updateAim` starts `aim_ik` and sets the `Aim` condition (Onground -> Aim); a shot or releasing RMB sets `NotAim`. The Onground `outside` condition only fires on a real aim start (`not pause_mouse_movement`), otherwise the sub-machine would end with no animation (T-pose).
 - `Decoy` (oak tree instance) is shown by the Disguise skill.
 
-## Arrow (`Scripts/arrow.gd`, `RigidBody3D`)
-- Child of the shooting player, waits for `ready_to_shoot`, then `top_level=true` and `apply_impulse` along local Y. On body hit: players -> `is_dead=true`, `score+=1`, reparent to victim `ArrowsHit`; world -> freeze and reparent to body. Timer (100 s) frees it if it never hit anything.
+## Arrow (`Scripts/arrow.gd`, `RigidBody3D`, 82 lines)
+- Child of the shooting player, waits for `ready_to_shoot`, then `top_level=true` and `apply_impulse` along local Y (tip is +Y; speed = impulse/mass = 20 m/s with mass 0.5).
+- Flight: `_integrate_forces` turns the arrow along its velocity every step and casts a ray from the tip (`tip_offset` 0.3828 = `Arrow_Collision` local Y) along `velocity*state.step`, excluding the arrow and the shooter. Reason: `body_entered` fires after the physics solver has already deflected and spun the arrow (tiny capsule shape, default friction 1.0), so reacting in the signal is one step too late.
+- World hit (ray): tip placed on the hit point, velocities zeroed, then `stick_to` (deferred): `freeze=true`, `top_level=false`, `reparent(body)`. Colliders in group `Players` are ignored by the ray.
+- Player hit (`_on_body_entered`, guarded by `hit_something`): `is_dead=true`, shooter `score+=1`, freeze, then `attach_to_bone` (deferred): collision disabled, nearest bone to the arrow tip in `%GeneralSkeleton`, a `BoneAttachment3D` (external skeleton) under the victim's `ArrowsHit`, arrow reparented into it with a hand-computed local transform. The arrow follows the death animation; `respawn_timer` frees the `ArrowsHit` children.
+- A 100 s timer frees arrows that hit nothing.
 
 ## Skills
 - `skill_tree.tscn` (Control, child of Player) with `SkillNode` buttons (`base_skill_button.gd`, parent/child unlock tree, Line2D connectors). `Skills` key toggles it and the mouse mode.

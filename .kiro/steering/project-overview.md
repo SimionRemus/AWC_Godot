@@ -11,7 +11,7 @@ Multiplayer 3D archer-shooter prototype in Godot. Repo: github.com/SimionRemus/A
 ## State (inspected 2026-12-14)
 - Last saved with Godot **4.1** (`config/features=("4.1","Forward Plus")`). Upgraded to **4.7.2** (done). Godot on this machine: official native binary `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64` (the Flatpak was removed 2026-12-16 because Steam networking crashes inside the Flatpak sandbox, see handover).
 - `git` is not on PATH in the agent shell; history was not inspected. The tree is exactly the GitHub checkout.
-- Prototype scale: ~1 level, 1 player scene, 1 weapon (bow), 1 skill (Disguise). About 25 small GDScript files, ~950 lines total in `Scripts/`.
+- Prototype scale: ~1 level, 1 player scene, 1 weapon (bow), 1 skill (Disguise). About 25 small GDScript files, ~1000 lines total in `Scripts/`.
 - Main scene: `res://Scenes/World.tscn` (contains menus, environment, Stage_1 instance, spawn points).
 
 ## Layout
@@ -36,7 +36,7 @@ Forward/Backward/Left/Right (WASD + arrows), Jump (Space), Sprint (Shift), Crouc
 - Godot CLI: `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64 --headless --path <project> ...` (native, no sandbox: `-s /tmp/x.gd` works without extra flags). Game logs: `~/.local/share/godot/app_userdata/AWC/logs/` (last 5 kept). Editor settings: `~/.config/godot/`. Back up / branch before any import or upgrade, since opening the project rewrites resources.
 
 ## Documentation
-- `docs/` is the human-facing documentation (owner asked for it): `docs/architecture.md` (current state and problems), `docs/refactor-plan.md` (proposed decisions D1–D6 and phases). Keep them updated when architecture changes. Steering files stay agent-facing.
+- `docs/` is the human-facing documentation (owner asked for it): `docs/architecture.md` (current state and problems), `docs/refactor-plan.md` (proposed decisions D1–D6 and phases), `docs/ideas.md` (undecided ideas for the owner to review: reticle options, draw strength). Keep them updated when architecture changes. Steering files stay agent-facing.
 - Refactor decisions (details in `docs/refactor-plan.md`): D1 host referee + periodic movement plausibility check; D2 fire-RPC with local cosmetic arrows and host-side hit checks; D3 sync compact gameplay state (maybe a bitmask), host may withhold hidden states; D4 child-node components (Movement, Bow, AnimationDriver); D5 menus in Main.tscn, level in own scene (more maps later); D6 removals still being discussed item by item.
 - **Exceptions the owner granted: the agent may do cleanup/removals of unused files on its own, and may write debug/test helper code that is not part of the shipped game (e.g. headless test scripts under /tmp or a clearly separated dev folder). Everything else follows the rule below.**
 - **WORKING MODE (owner's explicit request): the owner makes the code changes themselves to learn. Do NOT edit gameplay code, scenes or scripts unless the owner asks for a specific change. Break work into small numbered steps: explain what and why, name the file and lines, wait for the owner to do it and report back. The agent may read code, run headless tests/screenshots, write docs and diagrams.**

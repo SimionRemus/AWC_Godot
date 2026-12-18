@@ -105,8 +105,8 @@
 <text x="888" y="479" font-size="10.5" fill="#333">  5 s at a random SP</text>
 <text x="888" y="492" font-size="10.5" fill="#333">_process: Tab toggles Skill_tree</text>
 <rect x="1260" y="290" width="200" height="66" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1268" y="307" font-size="12" font-weight="bold" fill="#111">RPC_Timer (0.01 s)</text>
-<text x="1268" y="323" font-size="10.5" fill="#333">timeout -&gt; _on_timer_timeout()</text>
+<text x="1268" y="307" font-size="12" font-weight="bold" fill="#111">RPC_Timer (removed 2026-12-17)</text>
+<text x="1268" y="323" font-size="10.5" fill="#333">no longer used; RPCs are event-driven</text>
 <rect x="1480" y="290" width="180" height="66" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="1488" y="307" font-size="12" font-weight="bold" fill="#111">Reload_Timer</text>
 <text x="1488" y="323" font-size="10.5" fill="#333">blocks shooting while</text>
@@ -208,4 +208,4 @@
 <text x="462" y="1114" font-size="11" fill="#222">scene-tree instancing / adding nodes</text>
 <text x="32" y="1150" font-size="10.5" fill="#333">Reading guide: every peer (host and clients) loads the same scenes. A player node is simulated by its authority peer only; the other peers receive its state through the synchronizer.</text>
 <text x="32" y="1163" font-size="10.5" fill="#333">The host is also a player (peer 1). Only the host creates player nodes; MultiplayerSpawner copies them to clients. Arrows are created independently on each peer.</text>
-<text x="32" y="1176" font-size="10.5" fill="#333">RPC list: Player.updateAim (any_peer, reliable, call_local), Player.spawnBullets (authority, reliable, call_local), Disguise.use_skill / skill_ended (any_peer, call_local), NetworkManager._delete_player (never reached).</text></svg>
+<text x="32" y="1176" font-size="10.5" fill="#333">RPC list: Player.updateAim (any_peer, reliable, call_local, sent on Aim press/release), Player.spawnBullets (authority, reliable, call_local, sent once per shot), Player.request_spawn_point / set_spawn (any_peer), Disguise.use_skill / skill_ended (any_peer, call_local).</text></svg>

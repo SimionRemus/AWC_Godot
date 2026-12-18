@@ -19,7 +19,7 @@ The owner makes all code changes to learn the codebase. The agent proposes a sma
 
 Goal: a leaner structure where each piece of state has one owner, so multiplayer bugs become easier to find. The scope is a playable POC with friends over the internet. Gameplay features (decoy objects, more skills) come afterwards.
 
-Nothing here is implemented yet. Each phase is small enough to test with two instances before moving on.
+Phase 1 and most of phase 2 are done; phases 3 to 6 are not started (the arrow flight and aim/death fixes of 2026-12-17 are bug fixes inside the current structure, not the D2/D3 redesign). Each phase is small enough to test with two instances before moving on.
 
 ## Decisions needed
 
@@ -57,7 +57,7 @@ Nothing here is implemented yet. Each phase is small enough to test with two ins
 ## Phases
 
 1. **Cleanup** (D6). No behavior change. Removes compile errors and noise.
-2. **Network core.** Host-chosen spawn point applied correctly (done 2026-12-16 with a request/answer RPC pair; `spawn_function` can replace it later). Steam transport via GodotSteam (host done, join in progress), ENet kept as the "local" path. Working disconnect and player removal. Remove `RPC_Timer`. UPnP dropped in favour of the Steam relay.
+2. **Network core.** Mostly done (2026-12-17). Host-chosen spawn point (request/answer RPC pair; `spawn_function` can replace it later), Steam transport via GodotSteam (host and join work, tested Linux host and Windows client), ENet kept as the "local" path, working disconnect and player removal, client returns to the menu when the host quits, `RPC_Timer` removed (event-driven `updateAim` / `spawnBullets`), UPnP dropped in favour of the Steam relay. Remaining: connect each signal once in `Player.gd`, respawn at a free spawn point, sync `aiming` for late joiners.
 3. **Player structure and animation** (D3, D4). Local and remote players animate from the same synced state.
 4. **Combat** (D1, D2). The fire RPC, host-side hit detection, death, respawn and score owned by the host. The scoreboard is replicated from the host.
 5. **Scenes and UI** (D5). Menus out of the level. The pause menu works per window.

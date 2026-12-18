@@ -1,6 +1,6 @@
 # AWC architecture (current state)
 
-This describes how the game works today (Godot 4.7, after the 4.1 upgrade). For the planned changes, see [refactor-plan.md](refactor-plan.md).
+This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updated 2026-12-17). For the planned changes, see [refactor-plan.md](refactor-plan.md).
 
 ## Detailed diagrams
 
@@ -45,40 +45,48 @@ flowchart TD
 - The host creates every player node (`NetworkManager.add_player`, called for itself and on `peer_connected`). `MultiplayerSpawner` copies it to the clients.
 - Each player node is named after its peer id. `_enter_tree` sets the multiplayer authority to that id, so **each client simulates its own movement** and the `MultiplayerSynchronizer` sends it to the others.
 - The synchronizer replicates 22 properties: position, rotation, head pitch, 15 `AnimationTree` parameters, nocked arrow visibility, and the name and score label texts.
-- A 0.01 s timer (`RPC_Timer`) sends two **reliable** RPCs from every player at up to 100 Hz: `updateAim` and `spawnBullets`.
+- Two **reliable** RPCs are sent only when something happens (the 100 Hz `RPC_Timer` was removed): `updateAim(id, aim)` when Aim is pressed or released, and `spawnBullets()` once per shot. `aiming`, `is_dead` and `score` are not part of the synchronizer, so each peer keeps its own copy and a late joiner does not see an ongoing aim.
+- If the host quits, a client swaps in an offline peer, frees all player nodes and returns to the main menu (`server_lost`).
 - Arrows are not spawned through the network. Every peer creates its own local arrow when it receives `spawnBullets`. Every peer runs the hit logic on its own copy.
 
 ## Gameplay flow
 
 1. Main menu, then Play, then Host Local / Join Local (IP field) or Host Steam (join by Steam invite).
-2. The player spawns at a random spawn point. A joining player asks the host for one (`request_spawn_point` / `set_spawn` RPCs).
-3. Hold RMB to aim (IK bends the chest towards the camera target), press LMB to shoot, then a reload timer runs.
-4. An arrow hitting a player sets `is_dead` and increments the shooter's `score`. There is a 5 s respawn at a random spawn point.
+2. The host places each new player at a free spawn point (none within 2 m, else any). A joining player asks the host for one (`request_spawn_point` / `set_spawn` RPCs).
+3. Hold RMB to aim (IK bends the chest towards the camera target). After the draw animation (1.07 s) LMB fires one arrow. The shot lowers the bow; RMB must be pressed again for the next arrow. A reload timer runs between shots.
+4. An arrow hitting a player sets `is_dead` and increments the shooter's `score`. The arrow sticks to the nearest bone and follows the death animation. The player respawns after the animation plus 5 s at a random spawn point (`L` is a debug kill).
 5. Tab opens the skill tree. Key 1 triggers Disguise: you get slower, your archer is hidden, and a tree is shown instead. Disguise ends when you aim.
 
 ## Scripts
 
 | Script | Role | Lines |
 |---|---|---|
-| `Scripts/Player.gd` | input, movement, crouch, animation conditions, aim/IK, shooting, respawn, pause, RPCs | ~300 |
-| `Scripts/arrow.gd` | arrow flight and hit handling | ~30 |
-| `Scripts/Autoloads/NetworkManager.gd` | Steam init, local (ENet) and Steam host/join, player creation, (broken) player removal | ~90 |
+| `Scripts/Player.gd` | input, movement, crouch, animation conditions, aim/IK, shooting, respawn, pause, RPCs | ~350 |
+| `Scripts/arrow.gd` | arrow flight (turn along velocity, ray from the tip), world sticking, bone attachment on player hits | ~80 |
+| `Scripts/Autoloads/NetworkManager.gd` | Steam init, local (ENet) and Steam host/join, player creation and removal, host-quit handling | ~110 |
 | `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
-| `Scripts/World.gd` | places new players at spawn points, menu animation | ~20 |
+| `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation | ~50 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
 | `Scripts/Skills/*` | skill tree buttons, `BaseSkill`, `Disguise` | small |
 
+## Combat details
+
+- **Arrow flight.** The arrow is a `RigidBody3D` launched with one impulse along its local Y axis (20 m/s). While in flight `_integrate_forces` rotates it to follow its velocity (so it arrives tip first) and casts a ray from the tip along the distance it will cover in the next physics step. On a world hit the tip is placed on the hit point, the arrow is frozen and parented to what it hit. Reason: `body_entered` is emitted after the physics solver has resolved the contact, so the arrow had already bounced and spun before any script could freeze it.
+- **Player hits.** Handled in `_on_body_entered`: `is_dead`, score, freeze, collision off, then the arrow is attached to a `BoneAttachment3D` on the nearest bone of the victim's skeleton, so it moves with the death animation. A single bone can look floating or clipped during some frames.
+- **Aim and death states.** The player `AnimationTree` has Onground (nested), Aim, Dance, Death, Jump, Land. Death is reachable from Aim, and `respawn_timer` is triggered by a method track at the end of the Death animation. The aim state (IK, nocked arrow, `aiming`) is cleared on death and respawn.
+
 ## Problems found
 
-The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Architectural problems:
+The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Architectural problems (status as of 2026-12-17):
 
-1. **Authority is mixed.** Movement belongs to each client, but hits, deaths and scores are computed on every peer separately and then partly synced. Peers can disagree, and any client could cheat.
-2. **Too much network traffic for too little state.** It sends 100 reliable RPCs per second per player for two booleans, and replicates 15 animation-tree parameters every tick instead of the few gameplay states they come from.
-3. **Player spawn position is not authoritative.** Joining players appear at (0, 0, 0). Cause not yet confirmed.
-4. **Player removal is broken.** `delete_player` looks for `"player " + id`, but nodes are named `id`. `peer_disconnected` is connected only inside `exit_game`, which nothing calls.
-5. **Signals connected repeatedly.** `Player.gd` connects `pause`, `unpause` and `player_disguise_finished` to the router every time they fire. This raises "already connected" errors and adds duplicate calls.
-6. **`Player.gd` does everything.** Input, physics, animation, combat, networking and UI toggling are interleaved in `_physics_process` and the RPC handlers, so a change in one area easily breaks another.
-7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`.
-8. **UI lives inside the level scene.** Menus, settings and gameplay HUD are all in `World.tscn`. Standalone `Scenes/UI/main_menu.tscn` and `play_menu.tscn` exist but are stale and unused.
-9. **Dead code and runtime baggage.** The Cyclops level-builder autoload loads in the shipped game. (The HTerrain addon, `GFX_other` and the empty `Draw_Strength` stub were already removed.) There is an unused `world_environment` variable in `OptionsMenu.gd`, and wrong node paths in `Player.gd` and `Target.gd`.
-10. ~~**UPnP blocks startup**~~ Measured 8 s here (the router does not answer). The UPnP code and scene were deleted (2026-12-16); Steam's relay replaces port mapping for internet play.
+1. **Authority is mixed.** Movement belongs to each client, but hits, deaths and scores are computed on every peer separately (each peer's own arrow copy marks its copy of the victim). Peers can disagree, and any client could cheat. *Open (D1, D2).*
+2. **Network traffic.** ~~100 reliable RPCs per second per player~~ Fixed: RPCs are event-driven. Still open: 15 animation-tree parameters are replicated every tick instead of a few gameplay states (D3), and `aiming` / `is_dead` are not synced at all.
+3. ~~**Player spawn position is not authoritative.**~~ Fixed: the joiner asks the host (`request_spawn_point` / `set_spawn`). The host picks free spawn points. Open: respawn after death still uses a random point, and `SpawnPoints` has a y offset of +6 that the code ignores.
+4. ~~**Player removal is broken.**~~ Fixed: `NetworkManager.remove_player` on `peer_disconnected`, and a client returns to the menu when the host quits.
+5. **Signals connected repeatedly.** *Open.* `Player.gd` still connects `pause`, `unpause` and `player_disguise_finished` to the router every time they fire. This raises "already connected" errors. Fix planned: connect once in `_ready`.
+6. **`Player.gd` does everything.** Input, physics, animation, combat, networking and UI toggling are interleaved. *Open (D4).*
+7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`. *Open (D2).*
+8. **UI lives inside the level scene.** *Open (D5).* Standalone `Scenes/UI/main_menu.tscn` and `play_menu.tscn` exist but are stale and unused.
+9. **Dead code and runtime baggage.** The Cyclops level-builder autoload loads in the shipped game (kept on purpose, excluded from release builds later). There is an unused `world_environment` variable in `OptionsMenu.gd`. The wrong node paths in `Player.gd` and `Target.gd` are fixed.
+10. ~~**UPnP blocks startup**~~ The UPnP code and scene were deleted (2026-12-16); Steam's relay replaces port mapping for internet play.
+11. **Late joiners do not see an ongoing aim**, because `aiming` is not synchronized. *Open.*
