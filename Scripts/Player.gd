@@ -51,6 +51,9 @@ var crouch_raycast:bool=false
 var jumpVelocity:float = default_jumpVelocity
 var was_on_floor:bool=true
 var was_respawned:bool=false
+var fall_reported:bool=false
+var fast_reported:bool=false
+var spawn_debug_frames:int=0
 var disable_movement:bool=false
 const mouse_sens:float=0.2
 var lerp_speed:float=10.0
@@ -81,9 +84,15 @@ func _enter_tree():
 func _ready():
 	#print_debug(position)
 	nocked_arrow.visible=false
+	skill_tree.visible=false
 	if not is_multiplayer_authority():
 		return
+	pause.connect(signalRouter._on_pause)
+	unpause.connect(signalRouter._on_unpause)
+	player_disguise_finished.connect(signalRouter._on_player_disguise_finished)
+
 	if not multiplayer.is_server():
+		set_physics_process(false)
 		request_spawn_point.rpc_id(1)
 	cam.current = is_multiplayer_authority()
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -94,7 +103,7 @@ func _ready():
 
 func _process(delta):
 	score_label.text=str(score)
-	if Input.is_action_just_pressed("Skills"):
+	if is_multiplayer_authority() and Input.is_action_just_pressed("Skills"):
 		skill_tree.visible= not skill_tree.visible
 		if skill_tree.visible:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -111,7 +120,7 @@ func _input(event):
 	if not is_multiplayer_authority():
 		return
 	if event is InputEventMouseMotion and !pause_mouse_movement:
-		if(!paused and (!disable_movement or aiming)):
+		if(!paused and not is_dead and (!disable_movement or aiming)):
 			rotate_y(deg_to_rad(-event.relative.x*mouse_sens))
 			head.rotate_x(deg_to_rad(-event.relative.y*mouse_sens))
 			head.rotation.x=clamp(head.rotation.x,deg_to_rad(-85),deg_to_rad(90))
@@ -125,19 +134,23 @@ func _input(event):
 		if mouse_mode_captured:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 			mouse_mode_captured=false
-			pause.connect(signalRouter._on_pause)
 			pause.emit()
 			paused=true
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			mouse_mode_captured=true
-			unpause.connect(signalRouter._on_unpause)
 			unpause.emit()
 			paused=false
 
 func _physics_process(delta):
 	if not is_multiplayer_authority():
 		return
+	if position.y < -15.0:
+		if not fall_reported:
+			fall_reported=true
+			print("[FELL] peer ",multiplayer.get_unique_id()," player ",name," pos ",position," vel ",velocity," floor ",is_on_floor()," dead ",is_dead)
+	else:
+		fall_reported=false
 #	if is_dead:
 #		print_debug(name," died")
 #		return
@@ -213,8 +226,7 @@ func _physics_process(delta):
 		if (ap_nock.playing==false and aiming_sound_started==false):
 			ap_nock.play()
 			aiming_sound_started=true
-			# Following 2 lines are for disguise
-			player_disguise_finished.connect(signalRouter._on_player_disguise_finished)
+			# Following line is for disguise
 			player_disguise_finished.emit()
 		disable_movement=true
 	else:
@@ -237,7 +249,20 @@ func _physics_process(delta):
 			velocity.x=move_toward(velocity.x, 0,currentSpeed)
 			velocity.z=move_toward(velocity.z, 0,currentSpeed)
 	
+	var v_before:Vector3=velocity
 	move_and_slide()
+	if spawn_debug_frames>0:
+		spawn_debug_frames-=1
+		print("[SPAWNDBG] peer ",multiplayer.get_unique_id()," delta ",delta," pos ",position," v_before ",v_before," v_after ",velocity," dir ",direction," speed ",currentSpeed," platform_vel ",get_platform_velocity()," floor ",is_on_floor())
+	if velocity.length() > 50.0:
+		if not fast_reported:
+			fast_reported=true
+			var hits:Array=[]
+			for i in get_slide_collision_count():
+				hits.append(str(get_slide_collision(i).get_collider()))
+			print("[FAST] peer ",multiplayer.get_unique_id()," player ",name," pos ",position," vel ",velocity," floor ",is_on_floor()," hits ",hits," dead ",is_dead," aiming ",aiming)
+	elif velocity.length() < 20.0:
+		fast_reported=false
 
 func shoot_arrow():
 	if pause_mouse_movement:
@@ -278,10 +303,17 @@ func spawn_rand_point():
 	
 func respawn_timer():
 	await get_tree().create_timer(5.0).timeout
+	if is_multiplayer_authority():
+		var tf:Transform3D=await get_node("/root/World").get_free_spawn_transform()
+		position=tf.origin
+		rotation=tf.basis.get_euler()
+		velocity=Vector3.ZERO
+		spawn_debug_frames=6
+
+		print("[spawn:respawn] peer ",multiplayer.get_unique_id()," player ",name," at ",tf.origin," vel ",velocity)
 	is_dead=false
 	animation_tree.set("parameters/conditions/respawn",true)
 	disable_movement=false;
-	spawn_rand_point()
 	for a in arrows_hit.get_children():
 		a.queue_free()
 	aiming=false
@@ -289,6 +321,7 @@ func respawn_timer():
 	animation_tree.set("parameters/conditions/Aim",false)
 	animation_tree.set("parameters/conditions/NotAim",true)
 	nocked_arrow.visible=false
+
 
 
 func _on_reload_timer():
@@ -331,12 +364,17 @@ func spawnBullets():
 @rpc("any_peer","reliable")
 func request_spawn_point():
 	var asker=multiplayer.get_remote_sender_id()
-	var tf=get_node("/root/World").get_free_spawn_transform()
+	var tf=await get_node("/root/World").get_free_spawn_transform()
+	print("[spawn:request] host sends ",asker," to ",tf.origin)
 	set_spawn.rpc_id(asker,tf)
 	
 @rpc("any_peer","reliable")
 func set_spawn(tf:Transform3D):
+	print("[spawn:set_spawn] peer ",multiplayer.get_unique_id()," from ",position," vel ",velocity," to ",tf.origin)
 	transform=tf
+	velocity=Vector3.ZERO
+	set_physics_process(true)
+	spawn_debug_frames=6
 	#print("spawned at ", tf.origin)
 
 func connect_skill_signals()->void:

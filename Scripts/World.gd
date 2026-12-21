@@ -3,8 +3,12 @@ extends Node3D
 @onready var animation_player = $AnimationPlayer
 @onready var spawn_points = $SpawnPoints
 @export var use_full_stage:bool=false
+@export var spawn_clear_distance:float = 2.0
+@export var spawn_retry_delay:float=0.5
+
 
 var spawn_point_array:Array[Node]
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -20,29 +24,28 @@ func _ready():
 	animation_player.play("MainScreenAnimation")
 
 func instance_player(player_node:Node3D):
+	var tf:Transform3D=await get_free_spawn_transform()
+	print("[spawn:instance_player] peer ",multiplayer.get_unique_id()," player ",player_node.name," at ",tf.origin)
 	call_deferred("add_child",player_node)
-	var tf:Transform3D=get_free_spawn_transform()
 	player_node.position=tf.origin
 	player_node.rotation=tf.basis.get_euler()
 
-	#var spawnpoint=spawn_point_array[randi() % spawn_point_array.size()]
-	#player_node.position=spawnpoint.position
-	#player_node.rotation=spawnpoint.rotation
-#	print_debug(player_node.name)
-
-#func get_random_spawn_transform() -> Transform3D:
-	#return get_free_spawn_transform()
-
-func get_free_spawn_transform() -> Transform3D:
+func get_free_spawn_points() -> Array:
 	var free:Array=[]
 	for sp in spawn_point_array:
 		var taken:bool=false
 		for p in get_tree().get_nodes_in_group("Players"):
-			if p.global_position.distance_to(sp.global_position) < 2.0:
+			if p.global_position.distance_to(sp.global_position) < spawn_clear_distance:
 				taken=true
 				break
 		if not taken:
 			free.append(sp)
-	if free.is_empty():
-		free=spawn_point_array
-	return free[randi() % free.size()].transform
+	return free
+
+func get_free_spawn_transform() -> Transform3D:
+	var free:Array=get_free_spawn_points()
+	while free.is_empty():
+		print("spawn full, waiting")
+		await get_tree().create_timer(spawn_retry_delay).timeout
+		free=get_free_spawn_points()
+	return free[randi() % free.size()].global_transform

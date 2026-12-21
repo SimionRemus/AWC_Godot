@@ -16,6 +16,9 @@ signal server_lost()
 func _ready():
 	playerScene=preload("res://Scenes/player.tscn")
 	multiplayer.server_disconnected.connect(_on_server_disconnected)
+	if OS.get_cmdline_user_args().has("nosteam"): # TEMP (agent): skip Steam in headless stress tests, remove after
+		print("Steam skipped (nosteam)")
+		return
 
 	### Steam stuff
 	var r=Steam.steamInitEx(480,false)
