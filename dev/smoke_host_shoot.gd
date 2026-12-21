@@ -14,7 +14,7 @@ func _process(_d):
 		var p = root.get_node_or_null("World/1")
 		print("PLAYER: ", p, " pos=", p.position if p else "-")
 		if p:
-			p.aiming = true
+			p.bow.aiming = true
 			p.updateAim("1", true)
 			p.shooting = true
 			p.shoot_arrow()

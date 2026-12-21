@@ -26,8 +26,8 @@ Findings are from static inspection only (nothing has been run). Items marked "v
 - `@export var playerScene: PackedScene` in PlayMenu.tscn instance (`Scenes/UI/play_menu.tscn`) references player.tscn: that standalone scene is not used by World (World embeds its own menu nodes). Candidate for deletion.
 
 ## Code issues found in current scripts (independent of upgrade)
-- (STILL OPEN 2026-12-17) `Player.gd` Esc handler: connects `pause`/`unpause` to the SignalRouter on every toggle (duplicate connections; errors on 2nd press in Godot 4: "already connected").
-- (STILL OPEN 2026-12-17) `Player.gd` `player_disguise_finished.connect(...)` on every aim start: same duplicate connect problem.
+- (FIXED 2026-12-21, connected once in `_ready`) `Player.gd` Esc handler: connects `pause`/`unpause` to the SignalRouter on every toggle (duplicate connections; errors on 2nd press in Godot 4: "already connected").
+- (FIXED 2026-12-21) `Player.gd` `player_disguise_finished.connect(...)` on every aim start: same duplicate connect problem.
 - (FIXED 2026-12-17: `spawnBullets()` now just calls `shoot_arrow()`; arrow hit logic still runs on every peer) `spawnBullets` (authority RPC) on remote peers called `get_node("/root/World/"+name).shoot_arrow()`: node path assumes player is a direct child of World with that name. Duplicate arrow logic for authority/non-authority.
 - Arrow hit logic runs on every peer (not server-authoritative): `is_dead`/`score` mutated locally, then relies on synchronizer. Cheating and desync risk. Arrow `arrow_speed` is hard-coded to 10 in `shoot_arrow`.
 - (FIXED 2026-12-17, event-driven RPCs, timer removed) 100 Hz RPC timer (`wait_time=0.01`) for aim and shoot state is wasteful. Reliable RPCs at that rate will saturate.

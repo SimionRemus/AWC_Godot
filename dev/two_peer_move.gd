@@ -14,7 +14,7 @@ func _initialize():
 func dump(label):
 	for c in root.get_node("World").get_children():
 		if c is CharacterBody3D:
-			print("[", role, "] ", label, " player ", c.name, " auth=", c.is_multiplayer_authority(), " pos=", c.position, " vel=", c.velocity, " floor=", c.is_on_floor(), " paused=", c.paused, " disable_mv=", c.disable_movement, " aiming=", c.aiming, " pause_mouse=", c.pause_mouse_movement, " dir=", c.direction, " cspeed=", c.currentSpeed, " phys=", c.is_physics_processing(), " fwd=", Input.is_action_pressed("Forward"), " ray=", c.crouch_raycast, " collLayer=", c.collision_layer, " shape_dis=", c.collShape.disabled, " crouchshape_dis=", c.collShapeCrouch.disabled, " gravity=", c.gravity)
+			print("[", role, "] ", label, " player ", c.name, " auth=", c.is_multiplayer_authority(), " pos=", c.position, " vel=", c.velocity, " floor=", c.is_on_floor(), " paused=", c.paused, " disable_mv=", c.disable_movement, " aiming=", c.bow.aiming, " pause_mouse=", c.pause_mouse_movement, " dir=", c.movement.direction, " cspeed=", c.movement.currentSpeed, " phys=", c.is_physics_processing(), " fwd=", Input.is_action_pressed("Forward"), " ray=", c.crouch_raycast, " collLayer=", c.collision_layer, " shape_dis=", c.collShape.disabled, " crouchshape_dis=", c.collShapeCrouch.disabled, " gravity=", c.gravity)
 func _process(d):
 	f += 1
 	var t = Time.get_ticks_msec() / 1000.0

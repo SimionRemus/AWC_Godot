@@ -4,7 +4,7 @@ inclusion: always
 
 # Handover (read first in a new session)
 
-Last updated 2026-12-17 (evening). Read also: `project-overview.md`, `architecture.md`, `file-index.md`, `upgrade-notes.md` (all auto-included) and `docs/refactor-plan.md`, `docs/architecture.md`, `docs/architecture-detail.svg`, `docs/skill-tree.svg`.
+Last updated 2026-12-21 (see "Next steps" and "Session of 2026-12-21" at the end). Read also: `project-overview.md`, `architecture.md`, `file-index.md`, `upgrade-notes.md` (all auto-included) and `docs/refactor-plan.md`, `docs/architecture.md`, `docs/architecture-detail.svg`, `docs/skill-tree.svg`.
 
 ## How we work (owner's rules)
 - **The owner writes the gameplay code to learn.** The agent proposes one small numbered step at a time: what to change, which file and lines, why, how to test. Then wait. No gameplay code/scene edits by the agent unless a specific change is requested.
@@ -15,7 +15,7 @@ Last updated 2026-12-17 (evening). Read also: `project-overview.md`, `architectu
 - Godot 4.7.2, **official native binary** `~/Applications/Godot-4.7.2/Godot_v4.7.2-stable_linux.x86_64` (open with `--path ~/Documents/GameDev/AWC_Godot --editor`). The Flatpak was removed on 2026-12-16 (Steam crash, see below). Never open the project in two editors at once.
 - Upgrade fixes (details in `upgrade-notes.md`): godot-jolt removed, ProtonScatter replaced, FBX importer ufbx, tree prop paths fixed, decoy collider disabled, `Akai` mesh `skeleton=".."`, HTerrain and unused scenes deleted. Cyclops kept deliberately.
 - Local (ENet) host and join on one machine work; a blank IP joins `127.0.0.1`.
-- Commits: the owner pushed "fixed arrow flight and collision" (with the network tweaks) on 2026-12-17. The last batch (aim/death fixes, see "Session of 2026-12-17") was being committed at the end of that session and is **untested**.
+- Commits: the owner pushed "fixed arrow flight and collision" (with the network tweaks) on 2026-12-17. The 2026-12-17 batch was tested on 2026-12-21; everything up to the end of the 2026-12-21 session is being committed by the owner.
 
 ## Done on 2026-12-16
 - **Joiner spawn fix** (owner): `Player._ready` (non-host authority) calls `request_spawn_point.rpc_id(1)`; host answers `set_spawn.rpc_id(asker, World.get_random_spawn_transform())`; both RPCs `any_peer`. Verified (joiner at SP_2). Leftover: host also picks a spawn in `World.instance_player` (harmless double pick; goes away with `spawn_function`).
@@ -30,19 +30,21 @@ Last updated 2026-12-17 (evening). Read also: `project-overview.md`, `architectu
 - **Lobby tag not hardwired** (owner request): `var game_tag:String=ProjectSettings.get_setting("application/config/name")` in NetworkManager, used in both `setLobbyData` and the join check. "AWC" (Archery Wars Clone) is a working title. Renaming `config/name` also moves `user://` (`~/.local/share/godot/app_userdata/<name>/`) unless Use Custom User Dir is set. Later: add a `version` lobby key from `application/config/version` (currently empty) and reject mismatches.
 - Host alone should still work and print no `Steam connect_to_lobby` line (owner check). A real join needs a friend or a second PC with another Steam account (one account cannot join itself).
 
-## Next steps (as of 2026-12-17, evening)
-1. **Test the untested batch** (owner wrote it, two instances, A acts and B watches A's body): (a) tree open (Tab), RMB press/release in A: B must show no T-pose; (b) tree open, LMB click: no arrow in B; (c) aim fully drawn, press `L`, keep RMB held: B sees the death animation, torso still, no shooting; (d) after respawn A is in the normal pose and needs a new RMB press; (e) kill an aiming A with an arrow from B and repeat (d). Report anything that differs.
-2. Owner's planned order after that: **(a)** duplicate `connect` calls in `Player.gd` (design given, not done: connect `pause`, `unpause`, `player_disguise_finished` once in `_ready` after the authority check and delete them from the Esc handler and the aim block; the router relay stays); **(b)** respawn through `World.get_free_spawn_transform()` instead of `spawn_rand_point()` (also decide about the `SpawnPoints` node having y=+6 while spawn code uses the local `.transform`); **(c)** sync `aiming` for late joiners (neither `aiming` nor `is_dead` is in the `MultiplayerSynchronizer` today, only position, rotation, head rotation and AnimationTree conditions).
-3. Steam: the Spacewar-status issue below is still open (ask before running any test that initialises Steam). The joiner-side "host quit" path was verified with ENet only; with Steam the client may stay in the Steam lobby (`Steam.leaveLobby` not called, untested).
-4. Cosmetic/tuning, later: arrow looks floating or clipping during the death animation (single-bone attachment; options: push the arrow deeper along its axis or choose the bone from a point inside the arrow); fine-tune `tip_offset` in `arrow.gd` if arrows look wonky; remote animations "too snappy" (owner).
-5. Then the refactor phases in `docs/refactor-plan.md` (D3 synced gameplay state, D4 components, D1/D2 host-checked hits).
+## Next steps (as of 2026-12-21)
+(Superseded 2026-12-21; older lists are history only. Current state: Phase 3 is under way, see "Phase 3 progress" at the end of this file; resume at step 8.)
+1. **Phase 3, D4 (agreed order; Bow done, Movement in progress).** Split `Player.gd` into child-node components, starting with `Bow` (aim, shoot, reload, nocked arrow), then `Movement`, then `AnimationDriver`; D3 (synced gameplay state) goes into `AnimationDriver` afterwards. Before the first step, explain to the owner how components talk to the player root (the new pattern), then one small step at a time with a two-instance test after each. Owner commits before starting.
+2. Pending real two-player test (needs two mice/players): kill an aiming player with an arrow and check respawn pose (old item 5 of the 2026-12-17 batch).
+3. Steam: the Spacewar-status issue below is still open (ask before running any test that initialises Steam; headless tests can pass the `nosteam` user arg instead). With Steam the joiner may stay in the Steam lobby after host quit (`Steam.leaveLobby` not called, untested).
+4. Cosmetic/tuning, later: arrow floats/clips during the death animation; `tip_offset` fine-tune; remote animations "too snappy" (owner). UI TODO: "you are dead, respawning soon" message.
+5. Then phases 4-6 in `docs/refactor-plan.md`.
 
 ## Known open problems
 1. **Hit logic runs on every peer** (each peer's own arrow copy sets `is_dead`/`score` on its copy of the victim); `is_dead` is not synced. Cheating and desync risk. Planned in D1/D2.
-2. Duplicate signal connections in `Player.gd` (see Next steps 2a).
-3. Respawn still uses a random spawn point (`spawn_rand_point`, Next steps 2b).
-4. `aiming`/`is_dead` are per-peer state set by RPC/local logic; late joiners do not see an ongoing aim (Next steps 2c).
-5. Death animation clips or floats the arrow (cosmetic, Next steps 4). Disguise: the decoy is not solid to other players.
+2. Standing on another player's head when that player respawns launches the stander (moving-platform effect, see "Joiner launched" below). Fix with D4: players on their own collision layer, excluded from `platform_floor_layers`.
+3. `aiming`/`is_dead` not synced, late joiners do not see an ongoing aim or death (skipped on purpose, D3 covers it).
+4. Each peer simulates its own arrow (no arrow synchronizer since 2026-12-21); landing spots agree closely enough (owner). A teleport-to-arrow skill may later need the shooter to announce the landing (option A) or a replicated arrow (option B, with D2).
+5. Death animation clips or floats the arrow (cosmetic). Disguise: the decoy is not solid to other players.
+5b. Debug leftovers kept on owner request: `[spawn:*]`, `[FAST]`, `[FELL]`, `[SPAWNDBG]` prints and vars in `Player.gd`/`World.gd`; TEMP `nosteam` skip in `NetworkManager._ready`; a `print("spawn full, waiting")` in `World.get_free_spawn_transform` (owner's).
 6. Editor warnings: old mesh surface format was cleared by the owner (scenes saved once).
 7. Owner comments out debug prints instead of deleting them; a comments pass is planned (`base_skill_button.gd` prints, `Player.gd` position print, spawn print, `print_debug` in `arrow.gd`).
 8. Known export noise: `CyclopsAutoload` fails to parse in builds (harmless).
@@ -53,7 +55,7 @@ D1 host referee + periodic movement plausibility check; D2 one `fire` RPC, cosme
 - Networking transport (2026-12-16): Steam relay via GodotSteam `SteamMultiplayerPeer` for internet play (Spacewar 480 until a real AppID; Steam Direct fee only at release, recoupable at $1000 revenue). ENet "local" path kept for same-machine tests. UPnP/port-forward no longer the plan. Spawn/RPC/authority code stays transport-agnostic.
 
 ## Phases
-1. Cleanup: done (except later items). 2. **Network core (mostly done)**: spawn fix, Steam host and join, disconnect/removal, host-quit handling on the joiner and `RPC_Timer` removal are done; late-joiner aim state and respawn spawn point remain. 3. Player components + synced state (D3, D4). 4. Combat (D1, D2). 5. Scenes/UI (D5). 6. Features (Disguise as a real solid object chosen randomly from a list, skills).
+1. Cleanup: done (except later items). 2. **Network core: done 2026-12-21** (late-joiner state moved to D3). 3. **NEXT:** Player components + synced state (D3, D4). 4. Combat (D1, D2). 5. Scenes/UI (D5). 6. Features (Disguise as a real solid object chosen randomly from a list, skills).
 
 ## Skills (facts, details in docs/skill-tree.svg)
 Gold economy rules and numbers (design agreed 2026-12-18, not implemented): `docs/gold-economy.md` (decided rules, open questions, backlog). Gold is separate from `score` (score = end-of-match trigger). Owner priority: fix basic interactions (shooting, movement, dying, aiming) first; the gold HUD and economy code are backlog. Step 1 given to owner but not confirmed done: add `var gold:int = 1` and `var streak:int = 0` in `Player.gd`.
@@ -127,3 +129,15 @@ Gold economy rules and numbers (design agreed 2026-12-18, not implemented): `doc
 - Test: `dev/spawn_stress.gd` (host + client processes, join/leave loop, `runs=N`, test-only switches `fix`, `fix_layer`, `fix_wait`). Needs the TEMP `nosteam` user arg skip in `NetworkManager._ready` (still in the code, harmless without the arg).
 - Debug prints still in the code (`[spawn:*]` in World.gd/Player.gd, `[FAST]`, `[FELL]`, `[SPAWNDBG]` + vars `fall_reported`, `fast_reported`, `spawn_debug_frames`): remove when no longer needed.
 - 2026-12-21: arrow-hits-player bone attachment tested OK by the owner after the arrow synchronizer removal. Phase 2 done; late-joiner sync of `aiming`/`is_dead` skipped on purpose (D3 covers it). Owner wants the debug prints and the `nosteam` skip left in for now. Next: phase 3 (D3/D4).
+
+## Phase 3 progress (2026-12-21, D4 component split; owner writes all code)
+- Done and tested in two instances: `Bow` (`Scripts/Bow.gd`, `class_name Bow`, child node `Bow` of Player): state (`aiming`, `reloading`, `aim_started_ms`, `draw_time`, `aiming_sound_started`, `shooting_sound_started`), node refs, `shoot_arrow`, `_on_reload_timer`, RPCs `updateAim`/`spawnBullets` (called as `bow.rpc(...)`), `can_shoot()`, `cancel_aim()`, `_process` (stop IK/hide nocked arrow in Death). `Movement` node created (`Scripts/Movement.gd`): mouse look in its `_input`. Pattern: component reads root via `@onready var player: Player = get_parent()`, root calls `bow.`/`movement.` (call down, signal up). `signal ready_to_shoot` stays on Player (arrow.gd awaits `get_parent().ready_to_shoot`; arrow must stay a child of Player). The `unused_signal` warning on it is left on purpose.
+- Step 7 DONE and tested by the owner (2026-12-21): movement variables (speeds, jumpVelocity, crouchDepth, lerp_speed, direction, currentSpeed) now live in `Movement`; `Player` has `@onready var movement: Movement = $Movement`; `Disguise.gd` uses `player.movement.*`; dev helpers updated (`p.bow.aiming`, `c.movement.direction/currentSpeed`).
+- **NEXT: Step 8 (given to the owner, NOT started)**: move the ground-movement block of `Player._physics_process` (from `crouch_raycast=ray_cast_3d.is_colliding()` to the end of the `else: if is_on_floor(): ...` branch, just before `#Animation stuff`) into `Movement.update(delta)->Vector2` (returns `input_dir`); Player replaces the block with `var input_dir = movement.update(delta)`. In `Movement`: add `gravity` (moved from Player), `@onready` refs `ray_cast_3d=$"../RayCast3D"`, `collShape=$"../CollisionShape3D"`, `collShapeCrouch=$"../CollisionShape3D_crouch"`; use `player.velocity`, `player.is_on_floor()`, `player.transform.basis`, `player.crouch_raycast = ...` (`crouch_raycast` stays on Player, `Bow` reads it). Components have no `_physics_process`: the root calls `update` so the call order stays explicit (parent runs before children, so a child `_physics_process` would run after the animation and `move_and_slide` lines). Then delete unused `@onready` lines in Player (`head`, `collShape`, `collShapeCrouch`, `ray_cast_3d`, `gravity`; keep `cam`). Test: walk/sprint/crouch/jump speeds, crouch under a roof, Disguise slow-down, remote animations, no new warnings.
+- After step 8 (plan): step 9 = `disable_movement` logic and the aim-sound block (`ap_nock`, `player_disguise_finished.emit()`) into `Movement`/`Bow` (decide the dance behaviour here, see open notes), `move_and_slide()` stays in Player; then `AnimationDriver` (animation condition lines in `_physics_process`, `was_on_floor`, `was_respawned`, death/respawn conditions), then D3 (synced gameplay state), then players on their own collision layer (stander-launch fix).
+- Debug prints (`[FELL]`, `[SPAWNDBG]`, `[FAST]`, `[spawn:*]`, `spawn full`) and `v_before` are commented out by owner request. Re-enable by removing `#`.
+
+## Open notes to think about later (owner asked to keep)
+- **Dancing**: today it blocks nothing (`Dance` just pressed sets `disable_movement=true` for one frame, the aim `else` branch resets it next frame; death works because `is_dead` is held). Owner's lean (unsure): dancing should not block movement, only block shooting (and probably aiming). Decide when doing the Movement step; if shooting is blocked, `Bow.can_shoot()` needs a "dancing" state from the player.
+- **Bug (minor, postponed)**: host stuck in the "falling" animation while standing on the ground (owner got it by fooling around, steps unknown). Suspects: `jump`/`landed` conditions from `was_on_floor` in `_physics_process`; look at it in the `AnimationDriver` step.
+- **Possible**: AnimationTree message "looped transitions in a single frame and aborted" seen once, probably aim + `L` (owner unsure); not confirmed, not reproduced.

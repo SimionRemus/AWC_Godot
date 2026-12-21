@@ -25,7 +25,7 @@ func _ready():
 
 func instance_player(player_node:Node3D):
 	var tf:Transform3D=await get_free_spawn_transform()
-	print("[spawn:instance_player] peer ",multiplayer.get_unique_id()," player ",player_node.name," at ",tf.origin)
+	#print("[spawn:instance_player] peer ",multiplayer.get_unique_id()," player ",player_node.name," at ",tf.origin)
 	call_deferred("add_child",player_node)
 	player_node.position=tf.origin
 	player_node.rotation=tf.basis.get_euler()
@@ -45,7 +45,7 @@ func get_free_spawn_points() -> Array:
 func get_free_spawn_transform() -> Transform3D:
 	var free:Array=get_free_spawn_points()
 	while free.is_empty():
-		print("spawn full, waiting")
+		#print("spawn full, waiting")
 		await get_tree().create_timer(spawn_retry_delay).timeout
 		free=get_free_spawn_points()
 	return free[randi() % free.size()].global_transform

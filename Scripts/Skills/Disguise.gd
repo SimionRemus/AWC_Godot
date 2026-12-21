@@ -21,9 +21,9 @@ func call_rpc_skill_ended():
 @rpc("any_peer","call_local")
 func use_skill(id)->void:
 	activate.play()
-	player.walkSpeed=player.default_walkSpeed*((skill_level-1)/2.0)
-	player.runSpeed=player.default_runSpeed*((skill_level-1)/2.0)
-	player.crouchSpeed=player.default_crouchSpeed*((skill_level-1)/2.0)
+	player.movement.walkSpeed=player.movement.default_walkSpeed*((skill_level-1)/2.0)
+	player.movement.runSpeed=player.movement.default_runSpeed*((skill_level-1)/2.0)
+	player.crouchSpeed=player.movement.default_crouchSpeed*((skill_level-1)/2.0)
 	player.get_node("Archer_packed").visible=false
 	player.get_node("Decoy").visible=true
 	disguise_triggered.emit()
@@ -31,9 +31,9 @@ func use_skill(id)->void:
 @rpc("any_peer","call_local")
 func skill_ended(id)->void:
 	deactivate.play()
-	player.walkSpeed=player.default_walkSpeed
-	player.runSpeed=player.default_runSpeed
-	player.crouchSpeed=player.default_crouchSpeed
+	player.movement.walkSpeed=player.movement.default_walkSpeed
+	player.movement.runSpeed=player.movement.default_runSpeed
+	player.movement.crouchSpeed=player.movement.default_crouchSpeed
 	player.get_node("Archer_packed").visible=true
 	player.get_node("Decoy").visible=false
 	
