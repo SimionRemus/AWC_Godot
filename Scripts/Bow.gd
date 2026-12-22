@@ -71,13 +71,25 @@ func _on_reload_timer():
 	if aiming:
 		nocked_arrow.visible=true
 
+func update_aim_sound():
+	if aiming and not player.pause_mouse_movement:
+		if ap_nock.playing==false and aiming_sound_started==false:
+			ap_nock.play()
+			aiming_sound_started=true
+			# Following line is for disguise
+			player.player_disguise_finished.emit()
+	else:
+		aiming_sound_started=false
+
+
 @rpc("reliable","any_peer","call_local")
 func updateAim(id,aim):
 	if !is_multiplayer_authority():
 		if player.name==id:
 			aiming=aim
 	else:
-		aiming=Input.is_action_pressed("Aim") and not player.pause_mouse_movement
+		aiming=Input.is_action_pressed("Aim") and not player.pause_mouse_movement and not player.crouch_raycast and not player.is_dancing()
+
 
 	if aiming and !player.crouch_raycast:
 		aim_started_ms=Time.get_ticks_msec()
