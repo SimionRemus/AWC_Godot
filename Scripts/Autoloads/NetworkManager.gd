@@ -2,7 +2,7 @@ extends Node
 
 ### Steam stuff
 var steam_ok:bool=false
-var skip_steam:bool=false
+var skip_steam:bool=true #DEBUG ONLY
 ###
 var peer = ENetMultiplayerPeer.new()
 var game_tag:String=ProjectSettings.get_setting("application/config/name")

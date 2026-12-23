@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+<rect x="1.5" y="1.5" width="61" height="61" rx="10" fill="#1f8a84" stroke="#114b48" stroke-width="3"/>
+<g transform="translate(32 32) scale(0.76) translate(-32 -32)" fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 36 Q32 12 59 36 Q32 60 5 36 Z"/><ellipse cx="32" cy="36" rx="4.5" ry="10" fill="#b6ff6a" stroke="none"/><path d="M32 4 V11 M17 9 L20 15 M47 9 L44 15" stroke="#b6ff6a" stroke-width="3"/></g>
+</svg>

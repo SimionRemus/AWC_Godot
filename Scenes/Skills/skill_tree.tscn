@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://fql7580n8j40"]
+[gd_scene load_steps=41 format=3 uid="uid://fql7580n8j40"]
 
 [ext_resource type="Script" path="res://Scripts/Skills/skill_tree.gd" id="1_k2y27"]
 [ext_resource type="PackedScene" uid="uid://v45eqi828xw3" path="res://Scenes/Skills/base_skill_button.tscn" id="2_of2qv"]
@@ -14,6 +14,32 @@
 [ext_resource type="Texture2D" uid="uid://c1715xe5gb6al" path="res://_Assets/Textures/slot1_albedo_bump.png" id="12_qitdk"]
 [ext_resource type="Texture2D" uid="uid://dir5mtv7vbd2n" path="res://_Assets/Textures/slot0_normal_roughness.png" id="13_5y2fb"]
 [ext_resource type="PackedScene" uid="uid://corempl65ba8p" path="res://Scenes/Skills/Disguise.tscn" id="16_gccdw"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/ArrowSwap.svg" id="icon_ArrowSwap"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Athlete.svg" id="icon_Athlete"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Blur.svg" id="icon_Blur"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Dodge.svg" id="icon_Dodge"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/DrawStrength.svg" id="icon_DrawStrength"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EldritchSight.svg" id="icon_EldritchSight"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EnsnaringShot.svg" id="icon_EnsnaringShot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EtherealShot.svg" id="icon_EtherealShot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/ExplosiveShot.svg" id="icon_ExplosiveShot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Gambler.svg" id="icon_Gambler"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/GreedIsGood.svg" id="icon_GreedIsGood"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Hide.svg" id="icon_Hide"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Illusion.svg" id="icon_Illusion"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Investor.svg" id="icon_Investor"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/KeenEyes.svg" id="icon_KeenEyes"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/LookBeyond.svg" id="icon_LookBeyond"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Multishot.svg" id="icon_Multishot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/OnTheWind.svg" id="icon_OnTheWind"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/PiercingShot.svg" id="icon_PiercingShot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/PixieDust.svg" id="icon_PixieDust"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Quickdraw.svg" id="icon_Quickdraw"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Quickshot.svg" id="icon_Quickshot"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/SoundDecoy.svg" id="icon_SoundDecoy"]
+[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/UncannyReflexes.svg" id="icon_UncannyReflexes"]
 
 [node name="Skill_tree" type="Control"]
 layout_mode = 3
@@ -86,7 +112,7 @@ size_flags_vertical = 3
 tooltip_text = "Athlete: 
 Increase movement and sprint speed by X*(1.1, 1.25, 1.5)  (TBD)"
 disabled = false
-texture_normal = ExtResource("3_1c81u")
+texture_normal = ExtResource("icon_Athlete")
 skill_name = "Athlete"
 
 [node name="Blink" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
@@ -95,6 +121,7 @@ size_flags_horizontal = 3
 tooltip_text = "Blink:
 Teleport where you are targeting up to X*(1, 1.5, 2) meters (TBD)"
 disabled = false
+texture_normal = ExtResource("icon_Blink")
 skill_name = "Blink"
 
 [node name="ArrowSwap" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Blink" instance=ExtResource("2_of2qv")]
@@ -107,7 +134,7 @@ offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Arrow Swap:
 Teleport where your arrow lands. Arrow speed is (50%/75%/100%) of your normal arrow speed."
-texture_normal = ExtResource("4_80fvy")
+texture_normal = ExtResource("icon_ArrowSwap")
 skill_name = "ArrowSwap"
 
 [node name="Dodge" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
@@ -115,7 +142,7 @@ layout_mode = 2
 tooltip_text = "Dodge:
 Become invulnerable for X*(1, 1.5, 2) seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("5_m7icn")
+texture_normal = ExtResource("icon_Dodge")
 skill_name = "Dodge"
 
 [node name="UncannyReflexes" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
@@ -123,7 +150,7 @@ layout_mode = 2
 tooltip_text = "Uncanny Reflexes:
 Has a chance of (3%/7%/10%) of not being killed when hit"
 disabled = false
-texture_normal = ExtResource("3_dkmo1")
+texture_normal = ExtResource("icon_UncannyReflexes")
 skill_name = "UncannyReflexes"
 
 [node name="Marskmanship" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
@@ -148,7 +175,7 @@ layout_mode = 2
 tooltip_text = "Quickdraw:
 Reload speed reduced by X*(1,1.5,2) seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("7_0rnfo")
+texture_normal = ExtResource("icon_Quickdraw")
 skill_name = "Quickdraw"
 
 [node name="Quickshot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Quickdraw" instance=ExtResource("2_of2qv")]
@@ -161,7 +188,7 @@ offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Quickshot:
 Shoots 4/5/6 arrows in quick succession"
-texture_normal = ExtResource("8_wksa1")
+texture_normal = ExtResource("icon_Quickshot")
 skill_name = "Quickshot"
 
 [node name="Multishot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
@@ -169,7 +196,7 @@ layout_mode = 2
 tooltip_text = "Multishot:
 Shoot (3/5/5) arrows every (7th/7th/5rd) shot"
 disabled = false
-texture_normal = ExtResource("9_s5pp1")
+texture_normal = ExtResource("icon_Multishot")
 skill_name = "Multishot"
 
 [node name="ExplosiveShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Multishot" instance=ExtResource("2_of2qv")]
@@ -182,7 +209,7 @@ offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Explosive Shot:
 Shoots am arrow that will kill everyone in a X*(1,1.5,2) meter area around the point of contact of the arrow"
-texture_normal = ExtResource("10_bysmi")
+texture_normal = ExtResource("icon_ExplosiveShot")
 skill_name = "ExplosiveShot"
 
 [node name="DrawStrength" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
@@ -190,7 +217,7 @@ layout_mode = 2
 tooltip_text = "Draw Strength:
 Arrow speed is increased by (1.5,2,2.5)"
 disabled = false
-texture_normal = ExtResource("11_ctpkn")
+texture_normal = ExtResource("icon_DrawStrength")
 skill_name = "DrawStrength"
 
 [node name="PiercingShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/DrawStrength" instance=ExtResource("2_of2qv")]
@@ -203,7 +230,7 @@ offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Piercing Shot:
 Has a 3%/6%/9% chance of shooting an arrow that pierces people and objects"
-texture_normal = ExtResource("5_m7icn")
+texture_normal = ExtResource("icon_PiercingShot")
 skill_name = "PiercingShot"
 
 [node name="EtherealShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
@@ -211,7 +238,7 @@ layout_mode = 2
 tooltip_text = "Ethereal Shot:
 If target evades arrow, their movement will be slowed by (20%/40%/60%) for the next (1/1.5/2) seconds."
 disabled = false
-texture_normal = ExtResource("4_80fvy")
+texture_normal = ExtResource("icon_EtherealShot")
 skill_name = "EtherealShot"
 
 [node name="EnsnaringShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/EtherealShot" instance=ExtResource("2_of2qv")]
@@ -224,7 +251,7 @@ offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Ensnaring Shot:
 Shoots an arrow that will slow everyone in a  X*(1,1.5,2) meter area around the point of contact of the arrow for  X*(1,1.5,2) seconds (TBD)"
-texture_normal = ExtResource("3_1c81u")
+texture_normal = ExtResource("icon_EnsnaringShot")
 skill_name = "EnsnaringShot"
 
 [node name="Deception" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
@@ -250,6 +277,7 @@ layout_mode = 2
 tooltip_text = "Illusion:
 Create (1,2,3) illusions that follow your movement but in different random directions in a +/- 45deg arc"
 disabled = false
+texture_normal = ExtResource("icon_Illusion")
 skill_name = "Illusion"
 
 [node name="Hide" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
@@ -257,7 +285,7 @@ layout_mode = 2
 tooltip_text = "Hide:
 Invisible(immobile, 1/2 speed, full speed) for X seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("3_1c81u")
+texture_normal = ExtResource("icon_Hide")
 skill_name = "Hide"
 
 [node name="Disguise" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
@@ -265,7 +293,7 @@ layout_mode = 2
 tooltip_text = "Disguise:
 Becomes part of the environment until aiming. Movement during disguise is (0%, 50%, 100%)."
 disabled = false
-texture_normal = ExtResource("4_80fvy")
+texture_normal = ExtResource("icon_Disguise")
 skill_name = "Disguise"
 
 [node name="Blur" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
@@ -273,7 +301,7 @@ layout_mode = 2
 tooltip_text = "Blur:
 Has a chance of (3%/7%/10%) of not being killed when hit"
 disabled = false
-texture_normal = ExtResource("12_qitdk")
+texture_normal = ExtResource("icon_Blur")
 skill_name = "Blur"
 
 [node name="SoundDecoy" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
@@ -281,7 +309,7 @@ layout_mode = 2
 tooltip_text = "Sound Decoy:
 Shoots an arrow that will make noise in a X*(1,1.5,2) meter area around the point of contact of the arrow for  X*(1,1.5,2) seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("5_m7icn")
+texture_normal = ExtResource("icon_SoundDecoy")
 skill_name = "SoundDecoy"
 
 [node name="Detection" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
@@ -306,7 +334,7 @@ layout_mode = 2
 tooltip_text = "On The Wind:
 Show pointers in the direction where all enemies are for the next X*(1, 1.5, 2) seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("3_dkmo1")
+texture_normal = ExtResource("icon_OnTheWind")
 skill_name = "OnTheWind"
 
 [node name="KeenEyes" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
@@ -314,6 +342,7 @@ layout_mode = 2
 tooltip_text = "Keen Eyes
 Reveals the fog around you in a X*(1, 1.5, 2) meter radius (TBD)"
 disabled = false
+texture_normal = ExtResource("icon_KeenEyes")
 skill_name = "KeenEyes"
 
 [node name="EldritchSight" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
@@ -321,7 +350,7 @@ layout_mode = 2
 tooltip_text = "Eldritch Sight:
 Reveals hidden enemies in a  X*(1, 1.5, 2) meter radius (TBD)"
 disabled = false
-texture_normal = ExtResource("10_bysmi")
+texture_normal = ExtResource("icon_EldritchSight")
 skill_name = "EldritchSight"
 
 [node name="LookBeyond" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
@@ -329,7 +358,7 @@ layout_mode = 2
 tooltip_text = "Look Beyond:
 Reveals disguised enemies in a  X*(1, 1.5, 2) meter radius (TBD)"
 disabled = false
-texture_normal = ExtResource("4_80fvy")
+texture_normal = ExtResource("icon_LookBeyond")
 skill_name = "LookBeyond"
 
 [node name="PixieDust" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
@@ -337,7 +366,7 @@ layout_mode = 2
 tooltip_text = "Pixie Dust:
 Reveals illusions in a  X*(1, 1.5, 2) meter radius (TBD)"
 disabled = false
-texture_normal = ExtResource("13_5y2fb")
+texture_normal = ExtResource("icon_PixieDust")
 skill_name = "PixieDust"
 
 [node name="Marcantilism" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
@@ -363,7 +392,7 @@ tooltip_text = "Greed Is Good:
 You gain 50% chance to get a 2x/3x/4x money on kills
 _You are also guaranteed 2x/3x/4x money on quadruple kills and beyond._"
 disabled = false
-texture_normal = ExtResource("3_1c81u")
+texture_normal = ExtResource("icon_GreedIsGood")
 skill_name = "GreedIsGood"
 
 [node name="Gambler" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" instance=ExtResource("2_of2qv")]
@@ -371,6 +400,7 @@ layout_mode = 2
 tooltip_text = "Gambler:
 You gain 30%/25%/20% chance to get no money on kills and 70%/75%/80% to get 2x/2x/3x the money."
 disabled = false
+texture_normal = ExtResource("icon_Gambler")
 skill_name = "Gambler"
 
 [node name="Investor" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" instance=ExtResource("2_of2qv")]
@@ -378,7 +408,7 @@ layout_mode = 2
 tooltip_text = "Investor:
 If you have enough gold to buy 3 skills (minimum 10 gold) and you don't spend it, you gain +3 gold per kill"
 disabled = false
-texture_normal = ExtResource("5_m7icn")
+texture_normal = ExtResource("icon_Investor")
 skill_name = "Investor"
 
 [node name="Active Skills" type="HBoxContainer" parent="UI_skill_tree/MarginContainer"]

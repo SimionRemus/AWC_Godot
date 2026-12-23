@@ -29,6 +29,9 @@ signal unpause
 @onready var signalRouter=get_node("/root/SignalRouter")
 @onready var spawn_points=get_node("/root/World/SpawnPoints")
 
+@export var on_floor:bool=false
+@export var input_dir:Vector2=Vector2.ZERO
+#var _dbg_on_floor:bool=false
 var crouch_raycast:bool=false
 
 var fall_reported:bool=false
@@ -76,6 +79,10 @@ func _process(delta):
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			pause_mouse_movement=false
+	#if on_floor!=_dbg_on_floor:
+		#_dbg_on_floor=on_floor
+		#print("[ONFLOOR] peer ",multiplayer.get_unique_id()," player ",name," ",on_floor)
+
 
 func _input(event):
 	if not is_multiplayer_authority():
@@ -97,6 +104,7 @@ func _input(event):
 			paused=false
 
 func _physics_process(delta):
+	animation_driver.update_synced()
 	if not is_multiplayer_authority():
 		return
 	if position.y < kill_height:
@@ -110,7 +118,7 @@ func _physics_process(delta):
 #	if is_dead:
 #		print_debug(name," died")
 #		return
-	var input_dir=movement.update(delta)
+	input_dir=movement.update(delta)
 	var crouching:bool=is_crouching()
 
 	if Input.is_action_just_pressed("Dance") and not crouching:
@@ -127,6 +135,7 @@ func _physics_process(delta):
 	bow.update_aim_sound()
 	movement.apply_lock()
 	move_and_slide()
+	on_floor=is_on_floor()
 	if spawn_debug_frames>0:
 		spawn_debug_frames-=1
 		#print("[SPAWNDBG] peer ",multiplayer.get_unique_id()," delta ",delta," pos ",position," v_before ",v_before," v_after ",velocity," dir ",direction," speed ",currentSpeed," platform_vel ",get_platform_velocity()," floor ",is_on_floor())
