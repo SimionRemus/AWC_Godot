@@ -1,19 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1200" viewBox="0 0 1700 1200" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/><defs><marker id="m_call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#222222"/></marker><marker id="m_signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f6fd1"/></marker><marker id="m_rpc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d12b2b"/></marker><marker id="m_repl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a9a3a"/></marker><marker id="m_tree" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#888888"/></marker></defs><text x="20" y="30" font-size="22" font-weight="bold" fill="#111">AWC architecture: what connects to what (current state)</text><text x="20" y="50" font-size="12" fill="#444">Godot 4.7 build of the original 4.1 project. Boxes are nodes or scripts, lines are the real calls, signals and network messages found in the code.</text><rect x="20" y="60" width="1660" height="165" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1260" viewBox="0 0 1700 1260" xml:space="preserve" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
+<defs><marker id="m_call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#222222"/></marker><marker id="m_signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f6fd1"/></marker><marker id="m_rpc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d12b2b"/></marker><marker id="m_repl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a9a3a"/></marker><marker id="m_tree" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#888888"/></marker></defs>
+<text x="20" y="30" font-size="22" font-weight="bold" fill="#111">AWC architecture: what connects to what (state of 2026-12-24)</text>
+<text x="20" y="50" font-size="12" fill="#444">Godot 4.7 build of the original 4.1 project. Boxes are nodes or scripts, lines are the real calls, signals and network messages found in the code.</text>
+<rect x="20" y="60" width="1660" height="165" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
 <text x="32" y="80" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">AUTOLOADS (always loaded, global singletons)</text>
-<rect x="20" y="240" width="800" height="790" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
-<text x="32" y="260" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">World.tscn  (main scene)</text>
-<rect x="850" y="240" width="830" height="560" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
-<text x="1668" y="260" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="end">player.tscn  (one instance per player, on EVERY peer)</text>
-<rect x="850" y="820" width="830" height="210" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
-<text x="862" y="840" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">arrow.tscn  (one per shot, created locally on EVERY peer)</text>
 <rect x="40" y="90" width="380" height="132" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="48" y="107" font-size="12" font-weight="bold" fill="#111">NetworkManager.gd</text>
-<text x="48" y="123" font-size="10.5" fill="#333">peer = ENetMultiplayerPeer, PORT 12121</text>
-<text x="48" y="136" font-size="10.5" fill="#333">host: create_server + add_player(1); also on every</text>
-<text x="48" y="149" font-size="10.5" fill="#333">  peer_connected</text>
-<text x="48" y="162" font-size="10.5" fill="#333">join(ip): create_client(ip, PORT)</text>
-<text x="48" y="175" font-size="10.5" fill="#333">add_player(id): instantiate player.tscn, name = id</text>
-<text x="48" y="188" font-size="10.5" fill="#333">signals: disable_ui, instance_player(node)</text>
+<text x="48" y="123" font-size="10.5" fill="#333">Local: ENetMultiplayerPeer, PORT 12121 (host_local/join_local)</text>
+<text x="48" y="136" font-size="10.5" fill="#333">Steam: steamInitEx(480), host_steam -&gt; lobby -&gt;</text>
+<text x="48" y="149" font-size="10.5" fill="#333">  SteamMultiplayerPeer; join via invite (join_requested)</text>
+<text x="48" y="162" font-size="10.5" fill="#333">add_player(id): instantiate player.tscn, name = id</text>
+<text x="48" y="175" font-size="10.5" fill="#333">remove_player(id) on peer_disconnected</text>
+<text x="48" y="188" font-size="10.5" fill="#333">host quit on a client: offline peer, free Players, server_lost</text>
+<text x="48" y="201" font-size="10.5" fill="#333">signals: disable_ui, instance_player(node), server_lost</text>
 <rect x="460" y="90" width="360" height="120" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="468" y="107" font-size="12" font-weight="bold" fill="#111">SignalRouter.gd</text>
 <text x="468" y="123" font-size="10.5" fill="#333">signals: pause, unpause, player_disguise_finished</text>
@@ -25,25 +24,28 @@
 <rect x="860" y="90" width="300" height="66" rx="6" fill="#f0f0f0" stroke="#999999" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="868" y="107" font-size="12" font-weight="bold" fill="#111">CyclopsAutoload (addon)</text>
 <text x="868" y="123" font-size="10.5" fill="#333">Editor level-blocking tool. Not used at</text>
-<text x="868" y="136" font-size="10.5" fill="#333">  runtime.</text>
-<rect x="1200" y="90" width="460" height="120" rx="6" fill="#f7f7f0" stroke="#999999" stroke-width="1.5"/>
-<text x="1208" y="107" font-size="12" font-weight="bold" fill="#111">Engine singletons used by the game</text>
-<text x="1208" y="123" font-size="10.5" fill="#333">Input / InputMap: actions (WASD, Aim, Shoot, Skills...), runtime</text>
-<text x="1208" y="136" font-size="10.5" fill="#333">  rebinding</text>
-<text x="1208" y="149" font-size="10.5" fill="#333">AudioServer: buses Master, Music, SFX (volume sliders)</text>
-<text x="1208" y="162" font-size="10.5" fill="#333">DisplayServer: window mode and resolution</text>
-<text x="1208" y="175" font-size="10.5" fill="#333">multiplayer (SceneMultiplayer): peer id, authority, RPC, spawner,</text>
-<text x="1208" y="188" font-size="10.5" fill="#333">  synchronizers</text>
+<text x="868" y="136" font-size="10.5" fill="#333">  runtime (fails to parse in exports).</text>
+<rect x="1200" y="90" width="460" height="132" rx="6" fill="#f7f7f0" stroke="#999999" stroke-width="1.5"/>
+<text x="1208" y="107" font-size="12" font-weight="bold" fill="#111">Engine singletons and extensions used by the game</text>
+<text x="1208" y="123" font-size="10.5" fill="#333">Input / InputMap: actions (WASD, Aim, Shoot, Skills...), rebinding</text>
+<text x="1208" y="136" font-size="10.5" fill="#333">AudioServer: buses Master, Music, SFX (volume sliders)</text>
+<text x="1208" y="149" font-size="10.5" fill="#333">DisplayServer: window mode and resolution</text>
+<text x="1208" y="162" font-size="10.5" fill="#333">multiplayer (SceneMultiplayer): peer id, authority, RPC, spawner,</text>
+<text x="1208" y="175" font-size="10.5" fill="#333">  synchronizers</text>
+<text x="1208" y="188" font-size="10.5" fill="#333">GodotSteam extension: Steam lobby + SteamMultiplayerPeer</text>
+<rect x="20" y="240" width="800" height="830" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
+<text x="32" y="260" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">World.tscn  (main scene)</text>
 <rect x="40" y="280" width="250" height="90" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="48" y="297" font-size="12" font-weight="bold" fill="#111">PlayMenu.gd</text>
-<text x="48" y="313" font-size="10.5" fill="#333">Host button, Join button, IP text</text>
-<text x="48" y="326" font-size="10.5" fill="#333">  field.</text>
+<text x="48" y="313" font-size="10.5" fill="#333">Host Local, Host Steam and Join</text>
+<text x="48" y="326" font-size="10.5" fill="#333">  Local buttons, IP text field</text>
 <text x="48" y="339" font-size="10.5" fill="#333">Calls NetworkManager directly.</text>
 <rect x="310" y="280" width="250" height="90" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="318" y="297" font-size="12" font-weight="bold" fill="#111">MainMenu.gd</text>
 <text x="318" y="313" font-size="10.5" fill="#333">Shows/hides Main, Play, Options and</text>
 <text x="318" y="326" font-size="10.5" fill="#333">  GameplayUI panels.</text>
-<text x="318" y="339" font-size="10.5" fill="#333">Reacts to pause, unpause, disable_ui.</text>
+<text x="318" y="339" font-size="10.5" fill="#333">Reacts to pause, unpause, disable_ui,</text>
+<text x="318" y="352" font-size="10.5" fill="#333">  server_lost.</text>
 <rect x="580" y="280" width="220" height="158" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="588" y="297" font-size="12" font-weight="bold" fill="#111">Options tab scripts</text>
 <text x="588" y="313" font-size="10.5" fill="#333">Environ_Options: SDFGI, SSAO,</text>
@@ -55,13 +57,15 @@
 <text x="588" y="391" font-size="10.5" fill="#333">resolution_control /</text>
 <text x="588" y="404" font-size="10.5" fill="#333">  window_mode_control:</text>
 <text x="588" y="417" font-size="10.5" fill="#333">  DisplayServer</text>
-<rect x="40" y="470" width="250" height="100" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<rect x="40" y="470" width="250" height="126" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="48" y="487" font-size="12" font-weight="bold" fill="#111">World.gd</text>
-<text x="48" y="503" font-size="10.5" fill="#333">instance_player(node): add_child</text>
-<text x="48" y="516" font-size="10.5" fill="#333">  (deferred), then position and rotation</text>
-<text x="48" y="529" font-size="10.5" fill="#333">  = random SpawnPoints child.</text>
-<text x="48" y="542" font-size="10.5" fill="#333">Plays MainScreenAnimation (menu</text>
-<text x="48" y="555" font-size="10.5" fill="#333">  camera).</text>
+<text x="48" y="503" font-size="10.5" fill="#333">instance_player(node): await a</text>
+<text x="48" y="516" font-size="10.5" fill="#333">  free SpawnPoints child, add_child</text>
+<text x="48" y="529" font-size="10.5" fill="#333">  (deferred), place the player there.</text>
+<text x="48" y="542" font-size="10.5" fill="#333">get_free_spawn_transform(): waits</text>
+<text x="48" y="555" font-size="10.5" fill="#333">  while all points are taken.</text>
+<text x="48" y="568" font-size="10.5" fill="#333">Frees Stage or Stage2 (use_full_stage).</text>
+<text x="48" y="581" font-size="10.5" fill="#333">Plays MainScreenAnimation.</text>
 <rect x="310" y="470" width="250" height="75" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="318" y="487" font-size="12" font-weight="bold" fill="#111">MultiplayerSpawner</text>
 <text x="318" y="503" font-size="10.5" fill="#333">spawn_path = World, scene =</text>
@@ -70,142 +74,167 @@
 <rect x="310" y="565" width="150" height="64" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="318" y="582" font-size="12" font-weight="bold" fill="#111">SpawnPoints</text>
 <text x="318" y="598" font-size="10.5" fill="#333">SP_1, SP_2, SP_3</text>
-<text x="318" y="611" font-size="10.5" fill="#333">  (Node3D)</text>
+<text x="318" y="611" font-size="10.5" fill="#333">  (node sits 6 m up)</text>
 <rect x="580" y="470" width="220" height="66" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="588" y="487" font-size="12" font-weight="bold" fill="#111">Environment</text>
 <text x="588" y="503" font-size="10.5" fill="#333">WorldEnvironment,</text>
 <text x="588" y="516" font-size="10.5" fill="#333">  DirectionalLight, FogVolume</text>
-<rect x="580" y="550" width="220" height="75" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="588" y="567" font-size="12" font-weight="bold" fill="#111">Stage2 = Stage_1.tscn</text>
-<text x="588" y="583" font-size="10.5" fill="#333">CSG ground, ProtonScatter props</text>
-<text x="588" y="596" font-size="10.5" fill="#333">  (trees, rocks, grass), scatter</text>
-<text x="588" y="609" font-size="10.5" fill="#333">  cache.</text>
-<rect x="580" y="645" width="220" height="78" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="588" y="662" font-size="12" font-weight="bold" fill="#111">Menu background</text>
-<text x="588" y="678" font-size="10.5" fill="#333">Cam_Pivot/Camera3D +</text>
-<text x="588" y="691" font-size="10.5" fill="#333">  AnimationPlayer + music</text>
-<text x="588" y="704" font-size="10.5" fill="#333">  AudioStreamPlayer (Music bus).</text>
+<rect x="580" y="550" width="220" height="88" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="588" y="567" font-size="12" font-weight="bold" fill="#111">Stage / Stage2</text>
+<text x="588" y="583" font-size="10.5" fill="#333">Stage: 3 CSG debug boxes.</text>
+<text x="588" y="596" font-size="10.5" fill="#333">Stage2 = Stage_1.tscn: CSG</text>
+<text x="588" y="609" font-size="10.5" fill="#333">  ground, ProtonScatter props.</text>
+<text x="588" y="622" font-size="10.5" fill="#333">One of them is freed in _ready.</text>
+<rect x="580" y="655" width="220" height="78" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="588" y="672" font-size="12" font-weight="bold" fill="#111">Menu background</text>
+<text x="588" y="688" font-size="10.5" fill="#333">Cam_Pivot/Camera3D +</text>
+<text x="588" y="701" font-size="10.5" fill="#333">  AnimationPlayer + music</text>
+<text x="588" y="714" font-size="10.5" fill="#333">  AudioStreamPlayer (Music bus).</text>
 <rect x="40" y="740" width="760" height="70" rx="6" fill="#fffbe8" stroke="#b59a2a" stroke-width="1.5" stroke-dasharray="6 4"/>
 <text x="48" y="757" font-size="12" font-weight="bold" fill="#111">World/&lt;peer id&gt;  Player nodes (added at runtime)</text>
 <text x="48" y="773" font-size="10.5" fill="#333">Host player is node '1'. Each client player is named with its peer id. Name = authority id. Present on all peers.</text>
-<rect x="880" y="290" width="360" height="280" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="888" y="307" font-size="12" font-weight="bold" fill="#111">Player.gd  (CharacterBody3D, group Players)</text>
-<text x="888" y="323" font-size="10.5" fill="#333">_enter_tree: authority = int(node name)</text>
-<text x="888" y="336" font-size="10.5" fill="#333">_input (authority): mouse look, Esc toggles pause</text>
-<text x="888" y="349" font-size="10.5" fill="#333">_physics_process (authority): WASD, jump, crouch,</text>
-<text x="888" y="362" font-size="10.5" fill="#333">  sprint, gravity, move_and_slide; writes ~15</text>
-<text x="888" y="375" font-size="10.5" fill="#333">  AnimationTree parameters every frame</text>
-<text x="888" y="388" font-size="10.5" fill="#333">Aim (RMB): updateAim RPC -&gt; Aim_IK start/stop, nocked</text>
-<text x="888" y="401" font-size="10.5" fill="#333">  arrow visible</text>
-<text x="888" y="414" font-size="10.5" fill="#333">Shoot (LMB): spawnBullets RPC. On remote peers it calls</text>
-<text x="888" y="427" font-size="10.5" fill="#333">  get_node('/root/World/' + name).shoot_arrow()</text>
-<text x="888" y="440" font-size="10.5" fill="#333">shoot_arrow(): instantiate arrow, add_child, emit</text>
-<text x="888" y="453" font-size="10.5" fill="#333">  ready_to_shoot, reload timer</text>
-<text x="888" y="466" font-size="10.5" fill="#333">State: is_dead, score, aiming, reloading; respawn after</text>
-<text x="888" y="479" font-size="10.5" fill="#333">  5 s at a random SP</text>
-<text x="888" y="492" font-size="10.5" fill="#333">_process: Tab toggles Skill_tree</text>
-<rect x="1260" y="290" width="200" height="66" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1268" y="307" font-size="12" font-weight="bold" fill="#111">RPC_Timer (removed 2026-12-17)</text>
-<text x="1268" y="323" font-size="10.5" fill="#333">no longer used; RPCs are event-driven</text>
-<rect x="1480" y="290" width="180" height="66" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1488" y="307" font-size="12" font-weight="bold" fill="#111">Reload_Timer</text>
-<text x="1488" y="323" font-size="10.5" fill="#333">blocks shooting while</text>
-<text x="1488" y="336" font-size="10.5" fill="#333">  running</text>
-<rect x="1260" y="370" width="400" height="120" rx="6" fill="#eaf7ee" stroke="#1a9a3a" stroke-width="1.5"/>
-<text x="1268" y="387" font-size="12" font-weight="bold" fill="#111">MultiplayerSynchronizer</text>
-<text x="1268" y="403" font-size="10.5" fill="#333">authority -&gt; all other peers, mode ALWAYS (every sync tick):</text>
-<text x="1268" y="416" font-size="10.5" fill="#333">position, rotation, Head:rotation, 15 AnimationTree</text>
-<text x="1268" y="429" font-size="10.5" fill="#333">  parameters, Nocked_arrow:visible, Name:text, Score:text</text>
-<text x="1268" y="442" font-size="10.5" fill="#333">(sent even when nothing changed)</text>
-<rect x="1260" y="510" width="200" height="90" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1268" y="527" font-size="12" font-weight="bold" fill="#111">AnimationTree</text>
-<text x="1268" y="543" font-size="10.5" fill="#333">state machine with conditions</text>
-<text x="1268" y="556" font-size="10.5" fill="#333">  -&gt; AnimationPlayer (22</text>
-<text x="1268" y="569" font-size="10.5" fill="#333">  animations) -&gt; GeneralSkeleton</text>
-<rect x="1480" y="510" width="180" height="90" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1488" y="527" font-size="12" font-weight="bold" fill="#111">Aim_IK + Target</text>
-<text x="1488" y="543" font-size="10.5" fill="#333">SkeletonIK3D chest to</text>
-<text x="1488" y="556" font-size="10.5" fill="#333">  head. Target.gd copies</text>
-<text x="1488" y="569" font-size="10.5" fill="#333">  Head pitch.</text>
-<rect x="880" y="590" width="360" height="190" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="888" y="607" font-size="12" font-weight="bold" fill="#111">Skill_tree  (skill_tree.gd, Control)</text>
-<text x="888" y="623" font-size="10.5" fill="#333">UI of SkillNode buttons (see skill-tree.svg).</text>
-<text x="888" y="636" font-size="10.5" fill="#333">_process (authority): key 1 -&gt; Disguise.rpc('use_skill',</text>
-<text x="888" y="649" font-size="10.5" fill="#333">  my_id)</text>
-<text x="888" y="662" font-size="10.5" fill="#333">Skill_container/Disguise.gd (RPC any_peer, call_local,</text>
-<text x="888" y="675" font-size="10.5" fill="#333">  so it runs on every peer): scales player walk/run/crouch</text>
-<text x="888" y="688" font-size="10.5" fill="#333">  speed, hides Archer_packed, shows Decoy, emits</text>
-<text x="888" y="701" font-size="10.5" fill="#333">  disguise_triggered (nobody listens).</text>
-<text x="888" y="714" font-size="10.5" fill="#333">Ends when Player emits player_disguise_finished (via</text>
-<text x="888" y="727" font-size="10.5" fill="#333">  SignalRouter) -&gt; rpc skill_ended.</text>
-<rect x="1260" y="620" width="400" height="160" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="1268" y="637" font-size="12" font-weight="bold" fill="#111">Other children of the player</text>
-<text x="1268" y="653" font-size="10.5" fill="#333">Head/Camera3D (current only on the authority peer)</text>
-<text x="1268" y="666" font-size="10.5" fill="#333">Archer_packed: Skeleton3D + Akai mesh + BoneAttachments (bow</text>
-<text x="1268" y="679" font-size="10.5" fill="#333">  in left hand, nocked arrow in right hand)</text>
-<text x="1268" y="692" font-size="10.5" fill="#333">Decoy (oak_1 scene, hidden, collision disabled)</text>
-<text x="1268" y="705" font-size="10.5" fill="#333">ArrowsHit (arrows stuck in this player)</text>
-<text x="1268" y="718" font-size="10.5" fill="#333">Name / Score Label3D, AP_nock / AP_release 3D audio (SFX bus)</text>
-<text x="1268" y="731" font-size="10.5" fill="#333">CollisionShape3D (+ crouch shape), ceiling RayCast3D</text>
-<rect x="880" y="860" width="380" height="160" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="888" y="877" font-size="12" font-weight="bold" fill="#111">arrow.gd  (RigidBody3D)</text>
-<text x="888" y="893" font-size="10.5" fill="#333">_ready: player = get_parent(); await player.ready_to_shoot,</text>
-<text x="888" y="906" font-size="10.5" fill="#333">  then top_level = true and apply_impulse(local Y *</text>
-<text x="888" y="919" font-size="10.5" fill="#333">  arrow_speed).</text>
-<text x="888" y="932" font-size="10.5" fill="#333">body_entered (runs on every peer, on its own copy): player</text>
-<text x="888" y="945" font-size="10.5" fill="#333">  hit -&gt; body.is_dead = true, shooter.score += 1, reparent</text>
-<text x="888" y="958" font-size="10.5" fill="#333">  into victim's ArrowsHit. World hit -&gt; freeze, reparent to</text>
-<text x="888" y="971" font-size="10.5" fill="#333">  the body.</text>
-<text x="888" y="984" font-size="10.5" fill="#333">Timer 100 s: queue_free if nothing was hit.</text>
-<rect x="1290" y="880" width="370" height="75" rx="6" fill="#eaf7ee" stroke="#1a9a3a" stroke-width="1.5"/>
-<text x="1298" y="897" font-size="12" font-weight="bold" fill="#111">Arrow MultiplayerSynchronizer</text>
-<text x="1298" y="913" font-size="10.5" fill="#333">position, rotation, visible. Each peer also makes its own</text>
-<text x="1298" y="926" font-size="10.5" fill="#333">  arrow, so the same arrow can be driven by two sources.</text>
-<rect x="1290" y="962" width="370" height="62" rx="6" fill="#fdecec" stroke="#d12b2b" stroke-width="1.5"/>
-<text x="1298" y="979" font-size="12" font-weight="bold" fill="#111">Consequence</text>
-<text x="1298" y="995" font-size="10.5" fill="#333">Every peer judges hits itself. No single node decides who</text>
-<text x="1298" y="1008" font-size="10.5" fill="#333">  died or who scored.</text>
+<text x="48" y="786" font-size="10.5" fill="#333">A joiner keeps physics off until the host answers request_spawn_point with set_spawn (prevents a launch off the host's copy).</text>
+<rect x="850" y="240" width="830" height="665" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
+<text x="1668" y="260" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="end">player.tscn  (one instance per player, on EVERY peer)</text>
+<rect x="870" y="285" width="380" height="270" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="878" y="302" font-size="12" font-weight="bold" fill="#111">Player.gd  (CharacterBody3D, group Players)</text>
+<text x="878" y="318" font-size="10.5" fill="#333">Root: shared state and the per-frame call order.</text>
+<text x="878" y="331" font-size="10.5" fill="#333">_enter_tree: authority = int(node name)</text>
+<text x="878" y="344" font-size="10.5" fill="#333">_physics_process:</text>
+<text x="878" y="357" font-size="10.5" fill="#333">  1 animation_driver.update_synced()  (every peer)</text>
+<text x="878" y="370" font-size="10.5" fill="#333">  then the owner only: fall kill (kill_height),</text>
+<text x="878" y="383" font-size="10.5" fill="#333">  movement.update, dance/die input,</text>
+<text x="878" y="396" font-size="10.5" fill="#333">  animation_driver.update, bow.update_aim_sound,</text>
+<text x="878" y="409" font-size="10.5" fill="#333">  movement.apply_lock, move_and_slide, on_floor</text>
+<text x="878" y="422" font-size="10.5" fill="#333">_input (owner): Aim -&gt; bow.rpc(updateAim),</text>
+<text x="878" y="435" font-size="10.5" fill="#333">  Shoot -&gt; bow.rpc(spawnBullets), Esc pause</text>
+<text x="878" y="448" font-size="10.5" fill="#333">Synced facts (@export): on_floor, input_dir,</text>
+<text x="878" y="461" font-size="10.5" fill="#333">  crouching, sprinting, dancing, is_dead</text>
+<text x="878" y="474" font-size="10.5" fill="#333">State: score, disable_movement, crouch_raycast</text>
+<text x="878" y="487" font-size="10.5" fill="#333">respawn_timer(): 5 s, free SP, clears is_dead</text>
+<text x="878" y="500" font-size="10.5" fill="#333">request_spawn_point / set_spawn RPCs (joiner)</text>
+<rect x="1270" y="285" width="390" height="120" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="1278" y="302" font-size="12" font-weight="bold" fill="#111">Bow.gd  (child node Bow)</text>
+<text x="1278" y="318" font-size="10.5" fill="#333">aiming, reloading, aim_started_ms, draw_time 1.07 s</text>
+<text x="1278" y="331" font-size="10.5" fill="#333">updateAim RPC (any_peer, reliable, call_local): Aim IK,</text>
+<text x="1278" y="344" font-size="10.5" fill="#333">  Aim/NotAim conditions, nocked arrow</text>
+<text x="1278" y="357" font-size="10.5" fill="#333">spawnBullets RPC (authority, reliable, call_local):</text>
+<text x="1278" y="370" font-size="10.5" fill="#333">  shoot_arrow() on every peer, then reload timer</text>
+<text x="1278" y="383" font-size="10.5" fill="#333">can_shoot(), cancel_aim(), update_aim_sound()</text>
+<rect x="1270" y="415" width="390" height="92" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="1278" y="432" font-size="12" font-weight="bold" fill="#111">Movement.gd  (child node Movement)</text>
+<text x="1278" y="448" font-size="10.5" fill="#333">mouse look; speeds (Disguise changes them); crouch shape</text>
+<text x="1278" y="461" font-size="10.5" fill="#333">update(delta) -&gt; input_dir: gravity, jump, direction</text>
+<text x="1278" y="474" font-size="10.5" fill="#333">apply_lock(): disable_movement flag and damping</text>
+<text x="1278" y="487" font-size="10.5" fill="#333">input is zeroed while dead or dancing</text>
+<rect x="1270" y="517" width="390" height="112" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="1278" y="534" font-size="12" font-weight="bold" fill="#111">animation_driver.gd  (child node AnimationDriver)</text>
+<text x="1278" y="550" font-size="10.5" fill="#333">update_synced() runs on EVERY peer: derives all</text>
+<text x="1278" y="563" font-size="10.5" fill="#333">  AnimationTree conditions and blend positions from the</text>
+<text x="1278" y="576" font-size="10.5" fill="#333">  six synced facts (levels only, no one-tick pulses)</text>
+<text x="1278" y="589" font-size="10.5" fill="#333">update() (owner only): arms the dance request</text>
+<text x="1278" y="602" font-size="10.5" fill="#333">TEMP [ANIMSTUCK] print (owner only)</text>
+<rect x="1270" y="659" width="390" height="122" rx="6" fill="#eaf7ee" stroke="#1a9a3a" stroke-width="1.5"/>
+<text x="1278" y="676" font-size="12" font-weight="bold" fill="#111">MultiplayerSynchronizer</text>
+<text x="1278" y="692" font-size="10.5" fill="#333">authority -&gt; all other peers:</text>
+<text x="1278" y="705" font-size="10.5" fill="#333">ALWAYS (unreliable): position, rotation, Head:rotation,</text>
+<text x="1278" y="718" font-size="10.5" fill="#333">  Nocked_arrow:visible, Name:text, Score:text,</text>
+<text x="1278" y="731" font-size="10.5" fill="#333">  Aim/NotAim conditions (until D3 step 7)</text>
+<text x="1278" y="744" font-size="10.5" fill="#333">ON CHANGE (reliable, Spawn on): on_floor, input_dir,</text>
+<text x="1278" y="757" font-size="10.5" fill="#333">  crouching, sprinting, dancing, is_dead</text>
+<rect x="870" y="575" width="380" height="200" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="878" y="592" font-size="12" font-weight="bold" fill="#111">Skill_tree  (skill_tree.gd, Control)</text>
+<text x="878" y="608" font-size="10.5" fill="#333">UI of SkillNode buttons (see skill-tree.svg).</text>
+<text x="878" y="621" font-size="10.5" fill="#333">_process (owner): key 1 -&gt; Disguise.rpc('use_skill',</text>
+<text x="878" y="634" font-size="10.5" fill="#333">  my_id); Tab toggles the tree</text>
+<text x="878" y="647" font-size="10.5" fill="#333">Skill_container/Disguise.gd (RPC any_peer, call_local,</text>
+<text x="878" y="660" font-size="10.5" fill="#333">  runs on every peer): scales player.movement speeds,</text>
+<text x="878" y="673" font-size="10.5" fill="#333">  hides Archer_packed, shows Decoy.</text>
+<text x="878" y="686" font-size="10.5" fill="#333">Ends on player_disguise_finished (via SignalRouter,</text>
+<text x="878" y="699" font-size="10.5" fill="#333">  sent on aim, dance, key 1 or respawn) -&gt; skill_ended.</text>
+<rect x="870" y="790" width="380" height="110" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="878" y="807" font-size="12" font-weight="bold" fill="#111">Other children of the player</text>
+<text x="878" y="823" font-size="10.5" fill="#333">Head/Camera3D (current only on the owner's peer)</text>
+<text x="878" y="836" font-size="10.5" fill="#333">Archer_packed: skeleton, Akai mesh, bone attachments</text>
+<text x="878" y="849" font-size="10.5" fill="#333">  (bow, nocked arrow), Aim_IK + Target</text>
+<text x="878" y="862" font-size="10.5" fill="#333">Decoy (hidden, collision off), ArrowsHit, Reload_Timer</text>
+<text x="878" y="875" font-size="10.5" fill="#333">AP_nock / AP_release audio, Name / Score Label3D</text>
+<text x="878" y="888" font-size="10.5" fill="#333">Collision shapes (stand/crouch), ceiling RayCast3D</text>
+<rect x="1270" y="790" width="390" height="110" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="1278" y="807" font-size="12" font-weight="bold" fill="#111">AnimationTree</text>
+<text x="1278" y="823" font-size="10.5" fill="#333">state machine with conditions, driven only by</text>
+<text x="1278" y="836" font-size="10.5" fill="#333">  animation_driver.gd on every peer</text>
+<text x="1278" y="849" font-size="10.5" fill="#333">  -&gt; AnimationPlayer (22 animations)</text>
+<text x="1278" y="862" font-size="10.5" fill="#333">  -&gt; GeneralSkeleton</text>
+<text x="1278" y="875" font-size="10.5" fill="#333">Bow._process stops Aim_IK and hides the nocked</text>
+<text x="1278" y="888" font-size="10.5" fill="#333">  arrow while the tree is in Death</text>
+<rect x="850" y="925" width="830" height="170" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
+<text x="862" y="945" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">arrow.tscn  (one per shot, created locally on EVERY peer)</text>
+<rect x="870" y="960" width="410" height="125" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
+<text x="878" y="977" font-size="12" font-weight="bold" fill="#111">arrow.gd  (RigidBody3D)</text>
+<text x="878" y="993" font-size="10.5" fill="#333">child of the shooter until it flies: await ready_to_shoot,</text>
+<text x="878" y="1006" font-size="10.5" fill="#333">  top_level, apply_impulse (about 10 m/s)</text>
+<text x="878" y="1019" font-size="10.5" fill="#333">_integrate_forces: turn along velocity, ray from the tip.</text>
+<text x="878" y="1032" font-size="10.5" fill="#333">  World hit: place tip, freeze, reparent to the body.</text>
+<text x="878" y="1045" font-size="10.5" fill="#333">body_entered (every peer, own copy): player hit -&gt;</text>
+<text x="878" y="1058" font-size="10.5" fill="#333">  is_dead = true, shooter.score += 1, attach_to_bone</text>
+<text x="878" y="1071" font-size="10.5" fill="#333">Timer 100 s: queue_free if nothing was hit</text>
+<rect x="1300" y="958" width="360" height="58" rx="6" fill="#f7f7f0" stroke="#999999" stroke-width="1.5"/>
+<text x="1308" y="975" font-size="12" font-weight="bold" fill="#111">No arrow synchronizer (removed 2026-12-21)</text>
+<text x="1308" y="991" font-size="10.5" fill="#333">Each peer simulates its own arrow; landing spots</text>
+<text x="1308" y="1004" font-size="10.5" fill="#333">  agree closely, not exactly.</text>
+<rect x="1300" y="1022" width="360" height="62" rx="6" fill="#fdecec" stroke="#d12b2b" stroke-width="1.5"/>
+<text x="1308" y="1039" font-size="12" font-weight="bold" fill="#111">Consequence</text>
+<text x="1308" y="1055" font-size="10.5" fill="#333">Every peer judges hits itself. No single node</text>
+<text x="1308" y="1068" font-size="10.5" fill="#333">  decides who died or who scored.</text>
 <path d="M 165 280 L 165 222" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
 <text x="172" y="275" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">host / join(ip)</text>
 <path d="M 300 222 L 300 430 L 215 430 L 215 470" fill="none" stroke="#1f6fd1" stroke-width="1.8" marker-end="url(#m_signal)"/>
 <text x="306" y="405" font-size="10" font-weight="bold" fill="#1f6fd1" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">instance_player(node)</text>
 <path d="M 405 222 L 440 280" fill="none" stroke="#1f6fd1" stroke-width="1.8" marker-end="url(#m_signal)"/>
-<text x="398" y="237" font-size="10" font-weight="bold" fill="#1f6fd1" text-anchor="end" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">disable_ui</text>
+<text x="398" y="237" font-size="10" font-weight="bold" fill="#1f6fd1" text-anchor="end" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">disable_ui, server_lost</text>
 <path d="M 520 210 L 495 280" fill="none" stroke="#1f6fd1" stroke-width="1.8" marker-end="url(#m_signal)"/>
 <text x="528" y="237" font-size="10" font-weight="bold" fill="#1f6fd1" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">pause / unpause</text>
-<path d="M 930 290 L 930 262 L 790 262 L 790 210" fill="none" stroke="#1f6fd1" stroke-width="1.8" marker-end="url(#m_signal)"/>
+<path d="M 930 290 L 930 262 L 835 262 L 790 262 L 790 210" fill="none" stroke="#1f6fd1" stroke-width="1.8" marker-end="url(#m_signal)"/>
 <text x="800" y="257" font-size="10" font-weight="bold" fill="#1f6fd1" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">pause, unpause, player_disguise_finished (connect + emit)</text>
 <path d="M 690 438 L 690 470" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<path d="M 800 300 L 835 300 L 835 232 L 1300 232 L 1300 210" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<path d="M 800 300 L 835 300 L 835 232 L 1300 232 L 1300 222" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
 <text x="1000" y="229" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">InputMap / AudioServer / DisplayServer</text>
-<path d="M 215 570 L 215 740" fill="none" stroke="#888888" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m_tree)"/>
-<text x="222" y="660" font-size="10" font-weight="bold" fill="#888888" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">add_child(player)</text>
-<path d="M 295 560 L 310 590" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<text x="222" y="606" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">reads positions</text>
+<path d="M 215 596 L 215 740" fill="none" stroke="#888888" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m_tree)"/>
+<text x="222" y="670" font-size="10" font-weight="bold" fill="#888888" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">add_child(player)</text>
+<path d="M 290 560 L 310 590" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<text x="222" y="616" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">reads positions</text>
 <path d="M 500 545 L 500 740" fill="none" stroke="#1a9a3a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m_repl)"/>
-<text x="508" y="733" font-size="10" font-weight="bold" fill="#1a9a3a" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">spawns player on remote peers</text>
+<text x="494" y="700" font-size="10" font-weight="bold" fill="#1a9a3a" text-anchor="end" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">spawns player on remote peers</text>
 <path d="M 800 775 L 848 775" fill="none" stroke="#888888" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m_tree)"/>
-<path d="M 1260 320 L 1242 320" fill="none" stroke="#d12b2b" stroke-width="1.8" marker-end="url(#m_rpc)"/>
-<text x="1251" y="284" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="middle" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">RPC</text>
-<path d="M 1240 500 L 1260 530" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<path d="M 900 570 L 900 590" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<text x="908" y="584" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">Tab</text>
-<path d="M 880 420 L 862 420 L 862 940 L 880 940" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<text x="858" y="836" font-size="10" font-weight="bold" fill="#222222" text-anchor="end" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">shoot_arrow()</text>
-<path d="M 1260 872 L 1400 782" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
-<text x="1330" y="836" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">is_dead, score, reparent</text>
-<rect x="20" y="1050" width="1660" height="135" rx="10" fill="#ffffff" stroke="#b8c4d4"/>
-<text x="32" y="1070" font-size="13" font-weight="bold" fill="#3a4a63">Legend</text>
-<line x1="32" y1="1088" x2="72" y2="1088" stroke="#222222" stroke-width="2" marker-end="url(#m_call)"/>
-<text x="82" y="1092" font-size="11" fill="#222">direct function call / property access</text>
-<line x1="412" y1="1088" x2="452" y2="1088" stroke="#1f6fd1" stroke-width="2" marker-end="url(#m_signal)"/>
-<text x="462" y="1092" font-size="11" fill="#222">Godot signal</text>
-<line x1="792" y1="1088" x2="832" y2="1088" stroke="#d12b2b" stroke-width="2" marker-end="url(#m_rpc)"/>
-<text x="842" y="1092" font-size="11" fill="#222">RPC over the network</text>
-<line x1="32" y1="1110" x2="72" y2="1110" stroke="#1a9a3a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m_repl)"/>
-<text x="82" y="1114" font-size="11" fill="#222">automatic replication (Spawner / Synchronizer)</text>
-<line x1="412" y1="1110" x2="452" y2="1110" stroke="#888888" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m_tree)"/>
-<text x="462" y="1114" font-size="11" fill="#222">scene-tree instancing / adding nodes</text>
-<text x="32" y="1150" font-size="10.5" fill="#333">Reading guide: every peer (host and clients) loads the same scenes. A player node is simulated by its authority peer only; the other peers receive its state through the synchronizer.</text>
-<text x="32" y="1163" font-size="10.5" fill="#333">The host is also a player (peer 1). Only the host creates player nodes; MultiplayerSpawner copies them to clients. Arrows are created independently on each peer.</text>
-<text x="32" y="1176" font-size="10.5" fill="#333">RPC list: Player.updateAim (any_peer, reliable, call_local, sent on Aim press/release), Player.spawnBullets (authority, reliable, call_local, sent once per shot), Player.request_spawn_point / set_spawn (any_peer), Disguise.use_skill / skill_ended (any_peer, call_local).</text></svg>
+<path d="M 1250 345 L 1270 345" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<path d="M 1250 460 L 1270 460" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<path d="M 1250 570 L 1270 570" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<text x="1260" y="335" font-size="10" font-weight="bold" fill="#222222" text-anchor="middle" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">calls</text>
+<path d="M 1465 659 L 1465 629" fill="none" stroke="#1a9a3a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#m_repl)"/>
+<text x="1473" y="650" font-size="10" font-weight="bold" fill="#1a9a3a" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">facts, every peer derives</text>
+<path d="M 900 555 L 900 575" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<text x="908" y="569" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#f3f6fa" stroke-width="3">Tab</text>
+<path d="M 1660 300 L 1678 300" fill="none" stroke="#d12b2b" stroke-width="1.8" marker-end="url(#m_rpc)"/>
+<text x="1654" y="304" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">RPC: updateAim, spawnBullets</text>
+<path d="M 1660 345 L 1672 345 L 1672 925" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<text x="1664" y="919" font-size="10" font-weight="bold" fill="#222222" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">bow.shoot_arrow() -&gt; new arrow</text>
+<path d="M 870 1075 L 862 1075 L 862 420 L 870 420" fill="none" stroke="#222222" stroke-width="1.8" marker-end="url(#m_call)"/>
+<text x="870" y="919" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3">is_dead, score, reparent (arrow hit)</text>
+<rect x="20" y="1110" width="1660" height="140" rx="10" fill="#ffffff" stroke="#b8c4d4"/>
+<text x="32" y="1130" font-size="13" font-weight="bold" fill="#3a4a63">Legend</text>
+<line x1="32" y1="1148" x2="72" y2="1148" stroke="#222222" stroke-width="2" marker-end="url(#m_call)"/>
+<text x="82" y="1152" font-size="11" fill="#222">direct function call / property access</text>
+<line x1="412" y1="1148" x2="452" y2="1148" stroke="#1f6fd1" stroke-width="2" marker-end="url(#m_signal)"/>
+<text x="462" y="1152" font-size="11" fill="#222">Godot signal</text>
+<line x1="792" y1="1148" x2="832" y2="1148" stroke="#d12b2b" stroke-width="2" marker-end="url(#m_rpc)"/>
+<text x="842" y="1152" font-size="11" fill="#222">RPC over the network</text>
+<line x1="32" y1="1170" x2="72" y2="1170" stroke="#1a9a3a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m_repl)"/>
+<text x="82" y="1174" font-size="11" fill="#222">automatic replication (Spawner / Synchronizer)</text>
+<line x1="412" y1="1170" x2="452" y2="1170" stroke="#888888" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#m_tree)"/>
+<text x="462" y="1174" font-size="11" fill="#222">scene-tree instancing / adding nodes</text>
+<text x="32" y="1198" font-size="10.5" fill="#333">Reading guide: every peer (host and clients) loads the same scenes. A player node is simulated by its authority peer only; the other peers receive its state through the synchronizer.</text>
+<text x="32" y="1211" font-size="10.5" fill="#333">The host is also a player (peer 1). Only the host creates player nodes; MultiplayerSpawner copies them to clients. Arrows are created independently on each peer.</text>
+<text x="32" y="1224" font-size="10.5" fill="#333">RPC list: Bow.updateAim (any_peer, reliable, call_local; on Aim press/release), Bow.spawnBullets (authority, reliable, call_local; once per shot), Player.request_spawn_point / set_spawn (any_peer),</text>
+<text x="32" y="1237" font-size="10.5" fill="#333">Disguise.use_skill / skill_ended (any_peer, call_local). Animation is no longer replicated as parameters: the synced facts are turned into AnimationTree conditions on every peer (D3).</text>
+</svg>

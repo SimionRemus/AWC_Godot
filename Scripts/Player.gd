@@ -31,6 +31,11 @@ signal unpause
 
 @export var on_floor:bool=false
 @export var input_dir:Vector2=Vector2.ZERO
+@export var crouching:bool=false
+@export var sprinting:bool=false
+@export var dancing:bool=false
+
+
 #var _dbg_on_floor:bool=false
 var crouch_raycast:bool=false
 
@@ -119,13 +124,18 @@ func _physics_process(delta):
 #		print_debug(name," died")
 #		return
 	input_dir=movement.update(delta)
-	var crouching:bool=is_crouching()
+	
+	crouching=is_crouching()
+	sprinting=Input.is_action_pressed("Sprint")
+
 
 	if Input.is_action_just_pressed("Dance") and not crouching:
 		player_disguise_finished.emit()
 	if Input.is_action_just_pressed("Die"):
 		is_dead=true
 	animation_driver.update(input_dir,crouching)
+	dancing=animation_tree.get("parameters/playback").get_current_node()=="Dance"
+
 
 	if(shooting):
 		bow.shoot_arrow()

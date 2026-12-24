@@ -4,26 +4,14 @@ class_name AnimationDriver
 @onready var player: Player = get_parent()
 @onready var animation_tree = $"../AnimationTree"
 
-var was_on_floor:bool=true
-var prev_floor:bool=true
-var was_respawned:bool=false
+var dance_until_ms:int=0
 var stuck_since_ms:int=0
 var stuck_reported:bool=false
 
 func update(input_dir:Vector2,crouching:bool):
+	if Input.is_action_just_pressed("Dance") and not crouching:
+		dance_until_ms=Time.get_ticks_msec()+500
 
-	animation_tree.set("parameters/Onground/conditions/walk",(!Input.is_action_pressed("Sprint") or crouching) and input_dir!=Vector2.ZERO and player.is_on_floor())
-	animation_tree.set("parameters/Onground/conditions/crouch",crouching and player.is_on_floor())
-	animation_tree.set("parameters/Onground/conditions/run",!crouching and Input.is_action_pressed("Sprint") and player.is_on_floor() and input_dir!=Vector2.ZERO)
-	animation_tree.set("parameters/Onground/conditions/standing",!crouching and !Input.is_action_pressed("Sprint") and player.is_on_floor() and !player.crouch_raycast)
-	animation_tree.set("parameters/Onground/conditions/outside",!player.is_on_floor() or !was_on_floor and player.is_on_floor() or (Input.is_action_just_pressed("Dance") and not crouching) or (Input.is_action_just_pressed("Aim") and not player.pause_mouse_movement and not player.crouch_raycast))
-	animation_tree.set("parameters/conditions/dance", Input.is_action_just_pressed("Dance") and not crouching)
-	animation_tree.set("parameters/conditions/death", Input.is_action_just_pressed("Die") or player.is_dead)
-
-	if(was_respawned):
-		animation_tree.set("parameters/conditions/respawn",false)
-	was_respawned=animation_tree.get("parameters/conditions/respawn")
-	was_on_floor=player.is_on_floor()
 
 	# TEMP debug [ANIMSTUCK]: tree still in Jump/Land for >2 s while on the floor
 	var node_name=animation_tree.get("parameters/playback").get_current_node()
@@ -39,9 +27,23 @@ func update(input_dir:Vector2,crouching:bool):
 
 func update_synced():
 	animation_tree.set("parameters/conditions/jump",not player.on_floor)
-	animation_tree.set("parameters/conditions/landed",not prev_floor and player.on_floor)
-	prev_floor=player.on_floor
+	animation_tree.set("parameters/conditions/landed",player.on_floor)
 	animation_tree.set("parameters/Onground/Crouch_walk/blend_position",player.input_dir)
 	animation_tree.set("parameters/Onground/Stand_walk/blend_position",player.input_dir)
 	animation_tree.set("parameters/Onground/Run/blend_position",player.input_dir)
 	animation_tree.set("parameters/Onground/conditions/idle",player.input_dir==Vector2.ZERO and player.on_floor)
+	animation_tree.set("parameters/Onground/conditions/walk",(not player.sprinting or player.crouching) and player.input_dir!=Vector2.ZERO and player.on_floor)
+	animation_tree.set("parameters/Onground/conditions/crouch",player.crouching and player.on_floor)
+	animation_tree.set("parameters/Onground/conditions/run",not player.crouching and player.sprinting and player.on_floor and player.input_dir!=Vector2.ZERO)
+	animation_tree.set("parameters/Onground/conditions/standing",not player.crouching and not player.sprinting and player.on_floor)
+	
+	var node_name=animation_tree.get("parameters/playback").get_current_node()
+	var dance_wanted:bool
+	if player.is_multiplayer_authority():
+		dance_wanted=Time.get_ticks_msec()<dance_until_ms and node_name!="Dance"
+	else:
+		dance_wanted=player.dancing and node_name!="Dance"
+	animation_tree.set("parameters/conditions/dance",dance_wanted)
+	animation_tree.set("parameters/Onground/conditions/outside",not player.on_floor or dance_wanted or player.bow.aiming)
+	animation_tree.set("parameters/conditions/death",player.is_dead)
+	animation_tree.set("parameters/conditions/respawn",not player.is_dead and animation_tree.get("parameters/playback").get_current_node()=="Death")
