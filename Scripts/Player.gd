@@ -3,8 +3,6 @@ class_name Player
 
 ##| DEBUG and scoring|##
 @onready var name_label = $Name
-@onready var score_label = $Score
-var score:int=0
 @onready var skill_tree = $Skill_tree
 var pause_mouse_movement:bool = false
 
@@ -22,7 +20,6 @@ signal player_disguise_finished
 @onready var movement: Movement = $Movement
 @onready var animation_driver: AnimationDriver = $AnimationDriver
 
-
 var paused:bool=false
 signal pause
 signal unpause
@@ -34,7 +31,6 @@ signal unpause
 @export var crouching:bool=false
 @export var sprinting:bool=false
 @export var dancing:bool=false
-
 
 #var _dbg_on_floor:bool=false
 var crouch_raycast:bool=false
@@ -50,6 +46,8 @@ var mouse_mode_captured:bool=true
 var shooting:bool=false
 @export var is_dead:bool
 @onready var arrows_hit = $ArrowsHit
+
+
 
 func _enter_tree():
 	set_multiplayer_authority(name.to_int())
@@ -71,10 +69,8 @@ func _ready():
 	mouse_mode_captured=true
 	is_dead=false
 	name_label.text="Player "+name
-	score_label.text=str(score)
 
 func _process(delta):
-	score_label.text=str(score)
 	if is_multiplayer_authority() and Input.is_action_just_pressed("Skills"):
 		skill_tree.visible= not skill_tree.visible
 		if skill_tree.visible:
@@ -83,10 +79,6 @@ func _process(delta):
 		else:
 			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 			pause_mouse_movement=false
-	#if on_floor!=_dbg_on_floor:
-		#_dbg_on_floor=on_floor
-		#print("[ONFLOOR] peer ",multiplayer.get_unique_id()," player ",name," ",on_floor)
-
 
 func _input(event):
 	if not is_multiplayer_authority():
@@ -110,11 +102,15 @@ func _input(event):
 func _physics_process(delta):
 	animation_driver.update_synced()
 	bow.update_aim_state()
+	if multiplayer.is_server() and not is_multiplayer_authority():
+		movement.host_check(delta)
 	if not is_multiplayer_authority():
 		return
 	if position.y < kill_height:
 		if not fall_reported:
 			fall_reported=true
+			if not is_dead:
+				get_node("/root/World").report_suicide.rpc()
 			is_dead=true
 	else:
 		fall_reported=false
@@ -125,8 +121,10 @@ func _physics_process(delta):
 	if Input.is_action_just_pressed("Dance") and not crouching:
 		player_disguise_finished.emit()
 	if Input.is_action_just_pressed("Die"):
+		if not is_dead:
+			get_node("/root/World").report_suicide.rpc()
 		is_dead=true
-		animation_driver.update(crouching)
+	animation_driver.update(crouching)
 	dancing=animation_tree.get("parameters/playback").get_current_node()=="Dance"
 	if(shooting):
 		bow.shoot_arrow(bow.nocked_arrow.global_transform)
@@ -177,24 +175,6 @@ func respawn_timer():
 	bow.cancel_aim()
 	player_disguise_finished.emit()
 
-
-###RPCs
-@rpc("any_peer","reliable")
-func request_spawn_point():
-	var asker=multiplayer.get_remote_sender_id()
-	var tf=await get_node("/root/World").get_free_spawn_transform()
-	#print("[spawn:request] host sends ",asker," to ",tf.origin)
-	set_spawn.rpc_id(asker,tf)
-	
-@rpc("any_peer","reliable")
-func set_spawn(tf:Transform3D):
-	#print("[spawn:set_spawn] peer ",multiplayer.get_unique_id()," from ",position," vel ",velocity," to ",tf.origin)
-	transform=tf
-	velocity=Vector3.ZERO
-	set_physics_process(true)
-	spawn_debug_frames=6
-	#print("spawned at ", tf.origin)
-
 func connect_skill_signals()->void:
 	skill_tree.get_node("Skill_container/Disguise").connect("disguise_triggered",on_disguise_triggered)
 	
@@ -207,3 +187,28 @@ func is_dancing()->bool:
 
 func is_crouching()->bool:
 	return Input.is_action_pressed("Crouch") or crouch_raycast
+
+###RPCs
+@rpc("any_peer","reliable")
+func request_spawn_point():
+	var asker=multiplayer.get_remote_sender_id()
+	var tf=await get_node("/root/World").get_free_spawn_transform()
+	movement.grace_until_ms=Time.get_ticks_msec()+movement.spawn_grace_ms
+	#print("[spawn:request] host sends ",asker," to ",tf.origin)
+	set_spawn.rpc_id(asker,tf)
+	
+@rpc("any_peer","reliable")
+func set_spawn(tf:Transform3D):
+	#print("[spawn:set_spawn] peer ",multiplayer.get_unique_id()," from ",position," vel ",velocity," to ",tf.origin)
+	transform=tf
+	velocity=Vector3.ZERO
+	set_physics_process(true)
+	spawn_debug_frames=6
+	#print("spawned at ", tf.origin)
+
+@rpc("any_peer","reliable")
+func snap_back(last_good_pos:Vector3):
+	if multiplayer.get_remote_sender_id()!=1:
+		return
+	position=last_good_pos
+	velocity=Vector3.ZERO

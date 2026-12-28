@@ -661,13 +661,13 @@ mouse_filter = 2
 
 [node name="FPS_Counter" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=737982581]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.957
-anchor_right = 1.0
-anchor_bottom = 0.02
-offset_left = 0.559937
-offset_bottom = 0.399998
-grow_horizontal = 0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -0.5
+offset_right = 0.5
+offset_bottom = 22.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 15
 horizontal_alignment = 2
@@ -694,6 +694,21 @@ texture = ExtResource("8_jwean")
 expand_mode = 1
 stretch_mode = 4
 metadata/_edit_use_anchors_ = true
+
+[node name="Scoreboard" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=5336567]
+modulate = Color(0.017147254, 0.5412348, 0.99999994, 1)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -93.0
+offset_bottom = 49.0
+grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-16, 16)
+text = "Scoreboard:
+"
+horizontal_alignment = 2
 
 [node name="Cam_Pivot" type="Node3D" parent="." unique_id=344252591]
 

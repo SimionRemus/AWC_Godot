@@ -25,6 +25,17 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var collShape = $"../CollisionShape3D"
 @onready var collShapeCrouch = $"../CollisionShape3D_crouch"
 
+### host_check vars (used to prevent teleportation)
+@export var check_interval:float=1.0
+@export var speed_margin:float=1.5
+@export var max_fall_speed:float=40.0
+@export var respawn_grace_ms:int=2000
+@export var spawn_grace_ms:int=3000
+var check_timer:float=0.0
+var last_good_pos:Vector3
+var grace_until_ms:int=0
+###################################################
+
 func update(delta)->Vector2:
 	var dancing:bool = player.is_dancing()
 	var locked:bool = player.is_dead or dancing
@@ -100,3 +111,25 @@ func apply_lock():
 				player.velocity.y -=jumpVelocity
 			player.velocity.x=move_toward(player.velocity.x, 0,currentSpeed)
 			player.velocity.z=move_toward(player.velocity.z, 0,currentSpeed)
+
+func host_check(delta):
+	var now:int=Time.get_ticks_msec()
+	if player.is_dead:
+		grace_until_ms=now+respawn_grace_ms
+	if now<grace_until_ms:
+		last_good_pos=player.position
+		check_timer=0.0
+		return
+	check_timer+=delta
+	if check_timer<check_interval:
+		return
+	var moved:Vector3=player.position-last_good_pos
+	var horizontal:float=Vector2(moved.x,moved.z).length()/check_timer
+	var vertical:float=moved.y/check_timer
+	if horizontal>default_runSpeed*speed_margin or vertical>default_jumpVelocity*speed_margin or vertical<-max_fall_speed:
+		print("[PLAUSIBILITY] player ",player.name," moved ",moved," in ",check_timer," s (h ",horizontal," m/s, v ",vertical," m/s)")
+		player.snap_back.rpc_id(player.name.to_int(), last_good_pos)
+		grace_until_ms=now+respawn_grace_ms
+	else:
+		last_good_pos=player.position
+	check_timer=0.0

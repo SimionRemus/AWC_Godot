@@ -29,7 +29,7 @@ var shooter_role := "client" # "hostkill" user arg: the host shoots the client i
 func _initialize():
 	var args := OS.get_cmdline_user_args()
 	role = "host" if args.has("host") else "client"
-	scenario = "late" if args.has("late") else ("dance" if args.has("dance") else "aimkill")
+	scenario = "late" if args.has("late") else ("dance" if args.has("dance") else ("suicide" if args.has("suicide") else ("teleport" if args.has("teleport") else "aimkill")))
 	if args.has("hostkill"):
 		scenario = "aimkill"
 		shooter_role = "host"
@@ -117,11 +117,25 @@ func _process(_d):
 		run_late(me)
 	elif scenario == "dance":
 		run_dance(me)
+	elif scenario == "suicide":
+		run_suicide(me)
+	elif scenario == "teleport":
+		run_teleport(me)
 	else:
 		run_aimkill(me)
 	return false
 
 func run_late(me):
+	var w = root.get_node_or_null("World")
+	if role == "host" and w and now() >= 2.0 and not done.has("seed"):
+		done["seed"] = true
+		w.scores = {"1": 4, "77": 2}
+		w.set_scores.rpc(w.scores)
+		say("host seeded scores")
+	if role == "client" and w and now() >= 12.0 and not done.has("scorecheck"):
+		done["scorecheck"] = true
+		var ok: bool = w.scores.get("1", 0) == 4 and w.scores.get("77", 0) == 2
+		say("[CHECK] late joiner scores %s (scores=%s)" % ["ok" if ok else "BAD", w.scores])
 	if role == "host":
 		if me and now() >= 7.0 and not done.has("die"):
 			done["die"] = true
@@ -130,6 +144,68 @@ func run_late(me):
 		if now() >= 45.0:
 			quit()
 	elif now() >= 40.0:
+		quit()
+
+func run_suicide(me):
+	# client presses Die, then again while dead (must not count twice); later the host presses Die once.
+	# Expected scores on both peers: client -1, host -1.
+	if t0 < 0.0:
+		if ready_to_start():
+			t0 = now()
+			say("both players on the floor, starting")
+		return
+	var t := now() - t0
+	var w = root.get_node("World")
+	if role == "client":
+		if t >= 1.0 and not done.has("die1"):
+			done["die1"] = true
+			press("Die", true)
+		if t >= 1.2 and not done.has("die1_up"):
+			done["die1_up"] = true
+			press("Die", false)
+		if t >= 2.0 and not done.has("die2"):
+			done["die2"] = true
+			press("Die", true)
+		if t >= 2.2 and not done.has("die2_up"):
+			done["die2_up"] = true
+			press("Die", false)
+	else:
+		if t >= 3.0 and not done.has("die3"):
+			done["die3"] = true
+			press("Die", true)
+		if t >= 3.2 and not done.has("die3_up"):
+			done["die3_up"] = true
+			press("Die", false)
+	if t >= 8.0 and not done.has("check"):
+		done["check"] = true
+		var cid: int = root.multiplayer.get_unique_id() if role == "client" else 0
+		var total := 0
+		var ok := true
+		for k in w.scores:
+			total += int(w.scores[k])
+		for p in get_nodes_in_group("Players"):
+			if w.scores.get(str(p.name), 0) != -1:
+				ok = false
+		say("[CHECK] suicide scores %s (scores=%s, players=%d)" % ["ok" if ok and total == -2 else "BAD", w.scores, get_nodes_in_group("Players").size()])
+	if t >= 10.0:
+		quit()
+
+func run_teleport(me):
+	# client moves itself 50 m at t=2 s; the host's log must contain a [PLAUSIBILITY] line for it.
+	if t0 < 0.0:
+		if ready_to_start():
+			t0 = now()
+			say("both players on the floor, starting")
+		return
+	var t := now() - t0
+	if role == "client" and t >= 2.0 and not done.has("tp"):
+		done["tp"] = true
+		say("client teleports itself 50 m, from %s" % me.position)
+		me.position += Vector3(50, 0, 0)
+	if role == "client" and t >= 8.0 and not done.has("pos"):
+		done["pos"] = true
+		say("[CHECK] client position now %s" % me.position)
+	if t >= 10.0:
 		quit()
 
 func run_dance(me):
@@ -209,8 +285,10 @@ func run_aimkill(me):
 			var entered_death: bool = seen.has(str(p.name) + "|Death")
 			var is_victim: bool = (str(p.name) == "1") == (shooter_role == "client")
 			var want_score: int = 0 if is_victim else 1
-			var ok: bool = not p.is_dead and node == "Onground" and not p.bow.aim_ik.is_running() and not p.bow.nocked_arrow.visible and entered_aim and entered_death == is_victim and p.score == want_score
-			say("[CHECK] player %s %s (dead=%s anim=%s ik=%s nocked=%s, entered Aim: %s, entered Death: %s, victim: %s, score: %s want %s)" % [p.name, "ok" if ok else "BAD", p.is_dead, node, p.bow.aim_ik.is_running(), p.bow.nocked_arrow.visible, entered_aim, entered_death, is_victim, p.score, want_score])
+			var ok: bool = not p.is_dead and node == "Onground" and not p.bow.aim_ik.is_running() and not p.bow.nocked_arrow.visible and entered_aim and entered_death == is_victim
+			say("[CHECK] player %s %s (dead=%s anim=%s ik=%s nocked=%s, entered Aim: %s, entered Death: %s, victim: %s)" % [p.name, "ok" if ok else "BAD", p.is_dead, node, p.bow.aim_ik.is_running(), p.bow.nocked_arrow.visible, entered_aim, entered_death, is_victim])
+			var host_score: int = int(root.get_node("World").scores.get(str(p.name), 0))
+			say("[CHECK] World.scores[%s] = %d want %d %s (scores=%s)" % [p.name, host_score, want_score, "ok" if host_score == want_score else "BAD", root.get_node("World").scores])
 	if t >= 19.0 and not done.has("release"):
 		done["release"] = true
 		press("Aim", false)

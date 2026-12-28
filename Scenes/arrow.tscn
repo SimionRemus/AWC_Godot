@@ -43,6 +43,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_t3yg7")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_waglr"]
+albedo_color = Color(0.4076493, 0.25238124, 0.080589466, 1)
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_23ja7"]
 _surfaces = [{
 "aabb": AABB(-0.140717, 2.125, -1.67066, 0.281434, 0.0710437, 3.34132),
@@ -74,6 +77,11 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_23ja7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwt1y"]
+albedo_color = Color(0.34, 0.34, 0.34, 1)
+metallic = 1.0
+metallic_specular = 0.6
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_yfx2t"]
 _surfaces = [{
@@ -107,6 +115,9 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_yfx2t")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2u0bd"]
+albedo_color = Color(0, 0.3540324, 0.5212134, 1)
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_qmhhm"]
 radius = 0.00894068
 height = 0.0264418
@@ -128,14 +139,17 @@ arrow_speed = 1.0
 [node name="Shaft" type="MeshInstance3D" parent="Arrow_mesh" unique_id=1860368692]
 transform = Transform3D(0.0593623, 0, 0, 0, 0.4, 0, 0, 0, 0.005, 0, -0.0203715, 0)
 mesh = SubResource("ArrayMesh_hd0gl")
+surface_material_override/0 = SubResource("StandardMaterial3D_waglr")
 
 [node name="Tip" type="MeshInstance3D" parent="Arrow_mesh" unique_id=810573148]
 transform = Transform3D(0.0593623, 0, 0, 0, 0.4, 0, 0, 0, 0.005, 0, -0.0203456, 0)
 mesh = SubResource("ArrayMesh_exxv5")
+surface_material_override/0 = SubResource("StandardMaterial3D_rwt1y")
 
 [node name="Fearhers" type="MeshInstance3D" parent="Arrow_mesh" unique_id=1994829749]
 transform = Transform3D(0.0593623, 0, 0, 0, 0.4, 0, 0, 0, 0.005, 0, -0.0203743, 0)
 mesh = SubResource("ArrayMesh_5tpvm")
+surface_material_override/0 = SubResource("StandardMaterial3D_2u0bd")
 
 [node name="Arrow_Collision" type="CollisionShape3D" parent="." unique_id=188670758]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.382822, 0)

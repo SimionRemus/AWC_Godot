@@ -20,6 +20,6 @@ func _process(_d):
 			p.shoot_arrow()
 	if f == 200:
 		var p = root.get_node_or_null("World/1")
-		print("ARROWS: ", root.find_children("*", "RigidBody3D", true, false).map(func(a): return str(a.get_parent().name)), " score=", p.score if p else -1)
+		print("ARROWS: ", root.find_children("*", "RigidBody3D", true, false).map(func(a): return str(a.get_parent().name)))
 		quit()
 	return false

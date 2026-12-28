@@ -1,6 +1,6 @@
 # AWC architecture (current state)
 
-This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updated 2026-12-17). For the planned changes, see [refactor-plan.md](refactor-plan.md).
+This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updated 2026-12-28). For the planned changes, see [refactor-plan.md](refactor-plan.md).
 
 ## Detailed diagrams
 
@@ -32,8 +32,8 @@ flowchart TD
 ```
 
 - **World.tscn** is a single big scene: level, lighting, all menus, spawn points, the menu camera animation and music.
-- **player.tscn** (6.8 MB) has the character controller, the Mixamo skeleton and its animations embedded inline, bow and arrow attachments, IK, two audio players, name and score labels, a skill tree UI, and a decoy tree.
-- **arrow.tscn** is a `RigidBody3D` with a lifetime timer and its own synchronizer.
+- **player.tscn** (6.8 MB) has the character controller, the Mixamo skeleton and its animations embedded inline, bow and arrow attachments, IK, two audio players, a name label (debug, to be removed: it makes players easy to spot), a skill tree UI, and a decoy tree.
+- **arrow.tscn** is a `RigidBody3D` with a lifetime timer (no synchronizer, arrows are local).
 
 ## Networking model
 
@@ -44,17 +44,24 @@ flowchart TD
 - UPnP port mapping was removed (it blocked startup for 8 s on this network; Steam relay replaces it).
 - The host creates every player node (`NetworkManager.add_player`, called for itself and on `peer_connected`). `MultiplayerSpawner` copies it to the clients.
 - Each player node is named after its peer id. `_enter_tree` sets the multiplayer authority to that id, so **each client simulates its own movement** and the `MultiplayerSynchronizer` sends it to the others.
-- The synchronizer replicates position, rotation, head pitch, the nocked arrow visibility, the name and score label texts, the `Aim`/`NotAim` conditions (to be retired with D3 step 7) and six gameplay facts (`on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead`, On Change and reliable). Every peer derives its AnimationTree conditions from those facts in `AnimationDriver.update_synced()` (D3, steps 1 to 6 done 2026-12-24).
-- Two **reliable** RPCs are sent only when something happens (the 100 Hz `RPC_Timer` was removed): `updateAim(id, aim)` when Aim is pressed or released, and `spawnBullets()` once per shot. `aiming` is still set by the RPC only, so a late joiner does not see an ongoing aim (D3 step 7). `is_dead` is synced; `score` is only shown through its label text.
+- The synchronizer replicates position, rotation, head pitch, the name label text and seven gameplay facts (`on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead` on `Player`, `aiming` on `Bow`; On Change and reliable). Every peer derives its AnimationTree conditions, the aim IK and the nocked arrow from those facts (`AnimationDriver.update_synced()`, `Bow.update_aim_state()`; D3, done 2026-12-28).
+- **Combat RPCs** (phase 4, done 2026-12-28; all reliable and event-driven):
+	- `Bow.fire(tf)` (authority, call_local): the shooter sends the arrow's start `Transform3D` once per shot; every peer spawns a local arrow from it, so all copies start at the same place.
+	- `World.arrow_hit(victim, shooter)` (authority = host, call_local): only the host's arrow copy decides a player hit; this RPC sets `is_dead` on every peer and adds 1 to the shooter's score. A hit on an already dead player is ignored.
+	- `World.report_suicide()` (any_peer, call_local): the owner sends it when it kills itself (`L` key or falling below `kill_height`); the host subtracts 1 from the sender's score. The sender id comes from the network layer, so a client cannot change someone else's score.
+	- `World.set_scores(dict)` (authority = host, call_local): the host pushes the whole score dictionary after every change, and to each new peer on `peer_connected` (late joiners).
+	- `Player.snap_back(pos)` (any_peer, accepted only from peer 1): see the plausibility check below.
+- **Scores** live in `World.scores` (player name -> int), owned by the host. The HUD `Scoreboard` label (top right of `GameplayUI`) is rebuilt every frame from the players in group `Players`, highest first. A leaver's entry is currently erased; keeping it for rejoins needs a stable identity (Steam ID), because ENet gives a rejoining client a new peer id.
+- **Movement plausibility check** (D1). On the host, `Movement.host_check()` runs for every remote player. Once per `check_interval` (1 s) it compares the position with the last good one: more than `runSpeed * speed_margin` (15 m/s) horizontally, `jumpVelocity * speed_margin` (9 m/s) upwards or `max_fall_speed` (40 m/s) downwards is logged as `[PLAUSIBILITY]` and the host asks the owner to snap back to the last good position. Grace windows skip the check after a spawn (`spawn_grace_ms`, 3 s), while dead and after a respawn or snap-back (`respawn_grace_ms`, 2 s); both values are guesses, not measured over the internet. The host's own player is not checked (the host is the referee).
 - If the host quits, a client swaps in an offline peer, frees all player nodes and returns to the main menu (`server_lost`).
-- Arrows are not spawned through the network. Every peer creates its own local arrow when it receives `spawnBullets`. Every peer runs the hit logic on its own copy.
+- Arrows are not spawned through the network. Every peer creates its own local arrow when it receives `fire`. Flight and sticking are simulated on every copy (cosmetic); only the host's copy decides player hits.
 
 ## Gameplay flow
 
 1. Main menu, then Play, then Host Local / Join Local (IP field) or Host Steam (join by Steam invite).
 2. The host places each new player at a free spawn point (none within 2 m, else any). A joining player asks the host for one (`request_spawn_point` / `set_spawn` RPCs).
 3. Hold RMB to aim (IK bends the chest towards the camera target). After the draw animation (1.07 s) LMB fires one arrow. The shot lowers the bow; RMB must be pressed again for the next arrow. A reload timer runs between shots.
-4. An arrow hitting a player sets `is_dead` and increments the shooter's `score`. The arrow sticks to the nearest bone and follows the death animation. The player respawns after the animation plus 5 s at a free spawn point (`L` is a debug kill). Falling below `kill_height` (-30 m, about 2.5 s of freefall from y = 0) kills the player the same way, without a score for anyone.
+4. An arrow hitting a player (decided by the host) kills it and gives the shooter +1. The arrow sticks to the nearest bone and follows the death animation. The player respawns after the animation plus 5 s at a free spawn point (`L` is a debug kill). Falling below `kill_height` (-30 m, about 2.5 s of freefall from y = 0) kills the player the same way. A suicide (`L` or a fall) costs the player 1 point.
 5. Tab opens the skill tree. Level the Disguise button (left click +1, right click -1), then key 1 toggles Disguise. Level 1 / 2 / 3 gives 0% / 50% / 100% of walk, sprint and crouch speed. Your archer is hidden and a tree is shown instead. Disguise ends when you press 1 again, aim, dance or die (at the respawn). The key is the input action `Trigger_Skill_1` (rebindable); slots 2 to 4 do nothing yet.
 6. `P` starts a taunt (dance). It is refused while crouched. While it plays (about 20 s), movement, jump, mouse look, aiming, shooting and skills are blocked. Starting a dance ends an active disguise.
 7. Under a low roof (crouch ray hits) you stay crouched, cannot aim, shoot or stand up in the animation.
@@ -63,14 +70,14 @@ flowchart TD
 
 | Script | Role | Lines |
 |---|---|---|
-| `Scripts/Player.gd` | player root: shared state (`is_dead`, `score`, `disable_movement`, `crouch_raycast`), pause and skill-tree toggle, input for Aim/Shoot RPCs, per-frame call order in `_physics_process`, fall kill, respawn, spawn RPCs, `is_dancing()` / `is_crouching()` | ~270 |
-| `Scripts/Bow.gd` | child node `Bow`: aim state, draw time, reload, nocked arrow, IK start/stop, `shoot_arrow`, RPCs `updateAim` / `spawnBullets`, `can_shoot()`, `cancel_aim()`, aim sound | ~110 |
-| `Scripts/Movement.gd` | child node `Movement`: mouse look, speeds, crouch collider and head height, gravity, jump, `update(delta)` returns the input direction, `apply_lock()` | ~110 |
-| `Scripts/animation_driver.gd` | child node `AnimationDriver`: `update_synced()` derives every AnimationTree condition from the synced facts on all peers; `update(input_dir, crouching)` (owner only) arms the dance request; temporary `[ANIMSTUCK]` diagnostic | ~55 |
-| `Scripts/arrow.gd` | arrow flight (turn along velocity, ray from the tip), world sticking, bone attachment on player hits | ~80 |
+| `Scripts/Player.gd` | player root: shared state (`is_dead`, `disable_movement`, `crouch_raycast`, synced facts), pause and skill-tree toggle, Aim input and the `fire` RPC call, suicide report, `snap_back` RPC, per-frame call order in `_physics_process`, fall kill, respawn, spawn RPCs, `is_dancing()` / `is_crouching()` | ~270 |
+| `Scripts/Bow.gd` | child node `Bow`: aim state, draw time, reload, nocked arrow, IK start/stop, `shoot_arrow`, synced `aiming`, `update_aim_state()` (IK, `Aim`/`NotAim`, nocked arrow, on every peer), RPC `fire(tf)`, `can_shoot()`, `cancel_aim()`, aim sound | ~110 |
+| `Scripts/Movement.gd` | child node `Movement`: mouse look, speeds, crouch collider and head height, gravity, jump, `update(delta)` returns the input direction, `apply_lock()`, host-side `host_check()` (plausibility check) | ~140 |
+| `Scripts/animation_driver.gd` | child node `AnimationDriver`: `update_synced()` derives every AnimationTree condition from the synced facts on all peers; `update(crouching)` (owner only) arms the dance request | ~45 |
+| `Scripts/arrow.gd` | arrow flight (turn along velocity, ray from the tip), world sticking, bone attachment on player hits; on the host a player hit calls `World.arrow_hit` | ~80 |
 | `Scripts/Autoloads/NetworkManager.gd` | Steam init, local (ENet) and Steam host/join, player creation and removal, host-quit handling | ~110 |
 | `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
-| `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation | ~50 |
+| `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation, host-owned `scores` with RPCs `arrow_hit` / `report_suicide` / `set_scores`, scoreboard text | ~100 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
 | `Scripts/Skills/*` | skill tree buttons, `BaseSkill`, `Disguise` | small |
 
@@ -80,7 +87,7 @@ flowchart TD
 
 - **Call down, signal up.** The root calls its components (`bow.can_shoot()`, `movement.update(delta)`, `animation_driver.update(...)`). A component reaches the root through `@onready var player: Player = get_parent()` and only through it.
 - **The root owns the shared state and the call order.** Components have no `_physics_process` of their own. `Player._physics_process` runs, in this order: fall kill, `movement.update`, dance/die handling, `animation_driver.update`, `bow.update_aim_sound`, `movement.apply_lock`, `move_and_slide`. A child's own `_physics_process` would run after the parent's, which would put it after `move_and_slide` and break the order.
-- **RPCs on components** work because `player.tscn` is identical on every peer, so `Player/Bow` has the same path everywhere. The authority is inherited from the root (`set_multiplayer_authority` is recursive). Callers use `bow.rpc("updateAim", ...)`.
+- **RPCs on components** work because `player.tscn` is identical on every peer, so `Player/Bow` has the same path everywhere. The authority is inherited from the root (`set_multiplayer_authority` is recursive). Callers use `bow.rpc("fire", ...)`.
 - **`signal ready_to_shoot` stays on `Player`.** `arrow.gd` awaits `get_parent().ready_to_shoot`, so an arrow must stay a child of the player root.
 - **Only the authority knows `crouch_raycast`** (the other peers return early in `_physics_process`). Rules that depend on it, like "no aim under a roof", are therefore decided on the authority and sent as part of the RPC value.
 - **"Dancing" is read from the AnimationTree** (`playback` node is `Dance`, plus the press frame), not from a flag, so it cannot get stuck. Same idea for `Bow._process`, which reads `Death`.
@@ -88,31 +95,31 @@ flowchart TD
 ## Combat details
 
 - **Arrow flight.** The arrow is a `RigidBody3D` launched with one impulse along its local Y axis (20 m/s). While in flight `_integrate_forces` rotates it to follow its velocity (so it arrives tip first) and casts a ray from the tip along the distance it will cover in the next physics step. On a world hit the tip is placed on the hit point, the arrow is frozen and parented to what it hit. Reason: `body_entered` is emitted after the physics solver has resolved the contact, so the arrow had already bounced and spun before any script could freeze it.
-- **Player hits.** Handled in `_on_body_entered`: `is_dead`, score, freeze, collision off, then the arrow is attached to a `BoneAttachment3D` on the nearest bone of the victim's skeleton, so it moves with the death animation. A single bone can look floating or clipped during some frames.
+- **Player hits.** Handled in `_on_body_entered`: on the host, `World.arrow_hit` (death and score for everyone); on every peer: freeze, collision off, then the arrow is attached to a `BoneAttachment3D` on the nearest bone of the victim's skeleton, so it moves with the death animation. A single bone can look floating or clipped during some frames.
 - **Aim and death states.** The player `AnimationTree` has Onground (nested), Aim, Dance, Death, Jump, Land. Death is reachable from Aim, and `respawn_timer` is triggered by a method track at the end of the Death animation. The aim state (IK, nocked arrow, `aiming`) is cleared on death and respawn.
 
 ## Problems found
 
-The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Architectural problems (status as of 2026-12-17):
+The upgrade-specific items are tracked in `.kiro/steering/upgrade-notes.md`. Architectural problems (status as of 2026-12-28):
 
-1. **Authority is mixed.** Movement belongs to each client, but hits, deaths and scores are computed on every peer separately (each peer's own arrow copy marks its copy of the victim). Peers can disagree, and any client could cheat. *Open (D1, D2).*
-2. **Network traffic.** ~~100 reliable RPCs per second per player~~ Fixed: RPCs are event-driven. The animation parameters are no longer replicated; six gameplay facts are, only when they change (D3, steps 1 to 6). Still open: `aiming` (D3 step 7).
+1. ~~**Authority is mixed.**~~ Fixed 2026-12-28 (phase 4): the host decides player hits and owns the scores; the fire RPC carries the start transform; the host checks movement plausibility. Still trusted: the shooter's start transform (not checked) and the host itself.
+2. **Network traffic.** ~~100 reliable RPCs per second per player~~ Fixed: RPCs are event-driven. The animation parameters are no longer replicated; six gameplay facts are, only when they change (D3, steps 1 to 6). `aiming` is synced too (D3 done 2026-12-28).
 3. ~~**Player spawn position is not authoritative.**~~ Fixed: the joiner asks the host (`request_spawn_point` / `set_spawn`). The host picks free spawn points. Open: respawn after death still uses a random point, and `SpawnPoints` has a y offset of +6 that the code ignores.
 4. ~~**Player removal is broken.**~~ Fixed: `NetworkManager.remove_player` on `peer_disconnected`, and a client returns to the menu when the host quits.
 5. ~~**Signals connected repeatedly.**~~ Fixed 2026-12-21: connected once in `_ready`.
-6. ~~**`Player.gd` does everything.**~~ Split into the `Bow`, `Movement` and `AnimationDriver` child nodes (D4, done 2026-12-22, see "Player components" below). D3 (synced gameplay state) steps 1 to 6 are done, `aiming` is open.
-7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`. *Open (D2).*
+6. ~~**`Player.gd` does everything.**~~ Split into the `Bow`, `Movement` and `AnimationDriver` child nodes (D4, done 2026-12-22, see "Player components" below). D3 (synced gameplay state) is done.
+7. **Arrows depend on their parent.** An arrow is added as a child of the shooter, waits for the shooter's `ready_to_shoot` signal, then detaches. Its speed is hard-coded in `shoot_arrow`. *Open (not needed for the thin phase 4).*
 8. **UI lives inside the level scene.** *Open (D5).* Standalone `Scenes/UI/main_menu.tscn` and `play_menu.tscn` exist but are stale and unused.
 9. **Dead code and runtime baggage.** The Cyclops level-builder autoload loads in the shipped game (kept on purpose, excluded from release builds later). There is an unused `world_environment` variable in `OptionsMenu.gd`. The wrong node paths in `Player.gd` and `Target.gd` are fixed.
 10. ~~**UPnP blocks startup**~~ The UPnP code and scene were deleted (2026-12-16); Steam's relay replaces port mapping for internet play.
-11. **Late joiners do not see an ongoing aim**, because `aiming` is not synchronized. *Open.*
+11. ~~**Late joiners do not see an ongoing aim.**~~ Fixed: `aiming` is synced (D3).
 
-## Synced gameplay state (D3, steps 1 to 6 done 2026-12-24)
+## Synced gameplay state (D3, done 2026-12-28)
 
-The owning peer publishes six plain values on `Player` (`on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead`). They are `@export` so the synchronizer can list them, and use the On Change mode, which sends reliably and only when the value changes. Every peer, the owner included, runs `AnimationDriver.update_synced()` on them. Late joiners receive the current values when the player spawns, so they see an ongoing dance or death.
+The owning peer publishes six plain values on `Player` (`on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead`) and `aiming` on `Bow`. They are `@export` so the synchronizer can list them, and use the On Change mode, which sends reliably and only when the value changes. Every peer, the owner included, runs `AnimationDriver.update_synced()` on them. `Bow.update_aim_state()` derives the aim IK, `Aim`/`NotAim` and the nocked arrow visibility from `aiming`, `reloading` and `is_dead` the same way. Late joiners receive the current values when the player spawns, so they see an ongoing aim, dance or death.
 
 **Levels, not pulses.** A condition that is true for a single physics tick is lost when several physics ticks run before the AnimationTree evaluates once, which happens at 30 fps or less. The symptoms were a player stuck in the falling pose after landing, a dance that never started, and a player stuck in the death pose after respawn. All transitions are now driven by levels: `landed` is `on_floor`, `respawn` is "alive while in the Death state", `dance` stays true until the tree has entered Dance (for the owner, for 500 ms after the key press), and `outside` is `not on_floor or dance_wanted or aiming`.
 
-**Testing.** `dev/watch_death.gd` runs scripted two-process scenarios (`late`, `aimkill`, `dance`). Add `--max-fps 30` to emulate a slow machine. The header of the script has the commands.
+**Testing.** `dev/watch_death.gd` runs scripted two-process scenarios (`late`, `aimkill`, `hostkill`, `dance`, `suicide`, `teleport`); `dev/agent_test.sh` runs them on a copy of the project in `/tmp`. Add `--max-fps 30` to emulate a slow machine. The header of the script has the commands.
 
-**Still open:** `aiming` (replaces the `updateAim` RPC and the replicated `Aim`/`NotAim` rows), the nocked arrow visibility row, and the leftover `[ANIMSTUCK]` print. `docs/architecture-detail.svg` was redrawn on 2026-12-24 and shows the current structure; redraw it again once step 7 is done.
+`docs/architecture-detail.svg` was redrawn on 2026-12-28 and shows D3 and the phase 4 combat RPCs.
