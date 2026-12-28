@@ -140,6 +140,10 @@ Trigger_Skill_4={
 ]
 }
 
+[layer_names]
+
+3d_physics/layer_9="players"
+
 [physics]
 
 3d/physics_engine="JoltPhysics3D"

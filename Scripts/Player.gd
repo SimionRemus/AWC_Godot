@@ -56,7 +56,6 @@ func _enter_tree():
 	
 func _ready():
 	#print_debug(position)
-	bow.nocked_arrow.visible=false
 	skill_tree.visible=false
 	if not is_multiplayer_authority():
 		return
@@ -93,7 +92,7 @@ func _input(event):
 	if not is_multiplayer_authority():
 		return
 	if Input.is_action_just_pressed("Aim") or Input.is_action_just_released("Aim"):
-		bow.rpc("updateAim",name,Input.is_action_pressed("Aim") and not pause_mouse_movement and not crouch_raycast and not is_dancing())
+		bow.aiming=Input.is_action_pressed("Aim") and not pause_mouse_movement and not crouch_raycast and not is_dancing()
 	if Input.is_action_just_pressed("Shoot") and bow.can_shoot():
 		bow.rpc("spawnBullets")
 	if Input.is_action_just_pressed("ToggleMouseCaptured"):
@@ -110,6 +109,7 @@ func _input(event):
 
 func _physics_process(delta):
 	animation_driver.update_synced()
+	bow.update_aim_state()
 	if not is_multiplayer_authority():
 		return
 	if position.y < kill_height:
@@ -133,7 +133,7 @@ func _physics_process(delta):
 		player_disguise_finished.emit()
 	if Input.is_action_just_pressed("Die"):
 		is_dead=true
-	animation_driver.update(input_dir,crouching)
+		animation_driver.update(crouching)
 	dancing=animation_tree.get("parameters/playback").get_current_node()=="Dance"
 
 

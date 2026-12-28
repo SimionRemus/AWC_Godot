@@ -3,7 +3,7 @@ class_name Bow
 
 @onready var player: Player = get_parent()
 const draw_time:float=1.07 #this is directly tied to the animation drawing the bow. ONLY CHANGE TOGETHER.
-var aiming:bool=false
+@export var aiming:bool=false
 var reloading:bool=false
 var aim_started_ms:int=0
 var aiming_sound_started:bool=false
@@ -26,7 +26,6 @@ func _ready():
 func _process(_delta):
 	if animation_tree.get("parameters/playback").get_current_node()=="Death" and aim_ik.is_running():
 		aim_ik.stop()
-		nocked_arrow.visible=false
 
 func can_shoot()->bool:
 	return not player.pause_mouse_movement and aiming and not reloading and !player.crouch_raycast and Time.get_ticks_msec()-aim_started_ms>=draw_time*1000 and not player.is_dead
@@ -34,22 +33,16 @@ func can_shoot()->bool:
 func cancel_aim():
 	aiming=false
 	aim_ik.stop()
-	animation_tree.set("parameters/conditions/Aim",false)
-	animation_tree.set("parameters/conditions/NotAim",true)
-	nocked_arrow.visible=false
-
 
 func shoot_arrow():
 	if player.pause_mouse_movement:
 		return
-	nocked_arrow.visible=false
 	if (ap_release.playing==false and shooting_sound_started==false):
 		ap_release.play()
 		shooting_sound_started=true
 	var arrow=arrow_scene.instantiate()
 	arrow.set_multiplayer_authority(player.name.to_int())
 	player.add_collision_exception_with(arrow)
-	#get_tree().get_root().get_node("World").get_node("Arrow_Holder").
 	player.add_child(arrow,true)
 	arrow.global_position=nocked_arrow.global_position
 	arrow.global_rotation=nocked_arrow.global_rotation
@@ -62,14 +55,10 @@ func shoot_arrow():
 	aiming=false
 	aim_ik.stop()
 	general_skeleton.clear_bones_global_pose_override()
-	animation_tree.set("parameters/conditions/Aim",false)
-	animation_tree.set("parameters/conditions/NotAim",true)
 
 func _on_reload_timer():
 	await reload_timer.timeout
 	reloading=false
-	if aiming:
-		nocked_arrow.visible=true
 
 func update_aim_sound():
 	if aiming and not player.pause_mouse_movement:
@@ -81,29 +70,20 @@ func update_aim_sound():
 	else:
 		aiming_sound_started=false
 
+var was_aiming:bool=false
 
-@rpc("reliable","any_peer","call_local")
-func updateAim(id,aim):
-	if !is_multiplayer_authority():
-		if player.name==id:
-			aiming=aim
-	else:
-		aiming=Input.is_action_pressed("Aim") and not player.pause_mouse_movement and not player.crouch_raycast and not player.is_dancing()
-
-
-	if aiming and !player.crouch_raycast:
+func update_aim_state():
+	if aiming and not was_aiming:
 		aim_started_ms=Time.get_ticks_msec()
 		aim_ik.start()
-		animation_tree.set("parameters/conditions/Aim",aiming)
-		animation_tree.set("parameters/conditions/NotAim",!aiming)
-		if(not reloading):
-			nocked_arrow.visible=true
-	else:
-		aim_ik.stop()
+	elif not aiming and was_aiming:
 		general_skeleton.clear_bones_global_pose_override()
-		animation_tree.set("parameters/conditions/Aim",aiming)
-		animation_tree.set("parameters/conditions/NotAim",!aiming)
-		nocked_arrow.visible=false
+	was_aiming=aiming
+	animation_tree.set("parameters/conditions/Aim",aiming)
+	animation_tree.set("parameters/conditions/NotAim",not aiming)
+	nocked_arrow.visible=aiming and not reloading and not player.is_dead
+
+
 
 @rpc("reliable","authority","call_local")
 func spawnBullets():

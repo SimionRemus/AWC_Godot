@@ -5,25 +5,10 @@ class_name AnimationDriver
 @onready var animation_tree = $"../AnimationTree"
 
 var dance_until_ms:int=0
-var stuck_since_ms:int=0
-var stuck_reported:bool=false
 
-func update(input_dir:Vector2,crouching:bool):
+func update(crouching:bool):
 	if Input.is_action_just_pressed("Dance") and not crouching:
 		dance_until_ms=Time.get_ticks_msec()+500
-
-
-	# TEMP debug [ANIMSTUCK]: tree still in Jump/Land for >2 s while on the floor
-	var node_name=animation_tree.get("parameters/playback").get_current_node()
-	if player.is_on_floor() and (node_name=="Jump" or node_name=="Land"):
-		if stuck_since_ms==0:
-			stuck_since_ms=Time.get_ticks_msec()
-		elif Time.get_ticks_msec()-stuck_since_ms>2000 and not stuck_reported:
-			stuck_reported=true
-			print("[ANIMSTUCK] peer ",multiplayer.get_unique_id()," player ",player.name," node ",node_name," floor ",player.is_on_floor()," jump_cond ",animation_tree.get("parameters/conditions/jump")," landed_cond ",animation_tree.get("parameters/conditions/landed")," vel ",player.velocity," dancing ",player.is_dancing()," dead ",player.is_dead," aiming ",player.bow.aiming," fps ",Engine.get_frames_per_second())
-	else:
-		stuck_since_ms=0
-		stuck_reported=false
 
 func update_synced():
 	animation_tree.set("parameters/conditions/jump",not player.on_floor)
