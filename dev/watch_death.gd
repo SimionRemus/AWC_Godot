@@ -29,7 +29,7 @@ var shooter_role := "client" # "hostkill" user arg: the host shoots the client i
 func _initialize():
 	var args := OS.get_cmdline_user_args()
 	role = "host" if args.has("host") else "client"
-	scenario = "late" if args.has("late") else ("dance" if args.has("dance") else ("suicide" if args.has("suicide") else ("teleport" if args.has("teleport") else "aimkill")))
+	scenario = "late" if args.has("late") else ("dance" if args.has("dance") else ("suicide" if args.has("suicide") else ("teleport" if args.has("teleport") else ("streak" if args.has("streak") else "aimkill"))))
 	if args.has("hostkill"):
 		scenario = "aimkill"
 		shooter_role = "host"
@@ -121,6 +121,8 @@ func _process(_d):
 		run_suicide(me)
 	elif scenario == "teleport":
 		run_teleport(me)
+	elif scenario == "streak":
+		run_streak(me)
 	else:
 		run_aimkill(me)
 	return false
@@ -169,6 +171,13 @@ func run_suicide(me):
 		if t >= 2.2 and not done.has("die2_up"):
 			done["die2_up"] = true
 			press("Die", false)
+		if t >= 4.0 and done.has("die2_up") and not me.is_dead and not done.has("die4"):
+			done["die4"] = true
+			say("client respawned, suicides again")
+			press("Die", true)
+		if done.has("die4") and not done.has("die4_up"):
+			done["die4_up"] = true
+			press("Die", false)
 	else:
 		if t >= 3.0 and not done.has("die3"):
 			done["die3"] = true
@@ -176,7 +185,7 @@ func run_suicide(me):
 		if t >= 3.2 and not done.has("die3_up"):
 			done["die3_up"] = true
 			press("Die", false)
-	if t >= 8.0 and not done.has("check"):
+	if t >= 24.0 and not done.has("check"):
 		done["check"] = true
 		var cid: int = root.multiplayer.get_unique_id() if role == "client" else 0
 		var total := 0
@@ -184,10 +193,12 @@ func run_suicide(me):
 		for k in w.scores:
 			total += int(w.scores[k])
 		for p in get_nodes_in_group("Players"):
-			if w.scores.get(str(p.name), 0) != -1:
+			var want: int = -1 if str(p.name) == "1" else -2
+			if w.scores.get(str(p.name), 0) != want:
 				ok = false
-		say("[CHECK] suicide scores %s (scores=%s, players=%d)" % ["ok" if ok and total == -2 else "BAD", w.scores, get_nodes_in_group("Players").size()])
-	if t >= 10.0:
+		say("[CHECK] suicide scores %s (host -1, client -2; scores=%s, players=%d)" % ["ok" if ok and total == -3 else "BAD", w.scores, get_nodes_in_group("Players").size()])
+		say("[CHECK] suicide my_gold = %d want 0 %s (never below 0)" % [w.my_gold, "ok" if w.my_gold == 0 else "BAD"])
+	if t >= 26.0:
 		quit()
 
 func run_teleport(me):
@@ -206,6 +217,50 @@ func run_teleport(me):
 		done["pos"] = true
 		say("[CHECK] client position now %s" % me.position)
 	if t >= 10.0:
+		quit()
+
+func run_streak(me):
+	# Host-logic test, no real arrows: the host calls World.arrow_hit 5 times with the client as shooter and itself as victim.
+	# Rewards 1,1,1,2 (4th in a row) -> client gold 1+5 = 6. Then the client suicides (gold 5, streak reset)
+	# and the host calls arrow_hit once more: reward 1 again -> 6. Host gold stays 1 (start).
+	if t0 < 0.0:
+		if ready_to_start():
+			t0 = now()
+			say("both players on the floor, starting")
+		return
+	var t := now() - t0
+	var w = root.get_node("World")
+	if role == "host" and t >= 1.0 and not done.has("kills"):
+		done["kills"] = true
+		var client_name := ""
+		for p in get_nodes_in_group("Players"):
+			if str(p.name) != "1":
+				client_name = str(p.name)
+		for i in 4:
+			w.arrow_hit.rpc("1", client_name)
+		say("host called arrow_hit 4 times for client %s" % client_name)
+	if role == "client" and t >= 3.0 and not done.has("chk1"):
+		done["chk1"] = true
+		say("[CHECK] streak after 4 kills my_gold = %d want 6 %s" % [w.my_gold, "ok" if w.my_gold == 6 else "BAD"])
+	if role == "client" and t >= 3.5 and not done.has("die"):
+		done["die"] = true
+		press("Die", true)
+	if role == "client" and t >= 3.7 and not done.has("die_up"):
+		done["die_up"] = true
+		press("Die", false)
+	if role == "host" and t >= 5.0 and not done.has("kill5"):
+		done["kill5"] = true
+		var client_name := ""
+		for p in get_nodes_in_group("Players"):
+			if str(p.name) != "1":
+				client_name = str(p.name)
+		w.arrow_hit.rpc("1", client_name)
+		say("host called arrow_hit once more")
+	if t >= 7.0 and not done.has("chk2"):
+		done["chk2"] = true
+		var want: int = 1 if role == "host" else 6
+		say("[CHECK] streak final my_gold = %d want %d %s" % [w.my_gold, want, "ok" if w.my_gold == want else "BAD"])
+	if t >= 9.0:
 		quit()
 
 func run_dance(me):
@@ -288,6 +343,10 @@ func run_aimkill(me):
 			var ok: bool = not p.is_dead and node == "Onground" and not p.bow.aim_ik.is_running() and not p.bow.nocked_arrow.visible and entered_aim and entered_death == is_victim
 			say("[CHECK] player %s %s (dead=%s anim=%s ik=%s nocked=%s, entered Aim: %s, entered Death: %s, victim: %s)" % [p.name, "ok" if ok else "BAD", p.is_dead, node, p.bow.aim_ik.is_running(), p.bow.nocked_arrow.visible, entered_aim, entered_death, is_victim])
 			var host_score: int = int(root.get_node("World").scores.get(str(p.name), 0))
+			if p.is_multiplayer_authority():
+				var g: int = root.get_node("World").my_gold
+				var want_gold: int = 1 if is_victim else 2
+				say("[CHECK] my_gold (%s) = %d want %d %s" % [p.name, g, want_gold, "ok" if g == want_gold else "BAD"])
 			say("[CHECK] World.scores[%s] = %d want %d %s (scores=%s)" % [p.name, host_score, want_score, "ok" if host_score == want_score else "BAD", root.get_node("World").scores])
 	if t >= 19.0 and not done.has("release"):
 		done["release"] = true

@@ -1,6 +1,6 @@
 # Gold economy (design rules and numbers)
 
-Status: design only, nothing is implemented. Rules come from the owner (2026-12-18). Skill facts come from `docs/skill-tree.svg`.
+Status (2026-12-28): gold, streak reward, suicide penalty, prices, buying, refunds and the parent rule are implemented and host-validated (see "Implemented" below). Not implemented: the hotkey bar / slots, the Marcantilism skills, match setup and the vote. Rules come from the owner (2026-12-18). Skill facts come from `docs/skill-tree.svg`.
 
 ## Rules
 - Gold is separate from `score`. `score` counts kills and is the end-of-match trigger (first to X). Gold is a spendable balance.
@@ -16,7 +16,7 @@ Status: design only, nothing is implemented. Rules come from the owner (2026-12-
 - Active skills are added to the hotkey bar in purchase order. A refunded active leaves its slot empty and the other skills do not shift. The next bought active takes the first empty slot.
 - The hotkey bar will shrink from 11 to about 5 or 6 slots, so players must choose which actives to own.
 - Match setup: before the match, players vote for X (score to win). After the vote, a countdown runs during which nobody can move, then the match starts.
-- Gold, streaks and score are computed by the host, like the planned score handling (`docs/refactor-plan.md` D1/D2). Today `score` is still computed on every peer.
+- Gold, streaks and score are computed by the host (done 2026-12-28). Gold is private: each player only receives their own balance.
 
 ## Marcantilism skills (economy)
 All chance based. No "quadruple kills" rule. Every point spent here is not spent on combat, so it is a deliberate risk.
@@ -87,6 +87,14 @@ Payback in kills (cost / expected gain) for Greed Is Good: level 1 about 2 norma
 
 ## Backlog (after the basic interactions work: shooting, movement, dying, aiming)
 - Gold and streak display (HUD), not designed yet.
-- Host-computed gold, streak, score (D1/D2).
-- Kill plane or y-limit check to detect suicide by falling.
-- Skill purchase UI: costs on buttons, gold counter, bar slots, blocked purchase when the bar is full.
+- ~~Host-computed gold, streak, score (D1/D2).~~ Done 2026-12-28.
+- ~~Kill plane or y-limit check to detect suicide by falling.~~ Done (`kill_height` -30 m).
+- Streak announcements (double kill, triple kill, ...), later.
+- Skill purchase UI: costs on buttons, "not enough gold" feedback, bar slots, blocked purchase when the bar is full. (A plain gold counter exists on the HUD.)
+
+## Implemented (2026-12-28)
+- Host-only state in `World.gd`: `gold`, `streak`, `skills` (player -> skill -> level). Missing entries count as `start_gold` (export on the World root; set to 50 in `World.tscn` for testing, the design value is 1).
+- Kill: `World.arrow_hit` adds 1 gold (2 from the 4th kill in a row) and resets the victim's streak. Suicide: `World.report_suicide` takes 1 gold (not below 0) and resets the streak.
+- The host sends each player only their own balance (`set_my_gold`, by `rpc_id`); the HUD label `Gold` shows it.
+- Left click on a skill asks the host (`request_buy`), right click asks for a refund (`request_refund`). The host checks the price, the gold, the max level, the parent rule (child needs its parent at 3/3; a parent cannot be refunded while a child has points), changes the gold and answers with `set_skill_level`. A refused click does nothing visible yet.
+- Tests: `dev/buy_test.gd` (prices, refunds, rules) and the gold checks in `dev/watch_death.gd` (`aimkill`, `hostkill`, `suicide`, `streak`).

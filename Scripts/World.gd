@@ -5,11 +5,19 @@ extends Node3D
 @export var use_full_stage:bool=false
 @export var spawn_clear_distance:float = 2.0
 @export var spawn_retry_delay:float=0.5
+
 var scores:Dictionary = {}
 @onready var scoreboard = $UI/CanvasLayer/GameplayUI/Scoreboard
 
-var spawn_point_array:Array[Node]
+@export var start_gold:int=50
+var gold:Dictionary = {}
+var streak:Dictionary = {}
+var my_gold:int=1
+@onready var gold_label = $UI/CanvasLayer/GameplayUI/Gold
 
+var skills:Dictionary = {}
+
+var spawn_point_array:Array[Node]
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -21,6 +29,7 @@ func _ready():
 		$Stage2.queue_free()
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
+	my_gold = start_gold
 
 	spawn_point_array=spawn_points.get_children()
 	NetworkManager.instance_player.connect(instance_player)
@@ -67,10 +76,29 @@ func _process(_delta):
 	for p in get_tree().get_nodes_in_group("Players"):
 		rows.append([p.name, scores.get(str(p.name), 0)])
 	rows.sort_custom(func(a, b): return a[1] > b[1])
-	var text:String = ""
+	var text:String = "Scoreboard: \n"
 	for r in rows:
 		text += "Player %s  %d\n" % [r[0], r[1]]
 	scoreboard.text = text
+	gold_label.text = "Gold: %d" % my_gold
+
+
+func push_gold(player_name:String):
+	set_my_gold.rpc_id(player_name.to_int(), gold.get(player_name, start_gold))
+
+func find_skill_button(id:String, skill_name:String):
+	var player = get_node_or_null(id)
+	if player == null:
+		return null
+	var button = player.skill_tree.find_child(skill_name, true, false)
+	if not (button is SkillNode) or button.skill_name == "":
+		return null
+	return button
+
+
+@rpc("authority","call_local","reliable")
+func set_my_gold(amount:int):
+	my_gold = amount
 
 @rpc("authority","call_local","reliable")
 func arrow_hit(victim_name:String,shooter_name:String):
@@ -82,6 +110,12 @@ func arrow_hit(victim_name:String,shooter_name:String):
 	if multiplayer.is_server():
 		scores[shooter_name] = scores.get(shooter_name, 0) + 1
 		set_scores.rpc(scores)
+		streak[shooter_name] = streak.get(shooter_name, 0) + 1
+		var reward:int = 2 if streak[shooter_name] >= 4 else 1
+		gold[shooter_name] = gold.get(shooter_name, start_gold) + reward
+		streak[victim_name] = 0
+		push_gold(shooter_name)
+
 
 @rpc("authority","call_local","reliable")
 func set_scores(new_scores:Dictionary):
@@ -94,3 +128,64 @@ func report_suicide():
 	var id:String = str(multiplayer.get_remote_sender_id())
 	scores[id] = scores.get(id, 0) - 1
 	set_scores.rpc(scores)
+	gold[id] = max(gold.get(id, start_gold) - 1, 0)
+	streak[id] = 0
+	push_gold(id)
+
+@rpc("any_peer","call_local","reliable")
+func request_buy(skill_name:String):
+	if not multiplayer.is_server():
+		return
+	var id:String = str(multiplayer.get_remote_sender_id())
+	var player = get_node_or_null(id)
+	var button = find_skill_button(id, skill_name)
+	if button == null:
+		return
+	var levels:Dictionary = skills.get_or_add(id, {})
+	var level:int = levels.get(skill_name, 0)
+	if level >= button.max_level:
+		return
+	var is_child:bool = button.get_parent() is SkillNode
+	if is_child and levels.get(button.get_parent().skill_name, 0) < button.get_parent().max_level:
+		return
+	var cost:int = level + (2 if is_child else 1)
+	var g:int = gold.get(id, start_gold)
+	if g < cost:
+		return
+	gold[id] = g - cost
+	levels[skill_name] = level + 1
+	print("[BUY] host: player ",id," bought ",skill_name," level ",level+1," for ",cost," gold, t=",Time.get_ticks_msec()," ms") # TEMP debug
+	push_gold(id)
+	set_skill_level.rpc_id(id.to_int(), skill_name, level + 1)
+
+@rpc("any_peer","call_local","reliable")
+func request_refund(skill_name:String):
+	if not multiplayer.is_server():
+		return
+	var id:String = str(multiplayer.get_remote_sender_id())
+	var button = find_skill_button(id, skill_name)
+	if button == null:
+		return
+	var levels:Dictionary = skills.get_or_add(id, {})
+	var level:int = levels.get(skill_name, 0)
+	if level == 0:
+		return
+	for child in button.get_children():
+		if child is SkillNode and levels.get(child.skill_name, 0) > 0:
+			return
+	var is_child:bool = button.get_parent() is SkillNode
+	var refund:int = level - 1 + (2 if is_child else 1)
+	gold[id] = gold.get(id, start_gold) + refund
+	levels[skill_name] = level - 1
+	push_gold(id)
+	set_skill_level.rpc_id(id.to_int(), skill_name, level - 1)
+
+
+@rpc("authority","call_local","reliable")
+func set_skill_level(skill_name:String, level:int):
+	var me = get_node_or_null(str(multiplayer.get_unique_id()))
+	if me == null:
+		return
+	var button = me.skill_tree.find_child(skill_name, true, false)
+	if button is SkillNode:
+		button.level = level
