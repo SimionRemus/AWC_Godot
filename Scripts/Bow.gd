@@ -34,7 +34,7 @@ func cancel_aim():
 	aiming=false
 	aim_ik.stop()
 
-func shoot_arrow():
+func shoot_arrow(tf:Transform3D):
 	if player.pause_mouse_movement:
 		return
 	if (ap_release.playing==false and shooting_sound_started==false):
@@ -44,9 +44,7 @@ func shoot_arrow():
 	arrow.set_multiplayer_authority(player.name.to_int())
 	player.add_collision_exception_with(arrow)
 	player.add_child(arrow,true)
-	arrow.global_position=nocked_arrow.global_position
-	arrow.global_rotation=nocked_arrow.global_rotation
-	arrow.global_transform=nocked_arrow.global_transform
+	arrow.global_transform=tf
 	arrow.arrow_speed=10
 	player.ready_to_shoot.emit()
 	reload_timer.start()
@@ -86,5 +84,5 @@ func update_aim_state():
 
 
 @rpc("reliable","authority","call_local")
-func spawnBullets():
-	shoot_arrow()
+func fire(tf:Transform3D):
+	shoot_arrow(tf)

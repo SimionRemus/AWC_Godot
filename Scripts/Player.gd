@@ -94,7 +94,7 @@ func _input(event):
 	if Input.is_action_just_pressed("Aim") or Input.is_action_just_released("Aim"):
 		bow.aiming=Input.is_action_pressed("Aim") and not pause_mouse_movement and not crouch_raycast and not is_dancing()
 	if Input.is_action_just_pressed("Shoot") and bow.can_shoot():
-		bow.rpc("spawnBullets")
+		bow.rpc("fire",bow.nocked_arrow.global_transform)
 	if Input.is_action_just_pressed("ToggleMouseCaptured"):
 		if mouse_mode_captured:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -116,18 +116,11 @@ func _physics_process(delta):
 		if not fall_reported:
 			fall_reported=true
 			is_dead=true
-			#print("[FELL] ...
 	else:
 		fall_reported=false
-
-#	if is_dead:
-#		print_debug(name," died")
-#		return
-	input_dir=movement.update(delta)
-	
+	input_dir=movement.update(delta)	
 	crouching=is_crouching()
 	sprinting=Input.is_action_pressed("Sprint")
-
 
 	if Input.is_action_just_pressed("Dance") and not crouching:
 		player_disguise_finished.emit()
@@ -135,10 +128,8 @@ func _physics_process(delta):
 		is_dead=true
 		animation_driver.update(crouching)
 	dancing=animation_tree.get("parameters/playback").get_current_node()=="Dance"
-
-
 	if(shooting):
-		bow.shoot_arrow()
+		bow.shoot_arrow(bow.nocked_arrow.global_transform)
 	else:
 		bow.shooting_sound_started=false	
 	#var v_before:Vector3=velocity

@@ -48,8 +48,8 @@ func _on_body_entered(body):
 		top_level=false
 		freeze=true
 		if body.is_in_group("Players"):
-			body.is_dead=true
-			player.score+=1
+			if multiplayer.is_server() and not body.is_dead:
+				get_node("/root/World").arrow_hit.rpc(body.name,player.name)
 			call_deferred("attach_to_bone",body)
 		else:
 			call_deferred("reparent",body)

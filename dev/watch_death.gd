@@ -24,11 +24,15 @@ var joined := false
 var done := {}
 var last := {}
 var seen := {}
+var shooter_role := "client" # "hostkill" user arg: the host shoots the client instead
 
 func _initialize():
 	var args := OS.get_cmdline_user_args()
 	role = "host" if args.has("host") else "client"
 	scenario = "late" if args.has("late") else ("dance" if args.has("dance") else "aimkill")
+	if args.has("hostkill"):
+		scenario = "aimkill"
+		shooter_role = "host"
 	t_start = Time.get_ticks_msec() / 1000.0
 	root.add_child(load("res://Scenes/World.tscn").instantiate())
 
@@ -56,7 +60,22 @@ func press(action: String, pressed := true):
 func say(msg: String):
 	print("[", role, " t=%.1f] " % now(), msg)
 
+var arrows_seen := {}
+func log_arrows():
+	# first sight of each arrow (child of its shooter): start position and direction, to compare host vs client logs
+	for p in get_nodes_in_group("Players"):
+		for c in p.get_children():
+			if c is RigidBody3D and not arrows_seen.has(c.get_instance_id()):
+				arrows_seen[c.get_instance_id()] = true
+				var n := 0
+				for k in arrows_seen:
+					n += 1
+				var pos: Vector3 = c.global_position
+				var dir: Vector3 = c.global_transform.basis.y
+				say("[ARROW] shooter %s pos=(%.2f %.2f %.2f) dir=(%.2f %.2f %.2f)" % [p.name, pos.x, pos.y, pos.z, dir.x, dir.y, dir.z])
+
 func log_states():
+	log_arrows()
 	for p in get_nodes_in_group("Players"):
 		var node = p.get_node("AnimationTree").get("parameters/playback").get_current_node()
 		seen[str(p.name) + "|" + str(node)] = true
@@ -158,12 +177,26 @@ func run_aimkill(me):
 		done["aim"] = true
 		press("Aim", true)
 		say("Aim pressed")
-	if role == "client" and t >= 5.0 and not done.has("shoot"):
+	if role == shooter_role and t >= 5.0 and not done.has("shoot"):
 		done["shoot"] = true
 		press("Shoot", true)
 		say("Shoot pressed")
-	if role == "client" and t >= 5.2 and not done.has("shoot_up"):
+	if role == shooter_role and t >= 5.2 and not done.has("shoot_up"):
 		done["shoot_up"] = true
+		press("Shoot", false)
+	# second shot at the (still lying) dead victim: the score must not count it
+	if role == shooter_role and t >= 8.0 and not done.has("reaim_up"):
+		done["reaim_up"] = true
+		press("Aim", false)
+	if role == shooter_role and t >= 8.2 and not done.has("reaim"):
+		done["reaim"] = true
+		press("Aim", true)
+	if role == shooter_role and t >= 9.7 and not done.has("shoot2"):
+		done["shoot2"] = true
+		press("Shoot", true)
+		say("Second Shoot pressed (victim should be dead)")
+	if role == shooter_role and t >= 9.9 and not done.has("shoot2_up"):
+		done["shoot2_up"] = true
 		press("Shoot", false)
 	if t >= 2.5 and t < 3.0 and f % 10 == 0:
 		for p in get_nodes_in_group("Players"):
@@ -174,9 +207,10 @@ func run_aimkill(me):
 			var node = p.get_node("AnimationTree").get("parameters/playback").get_current_node()
 			var entered_aim: bool = seen.has(str(p.name) + "|Aim")
 			var entered_death: bool = seen.has(str(p.name) + "|Death")
-			var is_victim: bool = str(p.name) == "1"
-			var ok: bool = not p.is_dead and node == "Onground" and not p.bow.aim_ik.is_running() and not p.bow.nocked_arrow.visible and entered_aim and entered_death == is_victim
-			say("[CHECK] player %s %s (dead=%s anim=%s ik=%s nocked=%s, entered Aim: %s, entered Death: %s, victim: %s)" % [p.name, "ok" if ok else "BAD", p.is_dead, node, p.bow.aim_ik.is_running(), p.bow.nocked_arrow.visible, entered_aim, entered_death, is_victim])
+			var is_victim: bool = (str(p.name) == "1") == (shooter_role == "client")
+			var want_score: int = 0 if is_victim else 1
+			var ok: bool = not p.is_dead and node == "Onground" and not p.bow.aim_ik.is_running() and not p.bow.nocked_arrow.visible and entered_aim and entered_death == is_victim and p.score == want_score
+			say("[CHECK] player %s %s (dead=%s anim=%s ik=%s nocked=%s, entered Aim: %s, entered Death: %s, victim: %s, score: %s want %s)" % [p.name, "ok" if ok else "BAD", p.is_dead, node, p.bow.aim_ik.is_running(), p.bow.nocked_arrow.visible, entered_aim, entered_death, is_victim, p.score, want_score])
 	if t >= 19.0 and not done.has("release"):
 		done["release"] = true
 		press("Aim", false)

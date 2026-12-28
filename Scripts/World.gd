@@ -49,3 +49,14 @@ func get_free_spawn_transform() -> Transform3D:
 		await get_tree().create_timer(spawn_retry_delay).timeout
 		free=get_free_spawn_points()
 	return free[randi() % free.size()].global_transform
+	
+@rpc("authority","call_local","reliable")
+func arrow_hit(victim_name:String,shooter_name:String):
+	var victim=get_node_or_null(victim_name)
+	var shooter=get_node_or_null(shooter_name)
+	if victim==null or shooter==null:
+		return
+	victim.is_dead=true
+	shooter.score+=1
+
+	
