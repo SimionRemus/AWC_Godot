@@ -1,47 +1,38 @@
-[gd_scene load_steps=41 format=3 uid="uid://fql7580n8j40"]
+[gd_scene format=3 uid="uid://fql7580n8j40"]
 
-[ext_resource type="Script" path="res://Scripts/Skills/skill_tree.gd" id="1_k2y27"]
+[ext_resource type="Script" uid="uid://b6eai42u1p4ln" path="res://Scripts/Skills/skill_tree.gd" id="1_k2y27"]
 [ext_resource type="PackedScene" uid="uid://v45eqi828xw3" path="res://Scenes/Skills/base_skill_button.tscn" id="2_of2qv"]
-[ext_resource type="Texture2D" uid="uid://bvg8p3t6q815" path="res://_Assets/Textures/texture_05.png" id="3_1c81u"]
-[ext_resource type="Texture2D" uid="uid://dofcdy2alhn8a" path="res://_Assets/Icon (2).svg" id="3_dkmo1"]
-[ext_resource type="Texture2D" uid="uid://cicr6m8nn2qd4" path="res://_Assets/Textures/texture_07.png" id="4_80fvy"]
-[ext_resource type="Texture2D" uid="uid://dfe4e31a2drjt" path="res://_Assets/Game_icon.png" id="5_m7icn"]
-[ext_resource type="Texture2D" uid="uid://bjppyr7jrui66" path="res://_Assets/Textures/Rock028.png" id="7_0rnfo"]
-[ext_resource type="Texture2D" uid="uid://bym3jw8i5wiva" path="res://_Assets/Textures/Ground037.png" id="8_wksa1"]
-[ext_resource type="Texture2D" uid="uid://32veyln1ex23" path="res://_Assets/Textures/2d9117edbcb354fb2cd7766d3448a3c5.jpg" id="9_s5pp1"]
-[ext_resource type="Texture2D" uid="uid://dvqqflruxt06d" path="res://_Assets/Textures/kisspng-reticle.png" id="10_bysmi"]
-[ext_resource type="Texture2D" uid="uid://dbe6ba8boab04" path="res://_Assets/Textures/slot3_albedo_bump.png" id="11_ctpkn"]
-[ext_resource type="Texture2D" uid="uid://c1715xe5gb6al" path="res://_Assets/Textures/slot1_albedo_bump.png" id="12_qitdk"]
-[ext_resource type="Texture2D" uid="uid://dir5mtv7vbd2n" path="res://_Assets/Textures/slot0_normal_roughness.png" id="13_5y2fb"]
 [ext_resource type="PackedScene" uid="uid://corempl65ba8p" path="res://Scenes/Skills/Disguise.tscn" id="16_gccdw"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/ArrowSwap.svg" id="icon_ArrowSwap"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Athlete.svg" id="icon_Athlete"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Blur.svg" id="icon_Blur"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Dodge.svg" id="icon_Dodge"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/DrawStrength.svg" id="icon_DrawStrength"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EldritchSight.svg" id="icon_EldritchSight"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EnsnaringShot.svg" id="icon_EnsnaringShot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/EtherealShot.svg" id="icon_EtherealShot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/ExplosiveShot.svg" id="icon_ExplosiveShot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Gambler.svg" id="icon_Gambler"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/GreedIsGood.svg" id="icon_GreedIsGood"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Hide.svg" id="icon_Hide"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Illusion.svg" id="icon_Illusion"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Investor.svg" id="icon_Investor"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/KeenEyes.svg" id="icon_KeenEyes"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/LookBeyond.svg" id="icon_LookBeyond"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Multishot.svg" id="icon_Multishot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/OnTheWind.svg" id="icon_OnTheWind"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/PiercingShot.svg" id="icon_PiercingShot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/PixieDust.svg" id="icon_PixieDust"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Quickdraw.svg" id="icon_Quickdraw"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/Quickshot.svg" id="icon_Quickshot"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/SoundDecoy.svg" id="icon_SoundDecoy"]
-[ext_resource type="Texture2D" path="res://_Assets/UI/SkillIcons/UncannyReflexes.svg" id="icon_UncannyReflexes"]
+[ext_resource type="PackedScene" uid="uid://d0q2kvr7hbcp0" path="res://Scenes/Skills/Blink.tscn" id="30_g7xpu"]
+[ext_resource type="PackedScene" uid="uid://c75h0avsx3yje" path="res://Scenes/Skills/Hide.tscn" id="31_nx072"]
+[ext_resource type="Texture2D" uid="uid://cde3q0rtai2nm" path="res://_Assets/UI/SkillIcons/NotImplemented/ArrowSwap.svg" id="icon_ArrowSwap"]
+[ext_resource type="Texture2D" uid="uid://ddvghmocacugx" path="res://_Assets/UI/SkillIcons/NotImplemented/Athlete.svg" id="icon_Athlete"]
+[ext_resource type="Texture2D" uid="uid://ewar2wc7rnk8" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
+[ext_resource type="Texture2D" uid="uid://bi6146id5xg2r" path="res://_Assets/UI/SkillIcons/NotImplemented/Blur.svg" id="icon_Blur"]
+[ext_resource type="Texture2D" uid="uid://cfonmp474ttha" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
+[ext_resource type="Texture2D" uid="uid://rx4760a0yjkv" path="res://_Assets/UI/SkillIcons/NotImplemented/Dodge.svg" id="icon_Dodge"]
+[ext_resource type="Texture2D" uid="uid://dmbimiheero7g" path="res://_Assets/UI/SkillIcons/NotImplemented/DrawStrength.svg" id="icon_DrawStrength"]
+[ext_resource type="Texture2D" uid="uid://bsjiti37byxfv" path="res://_Assets/UI/SkillIcons/NotImplemented/EldritchSight.svg" id="icon_EldritchSight"]
+[ext_resource type="Texture2D" uid="uid://be0l05vpcrra" path="res://_Assets/UI/SkillIcons/NotImplemented/EnsnaringShot.svg" id="icon_EnsnaringShot"]
+[ext_resource type="Texture2D" uid="uid://c723nhe2nmsrr" path="res://_Assets/UI/SkillIcons/NotImplemented/EtherealShot.svg" id="icon_EtherealShot"]
+[ext_resource type="Texture2D" uid="uid://b0yjkp1vad0kf" path="res://_Assets/UI/SkillIcons/NotImplemented/ExplosiveShot.svg" id="icon_ExplosiveShot"]
+[ext_resource type="Texture2D" uid="uid://cr7ib01xbetxu" path="res://_Assets/UI/SkillIcons/NotImplemented/Gambler.svg" id="icon_Gambler"]
+[ext_resource type="Texture2D" uid="uid://dhurornr4ihmb" path="res://_Assets/UI/SkillIcons/NotImplemented/GreedIsGood.svg" id="icon_GreedIsGood"]
+[ext_resource type="Texture2D" uid="uid://w040gh2ww60e" path="res://_Assets/UI/SkillIcons/Hide.svg" id="icon_Hide"]
+[ext_resource type="Texture2D" uid="uid://bnbq6fe55y6mu" path="res://_Assets/UI/SkillIcons/NotImplemented/Illusion.svg" id="icon_Illusion"]
+[ext_resource type="Texture2D" uid="uid://dopdg81vydiq" path="res://_Assets/UI/SkillIcons/NotImplemented/Investor.svg" id="icon_Investor"]
+[ext_resource type="Texture2D" uid="uid://m44fw50opwo4" path="res://_Assets/UI/SkillIcons/NotImplemented/KeenEyes.svg" id="icon_KeenEyes"]
+[ext_resource type="Texture2D" uid="uid://ba83homotdt1c" path="res://_Assets/UI/SkillIcons/NotImplemented/LookBeyond.svg" id="icon_LookBeyond"]
+[ext_resource type="Texture2D" uid="uid://bgwrugrrhovir" path="res://_Assets/UI/SkillIcons/NotImplemented/Multishot.svg" id="icon_Multishot"]
+[ext_resource type="Texture2D" uid="uid://ckbh0vybj7r3u" path="res://_Assets/UI/SkillIcons/NotImplemented/OnTheWind.svg" id="icon_OnTheWind"]
+[ext_resource type="Texture2D" uid="uid://durhs0oin6scn" path="res://_Assets/UI/SkillIcons/NotImplemented/PiercingShot.svg" id="icon_PiercingShot"]
+[ext_resource type="Texture2D" uid="uid://bwb5jxe1j52sw" path="res://_Assets/UI/SkillIcons/NotImplemented/PixieDust.svg" id="icon_PixieDust"]
+[ext_resource type="Texture2D" uid="uid://cjt2ndutfs7ay" path="res://_Assets/UI/SkillIcons/NotImplemented/Quickdraw.svg" id="icon_Quickdraw"]
+[ext_resource type="Texture2D" uid="uid://7al8n4fsh4ip" path="res://_Assets/UI/SkillIcons/NotImplemented/Quickshot.svg" id="icon_Quickshot"]
+[ext_resource type="Texture2D" uid="uid://bfmps32oxs05m" path="res://_Assets/UI/SkillIcons/NotImplemented/SoundDecoy.svg" id="icon_SoundDecoy"]
+[ext_resource type="Texture2D" uid="uid://u4jq7io3g8ha" path="res://_Assets/UI/SkillIcons/NotImplemented/UncannyReflexes.svg" id="icon_UncannyReflexes"]
 
-[node name="Skill_tree" type="Control"]
+[node name="Skill_tree" type="Control" unique_id=1645059419]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -51,7 +42,7 @@ grow_vertical = 2
 script = ExtResource("1_k2y27")
 metadata/_edit_use_anchors_ = true
 
-[node name="UI_skill_tree" type="Control" parent="."]
+[node name="UI_skill_tree" type="Control" parent="." unique_id=986206567]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -60,7 +51,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="UI_skill_tree"]
+[node name="Panel" type="Panel" parent="UI_skill_tree" unique_id=1616835883]
 self_modulate = Color(0, 1, 0, 1)
 layout_mode = 1
 anchors_preset = 15
@@ -70,7 +61,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="MarginContainer" type="MarginContainer" parent="UI_skill_tree"]
+[node name="MarginContainer" type="MarginContainer" parent="UI_skill_tree" unique_id=1035342849]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -80,17 +71,17 @@ grow_vertical = 2
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_bottom = 30
 
-[node name="SkillTree" type="HBoxContainer" parent="UI_skill_tree/MarginContainer"]
+[node name="SkillTree" type="HBoxContainer" parent="UI_skill_tree/MarginContainer" unique_id=1411795961]
 layout_mode = 2
 theme_override_constants/separation = 270
 alignment = 1
 
-[node name="Mobility" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
+[node name="Mobility" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=1958865064]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Mobility"
 
-[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility"]
+[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility" unique_id=2004778494]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -105,7 +96,7 @@ grow_horizontal = 2
 grow_vertical = 2
 columns = 5
 
-[node name="Athlete" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Athlete" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=470020508 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -115,7 +106,7 @@ disabled = false
 texture_normal = ExtResource("icon_Athlete")
 skill_name = "Athlete"
 
-[node name="Blink" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Blink" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=776216221 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 size_flags_horizontal = 3
 tooltip_text = "Blink:
@@ -123,9 +114,10 @@ Teleport where you are targeting up to X*(1, 1.5, 2) meters (TBD)"
 disabled = false
 texture_normal = ExtResource("icon_Blink")
 skill_name = "Blink"
+is_active = true
 
-[node name="ArrowSwap" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Blink" instance=ExtResource("2_of2qv")]
-layout_mode = 2
+[node name="ArrowSwap" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Blink" unique_id=9344337 instance=ExtResource("2_of2qv")]
+layout_mode = 0
 anchors_preset = 0
 anchor_top = 1.875
 anchor_right = 1.0
@@ -137,7 +129,7 @@ Teleport where your arrow lands. Arrow speed is (50%/75%/100%) of your normal ar
 texture_normal = ExtResource("icon_ArrowSwap")
 skill_name = "ArrowSwap"
 
-[node name="Dodge" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Dodge" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=1074164769 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Dodge:
 Become invulnerable for X*(1, 1.5, 2) seconds (TBD)"
@@ -145,7 +137,7 @@ disabled = false
 texture_normal = ExtResource("icon_Dodge")
 skill_name = "Dodge"
 
-[node name="UncannyReflexes" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="UncannyReflexes" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=401073836 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Uncanny Reflexes:
 Has a chance of (3%/7%/10%) of not being killed when hit"
@@ -153,12 +145,12 @@ disabled = false
 texture_normal = ExtResource("icon_UncannyReflexes")
 skill_name = "UncannyReflexes"
 
-[node name="Marskmanship" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
+[node name="Marskmanship" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=1366335820]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Marskmanship"
 
-[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship"]
+[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship" unique_id=1014008902]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.655172
@@ -170,7 +162,7 @@ grow_vertical = 2
 columns = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="Quickdraw" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Quickdraw" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" unique_id=1810534633 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Quickdraw:
 Reload speed reduced by X*(1,1.5,2) seconds (TBD)"
@@ -178,8 +170,8 @@ disabled = false
 texture_normal = ExtResource("icon_Quickdraw")
 skill_name = "Quickdraw"
 
-[node name="Quickshot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Quickdraw" instance=ExtResource("2_of2qv")]
-layout_mode = 2
+[node name="Quickshot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Quickdraw" unique_id=410485942 instance=ExtResource("2_of2qv")]
+layout_mode = 0
 anchors_preset = 0
 anchor_top = 1.875
 anchor_right = 1.0
@@ -191,7 +183,7 @@ Shoots 4/5/6 arrows in quick succession"
 texture_normal = ExtResource("icon_Quickshot")
 skill_name = "Quickshot"
 
-[node name="Multishot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Multishot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" unique_id=975054702 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Multishot:
 Shoot (3/5/5) arrows every (7th/7th/5rd) shot"
@@ -199,8 +191,8 @@ disabled = false
 texture_normal = ExtResource("icon_Multishot")
 skill_name = "Multishot"
 
-[node name="ExplosiveShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Multishot" instance=ExtResource("2_of2qv")]
-layout_mode = 2
+[node name="ExplosiveShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/Multishot" unique_id=1259908540 instance=ExtResource("2_of2qv")]
+layout_mode = 0
 anchors_preset = 0
 anchor_top = 1.875
 anchor_right = 1.0
@@ -212,7 +204,7 @@ Shoots am arrow that will kill everyone in a X*(1,1.5,2) meter area around the p
 texture_normal = ExtResource("icon_ExplosiveShot")
 skill_name = "ExplosiveShot"
 
-[node name="DrawStrength" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="DrawStrength" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" unique_id=353521661 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Draw Strength:
 Arrow speed is increased by (1.5,2,2.5)"
@@ -220,8 +212,8 @@ disabled = false
 texture_normal = ExtResource("icon_DrawStrength")
 skill_name = "DrawStrength"
 
-[node name="PiercingShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/DrawStrength" instance=ExtResource("2_of2qv")]
-layout_mode = 2
+[node name="PiercingShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/DrawStrength" unique_id=1826909724 instance=ExtResource("2_of2qv")]
+layout_mode = 0
 anchors_preset = 0
 anchor_top = 1.875
 anchor_right = 1.0
@@ -233,7 +225,7 @@ Has a 3%/6%/9% chance of shooting an arrow that pierces people and objects"
 texture_normal = ExtResource("icon_PiercingShot")
 skill_name = "PiercingShot"
 
-[node name="EtherealShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="EtherealShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" unique_id=62799174 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Ethereal Shot:
 If target evades arrow, their movement will be slowed by (20%/40%/60%) for the next (1/1.5/2) seconds."
@@ -241,8 +233,8 @@ disabled = false
 texture_normal = ExtResource("icon_EtherealShot")
 skill_name = "EtherealShot"
 
-[node name="EnsnaringShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/EtherealShot" instance=ExtResource("2_of2qv")]
-layout_mode = 2
+[node name="EnsnaringShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/EtherealShot" unique_id=1427627640 instance=ExtResource("2_of2qv")]
+layout_mode = 0
 anchors_preset = 0
 anchor_top = 1.875
 anchor_right = 1.0
@@ -254,12 +246,12 @@ Shoots an arrow that will slow everyone in a  X*(1,1.5,2) meter area around the 
 texture_normal = ExtResource("icon_EnsnaringShot")
 skill_name = "EnsnaringShot"
 
-[node name="Deception" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
+[node name="Deception" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=189786300]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Deception"
 
-[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Deception"]
+[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Deception" unique_id=1013279901]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -1.62658
@@ -272,7 +264,7 @@ grow_vertical = 2
 columns = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="Illusion" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Illusion" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" unique_id=1565979999 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Illusion:
 Create (1,2,3) illusions that follow your movement but in different random directions in a +/- 45deg arc"
@@ -280,23 +272,25 @@ disabled = false
 texture_normal = ExtResource("icon_Illusion")
 skill_name = "Illusion"
 
-[node name="Hide" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Hide" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" unique_id=591557861 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Hide:
-Invisible(immobile, 1/2 speed, full speed) for X seconds (TBD)"
+Invisible at full speed for X*(1, 1.5, 2) seconds (TBD). Has a cooldown."
 disabled = false
 texture_normal = ExtResource("icon_Hide")
 skill_name = "Hide"
+is_active = true
 
-[node name="Disguise" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Disguise" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" unique_id=1965871365 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Disguise:
 Becomes part of the environment until aiming. Movement during disguise is (0%, 50%, 100%)."
 disabled = false
 texture_normal = ExtResource("icon_Disguise")
 skill_name = "Disguise"
+is_active = true
 
-[node name="Blur" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Blur" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" unique_id=278291443 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Blur:
 Has a chance of (3%/7%/10%) of not being killed when hit"
@@ -304,7 +298,7 @@ disabled = false
 texture_normal = ExtResource("icon_Blur")
 skill_name = "Blur"
 
-[node name="SoundDecoy" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="SoundDecoy" parent="UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer" unique_id=2137463203 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Sound Decoy:
 Shoots an arrow that will make noise in a X*(1,1.5,2) meter area around the point of contact of the arrow for  X*(1,1.5,2) seconds (TBD)"
@@ -312,12 +306,12 @@ disabled = false
 texture_normal = ExtResource("icon_SoundDecoy")
 skill_name = "SoundDecoy"
 
-[node name="Detection" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
+[node name="Detection" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=243519388]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Detection"
 
-[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Detection"]
+[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Detection" unique_id=1957885596]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -1.71053
@@ -329,7 +323,7 @@ grow_vertical = 2
 columns = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="OnTheWind" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="OnTheWind" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" unique_id=1052366597 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "On The Wind:
 Show pointers in the direction where all enemies are for the next X*(1, 1.5, 2) seconds (TBD)"
@@ -337,7 +331,7 @@ disabled = false
 texture_normal = ExtResource("icon_OnTheWind")
 skill_name = "OnTheWind"
 
-[node name="KeenEyes" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="KeenEyes" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" unique_id=293088849 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Keen Eyes
 Reveals the fog around you in a X*(1, 1.5, 2) meter radius (TBD)"
@@ -345,7 +339,7 @@ disabled = false
 texture_normal = ExtResource("icon_KeenEyes")
 skill_name = "KeenEyes"
 
-[node name="EldritchSight" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="EldritchSight" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" unique_id=357346791 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Eldritch Sight:
 Reveals hidden enemies in a  X*(1, 1.5, 2) meter radius (TBD)"
@@ -353,7 +347,7 @@ disabled = false
 texture_normal = ExtResource("icon_EldritchSight")
 skill_name = "EldritchSight"
 
-[node name="LookBeyond" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="LookBeyond" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" unique_id=556878725 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Look Beyond:
 Reveals disguised enemies in a  X*(1, 1.5, 2) meter radius (TBD)"
@@ -361,7 +355,7 @@ disabled = false
 texture_normal = ExtResource("icon_LookBeyond")
 skill_name = "LookBeyond"
 
-[node name="PixieDust" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="PixieDust" parent="UI_skill_tree/MarginContainer/SkillTree/Detection/GridContainer" unique_id=1757294602 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Pixie Dust:
 Reveals illusions in a  X*(1, 1.5, 2) meter radius (TBD)"
@@ -369,12 +363,12 @@ disabled = false
 texture_normal = ExtResource("icon_PixieDust")
 skill_name = "PixieDust"
 
-[node name="Marcantilism" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree"]
+[node name="Marcantilism" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=1844837235]
 layout_mode = 2
 size_flags_vertical = 0
 text = "Marcantilism"
 
-[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism"]
+[node name="GridContainer" type="GridContainer" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism" unique_id=944433654]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = -0.480392
@@ -386,7 +380,7 @@ grow_vertical = 2
 columns = 5
 metadata/_edit_use_anchors_ = true
 
-[node name="GreedIsGood" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="GreedIsGood" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" unique_id=957666009 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Greed Is Good:
 You gain 50% chance to get a 2x/3x/4x money on kills
@@ -395,7 +389,7 @@ disabled = false
 texture_normal = ExtResource("icon_GreedIsGood")
 skill_name = "GreedIsGood"
 
-[node name="Gambler" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Gambler" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" unique_id=1626603747 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Gambler:
 You gain 30%/25%/20% chance to get no money on kills and 70%/75%/80% to get 2x/2x/3x the money."
@@ -403,7 +397,7 @@ disabled = false
 texture_normal = ExtResource("icon_Gambler")
 skill_name = "Gambler"
 
-[node name="Investor" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" instance=ExtResource("2_of2qv")]
+[node name="Investor" parent="UI_skill_tree/MarginContainer/SkillTree/Marcantilism/GridContainer" unique_id=334479793 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Investor:
 If you have enough gold to buy 3 skills (minimum 10 gold) and you don't spend it, you gain +3 gold per kill"
@@ -411,55 +405,12 @@ disabled = false
 texture_normal = ExtResource("icon_Investor")
 skill_name = "Investor"
 
-[node name="Active Skills" type="HBoxContainer" parent="UI_skill_tree/MarginContainer"]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 8
+[node name="Skill_container" type="Node" parent="." unique_id=1325228431]
 
-[node name="BaseSkillButton" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
+[node name="Disguise" parent="Skill_container" unique_id=1362912030 instance=ExtResource("16_gccdw")]
 
-[node name="BaseSkillButton2" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
+[node name="Blink" parent="Skill_container" unique_id=215113083 instance=ExtResource("30_g7xpu")]
 
-[node name="BaseSkillButton3" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton4" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton5" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton6" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton7" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton8" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton9" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton10" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="BaseSkillButton11" parent="UI_skill_tree/MarginContainer/Active Skills" instance=ExtResource("2_of2qv")]
-layout_mode = 2
-disabled = false
-
-[node name="Skill_container" type="Node" parent="."]
-
-[node name="Disguise" parent="Skill_container" instance=ExtResource("16_gccdw")]
+[node name="Hide" parent="Skill_container" unique_id=2094581029 instance=ExtResource("31_nx072")]
+skill_name = "Hide"
+cooldown = 15.0

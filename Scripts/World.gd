@@ -16,6 +16,16 @@ var my_gold:int=1
 @onready var gold_label = $UI/CanvasLayer/GameplayUI/Gold
 
 var skills:Dictionary = {}
+@export var slot_count:int = 4
+var slots:Dictionary = {}	# host only: player id -> Array of skill names, "" = empty slot
+var my_slots:Array = []	# this peer's own slots, pushed by the host
+@onready var slot_bar = $UI/CanvasLayer/GameplayUI/SlotBar
+
+var cooldowns:Dictionary = {}	# host only: player id -> {skill name: ready time in ms, host clock}
+var my_cooldowns:Dictionary = {}	# this peer's own: skill name -> ready time in ms, local clock
+var my_cooldown_len:Dictionary = {}	# this peer's own: skill name -> full cooldown length in ms (for the slot shade)
+
+
 
 var spawn_point_array:Array[Node]
 
@@ -30,7 +40,10 @@ func _ready():
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	my_gold = start_gold
-
+	
+	my_slots.resize(slot_count)
+	my_slots.fill("")
+	
 	spawn_point_array=spawn_points.get_children()
 	NetworkManager.instance_player.connect(instance_player)
 	animation_player.play("MainScreenAnimation")
@@ -81,6 +94,8 @@ func _process(_delta):
 		text += "Player %s  %d\n" % [r[0], r[1]]
 	scoreboard.text = text
 	gold_label.text = "Gold: %d" % my_gold
+	update_slot_cooldowns()
+
 
 
 func push_gold(player_name:String):
@@ -94,6 +109,37 @@ func find_skill_button(id:String, skill_name:String):
 	if not (button is SkillNode) or button.skill_name == "":
 		return null
 	return button
+
+func get_slots(id:String)->Array:
+	if not slots.has(id):
+		var arr:Array = []
+		arr.resize(slot_count)
+		arr.fill("")
+		slots[id] = arr
+	return slots[id]
+
+func skill_level(id:String, skill_name:String)->int:
+	return skills.get(id, {}).get(skill_name, 0)
+
+func skill_ready(id:String, skill_name:String)->bool:
+	return Time.get_ticks_msec() >= cooldowns.get(id, {}).get(skill_name, 0)
+
+func start_cooldown(id:String, skill_name:String, seconds:float):
+	cooldowns.get_or_add(id, {})[skill_name] = Time.get_ticks_msec() + int(seconds * 1000)
+	set_cooldown.rpc_id(id.to_int(), skill_name, seconds)
+
+func my_skill_ready(skill_name:String)->bool:
+	return Time.get_ticks_msec() >= my_cooldowns.get(skill_name, 0)
+
+func start_my_cooldown(skill_name:String, seconds:float):
+	my_cooldowns[skill_name] = Time.get_ticks_msec() + int(seconds * 1000)
+	my_cooldown_len[skill_name] = int(seconds * 1000)
+
+
+@rpc("authority","call_local","reliable")
+func set_cooldown(skill_name:String, seconds:float):
+	start_my_cooldown(skill_name, seconds)
+
 
 
 @rpc("authority","call_local","reliable")
@@ -152,11 +198,21 @@ func request_buy(skill_name:String):
 	var g:int = gold.get(id, start_gold)
 	if g < cost:
 		return
+	var slot_index:int = -1
+	if button.is_active and level == 0:
+		slot_index = get_slots(id).find("")
+		if slot_index == -1:
+			return
+
 	gold[id] = g - cost
 	levels[skill_name] = level + 1
 	print("[BUY] host: player ",id," bought ",skill_name," level ",level+1," for ",cost," gold, t=",Time.get_ticks_msec()," ms") # TEMP debug
 	push_gold(id)
 	set_skill_level.rpc_id(id.to_int(), skill_name, level + 1)
+	if slot_index != -1:
+		get_slots(id)[slot_index] = skill_name
+		set_slot.rpc_id(id.to_int(), slot_index, skill_name)
+
 
 @rpc("any_peer","call_local","reliable")
 func request_refund(skill_name:String):
@@ -179,6 +235,12 @@ func request_refund(skill_name:String):
 	levels[skill_name] = level - 1
 	push_gold(id)
 	set_skill_level.rpc_id(id.to_int(), skill_name, level - 1)
+	if button.is_active and level == 1:
+		var slot_index:int = get_slots(id).find(skill_name)
+		if slot_index != -1:
+			get_slots(id)[slot_index] = ""
+			set_slot.rpc_id(id.to_int(), slot_index, "")
+
 
 
 @rpc("authority","call_local","reliable")
@@ -189,3 +251,32 @@ func set_skill_level(skill_name:String, level:int):
 	var button = me.skill_tree.find_child(skill_name, true, false)
 	if button is SkillNode:
 		button.level = level
+
+@rpc("authority","call_local","reliable")
+func set_slot(index:int, skill_name:String):
+	my_slots[index] = skill_name
+	print("[SLOT] peer ",multiplayer.get_unique_id()," slot ",index," = '",skill_name,"'") # TEMP debug
+	update_slot_icon(index)
+
+func update_slot_icon(index:int):
+	var icon:Texture2D = null
+	var me = get_node_or_null(str(multiplayer.get_unique_id()))
+	if me != null and my_slots[index] != "":
+		var button = me.skill_tree.find_child(my_slots[index], true, false)
+		if button is SkillNode:
+			icon = button.texture_normal
+	slot_bar.get_child(index).get_node("Icon").texture = icon
+
+func update_slot_cooldowns():
+	var now:int = Time.get_ticks_msec()
+	for i in my_slots.size():
+		var slot = slot_bar.get_child(i)
+		var left:int = my_cooldowns.get(my_slots[i], 0) - now
+		var total:int = my_cooldown_len.get(my_slots[i], 0)
+		if my_slots[i] == "" or left <= 0 or total <= 0:
+			slot.get_node("Shade").visible = false
+			slot.get_node("Time").text = ""
+		else:
+			slot.get_node("Shade").visible = true
+			slot.get_node("Shade").value = float(left) / total
+			slot.get_node("Time").text = str(ceili(left / 1000.0))

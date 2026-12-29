@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dfykhchivblic" path="res://Scenes/UI/sound_item.tscn" id="16_1f8sg"]
 [ext_resource type="PackedScene" uid="uid://d12uta6tgowkc" path="res://Scenes/UI/hotkey_rebind_item.tscn" id="16_6thak"]
 [ext_resource type="Script" uid="uid://bbmu8hmp018pv" path="res://Scripts/MainMenu.gd" id="16_r1qkm"]
+[ext_resource type="Texture2D" uid="uid://bl6q88gtlsdqm" path="res://_Assets/UI/slot_shade.svg" id="17_rwt1y"]
 [ext_resource type="PackedScene" uid="uid://d4hgxuihgipq2" path="res://Scenes/UI/resolution_control.tscn" id="17_t8v0q"]
 [ext_resource type="PackedScene" uid="uid://7uyi7dxsm1s" path="res://Scenes/UI/window_mode_control.tscn" id="18_ycldp"]
 [ext_resource type="Script" uid="uid://dqvk4kkw05cs1" path="res://Scripts/Environ_Options.gd" id="19_5abl2"]
@@ -159,6 +160,14 @@ use_collision = true
 collision_layer = 255
 collision_mask = 255
 size = Vector3(25.677246, 13.5224, 1.6713867)
+material = SubResource("StandardMaterial3D_r7sya")
+
+[node name="wall2" type="CSGBox3D" parent="Stage" unique_id=857788170]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.3152466, 8.9070635, -23.027548)
+use_collision = true
+collision_layer = 253
+collision_mask = 255
+size = Vector3(13.984985, 13.5224, 1.6713867)
 material = SubResource("StandardMaterial3D_r7sya")
 
 [node name="floor" type="CSGBox3D" parent="Stage" unique_id=875933314]
@@ -696,7 +705,7 @@ stretch_mode = 4
 metadata/_edit_use_anchors_ = true
 
 [node name="Scoreboard" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=5336567]
-modulate = Color(0.017147254, 0.5412348, 0.99999994, 1)
+modulate = Color(0.015686275, 0.5411765, 1, 1)
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -711,11 +720,265 @@ text = "Scoreboard:
 horizontal_alignment = 2
 
 [node name="Gold" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=545076051]
+modulate = Color(0.015686275, 0.5411765, 1, 1)
 layout_mode = 1
 offset_right = 40.0
 offset_bottom = 23.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(16, 16)
+
+[node name="SlotBar" type="HBoxContainer" parent="UI/CanvasLayer/GameplayUI" unique_id=227470974]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -6.0
+offset_right = 6.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 8
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -15)
+alignment = 1
+
+[node name="Slot1" type="Panel" parent="UI/CanvasLayer/GameplayUI/SlotBar" unique_id=1291070974]
+self_modulate = Color(0.14905179, 0.38101953, 0.27052158, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot1" unique_id=1454361377]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureProgressBar" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot1" unique_id=419322286]
+self_modulate = Color(0, 0, 0, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 5
+texture_progress = ExtResource("17_rwt1y")
+
+[node name="Key" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot1" unique_id=927104439]
+self_modulate = Color(0.015686275, 0.5411765, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+text = "1"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot1" unique_id=1212073127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot2" type="Panel" parent="UI/CanvasLayer/GameplayUI/SlotBar" unique_id=45683010]
+self_modulate = Color(0.14905179, 0.38101953, 0.27052158, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot2" unique_id=1299942514]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureProgressBar" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot2" unique_id=73153525]
+self_modulate = Color(0, 0, 0, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 5
+texture_progress = ExtResource("17_rwt1y")
+
+[node name="Key" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot2" unique_id=1089871668]
+self_modulate = Color(0.015686275, 0.5411765, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+text = "2"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot2" unique_id=385957910]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot3" type="Panel" parent="UI/CanvasLayer/GameplayUI/SlotBar" unique_id=335045313]
+self_modulate = Color(0.14905179, 0.38101953, 0.27052158, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot3" unique_id=1856929196]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureProgressBar" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot3" unique_id=1974061972]
+self_modulate = Color(0, 0, 0, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 5
+texture_progress = ExtResource("17_rwt1y")
+
+[node name="Key" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot3" unique_id=1118974497]
+self_modulate = Color(0.015686275, 0.5411765, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+text = "3"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot3" unique_id=999314769]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Slot4" type="Panel" parent="UI/CanvasLayer/GameplayUI/SlotBar" unique_id=1891395545]
+self_modulate = Color(0.14905179, 0.38101953, 0.27052158, 1)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot4" unique_id=1562398702]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Shade" type="TextureProgressBar" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot4" unique_id=1075868364]
+self_modulate = Color(0, 0, 0, 0.627451)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 5
+texture_progress = ExtResource("17_rwt1y")
+
+[node name="Key" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot4" unique_id=1455033554]
+self_modulate = Color(0.015686275, 0.5411765, 1, 1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -2)
+text = "4"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="UI/CanvasLayer/GameplayUI/SlotBar/Slot4" unique_id=2137092109]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Cam_Pivot" type="Node3D" parent="." unique_id=344252591]
 

@@ -142,6 +142,8 @@ Trigger_Skill_4={
 
 [layer_names]
 
+3d_physics/layer_1="all_solids"
+3d_physics/layer_2="grounds"
 3d_physics/layer_9="players"
 
 [physics]

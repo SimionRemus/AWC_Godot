@@ -6,6 +6,8 @@ class_name SkillNode
 @onready var label : Label = $MarginContainer/Label
 
 @export var skill_name: String
+@export var is_active: bool
+
 
 var max_level=3
 var level: int=0:

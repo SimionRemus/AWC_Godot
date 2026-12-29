@@ -3,7 +3,7 @@ class_name BaseSkill
 
 @export var skill_name : String
 @export var icon : Texture2D
-@export var is_activateable_skill:bool
+@export var cooldown:float = 0.0	# seconds, 0 = no cooldown
 var action_name:String=""
 
 func set_hotkey_to_skill()->void:

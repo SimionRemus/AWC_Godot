@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c75h0avsx3yje"]
+
+[ext_resource type="Script" uid="uid://bwvhodqn8vv44" path="res://Scripts/Skills/Hide.gd" id="1_mqudb"]
+[ext_resource type="AudioStream" uid="uid://2hmggml5i3tx" path="res://audio/sfx/Skills/Disguise/512247__neospica__text-notification.wav" id="2_uswog"]
+
+[node name="Hide" type="Node" unique_id=2094581029]
+script = ExtResource("1_mqudb")
+
+[node name="Activate" type="AudioStreamPlayer3D" parent="." unique_id=1007551573]
+stream = ExtResource("2_uswog")
+pitch_scale = 3.0
+bus = &"SFX"
+
+[node name="Deactivate" type="AudioStreamPlayer3D" parent="." unique_id=1684152838]
+bus = &"SFX"

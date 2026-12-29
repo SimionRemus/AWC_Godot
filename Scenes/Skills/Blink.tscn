@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://d0q2kvr7hbcp0"]
+
+[ext_resource type="Script" uid="uid://cs7h0ygwi6kpb" path="res://Scripts/Skills/Blink.gd" id="1_7rnib"]
+
+[node name="Blink" type="Node" unique_id=215113083]
+script = ExtResource("1_7rnib")
+skill_name = "Blink"
+cooldown = 5.0

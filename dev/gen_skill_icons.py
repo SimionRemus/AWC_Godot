@@ -184,8 +184,30 @@ def glyphs(bg):
 	return g
 
 
+NOT_IMPL_OUT = os.path.join(OUT, "NotImplemented")
+NOT_IMPL_BG = "#4a4a52"
+NOT_IMPL_BORDER = "#2a2a30"
+HAZARD_YELLOW = "#ffcc33"
+
+
+def hazard_ribbon():
+	"""Yellow/black construction ribbon across the bottom-right corner of the 64x64 tile."""
+	band = "30,64 64,30 64,44 44,64"
+	s = ('<defs><clipPath id="band"><polygon points="%s"/></clipPath>'
+		'<clipPath id="tile"><rect x="1.5" y="1.5" width="61" height="61" rx="10"/></clipPath></defs>') % band
+	s += '<g clip-path="url(#tile)"><polygon points="%s" fill="%s"/>' % (band, HAZARD_YELLOW)
+	# black stripes as parallelograms from the band's lower edge (x+y=94) to its upper edge (x+y=108),
+	# slanted by `shift` along the band; the tile clip trims what sticks out past the tile edge
+	w, shift = 3.5, 4.0
+	for u in range(-10, 44, 7):
+		pts = [(30 + u, 64 - u), (30 + u + w, 64 - u - w), (37 + u + w + shift, 71 - u - w - shift), (37 + u + shift, 71 - u - shift)]
+		s += '<polygon points="%s" fill="%s"/>' % (" ".join("%s,%s" % (f(a), f(b)) for a, b in pts), DARK)
+	return s + "</g>"
+
+
 def build():
 	os.makedirs(OUT, exist_ok=True)
+	os.makedirs(NOT_IMPL_OUT, exist_ok=True)
 	names = []
 	for cat, col in CATEGORY_COLOR.items():
 		bg = col
@@ -199,8 +221,18 @@ def build():
 				'</svg>\n') % (col, border, GLYPH_SCALE, W, body)
 			with open(os.path.join(OUT, name + ".svg"), "w") as fh:
 				fh.write(svg)
+			# "not implemented" variant: grey tile, faded glyph, construction ribbon in the corner
+			grey_body = glyphs(NOT_IMPL_BG)[name][1]
+			svg_ni = ('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">\n'
+				'<rect x="1.5" y="1.5" width="61" height="61" rx="10" fill="%s" stroke="%s" stroke-width="3"/>\n'
+				'<g opacity="0.45" transform="translate(32 32) scale(%s) translate(-32 -32)" fill="none" stroke="%s" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">%s</g>\n'
+				'%s\n'
+				'<rect x="1.5" y="1.5" width="61" height="61" rx="10" fill="none" stroke="%s" stroke-width="3"/>\n'
+				'</svg>\n') % (NOT_IMPL_BG, NOT_IMPL_BORDER, GLYPH_SCALE, W, grey_body, hazard_ribbon(), NOT_IMPL_BORDER)
+			with open(os.path.join(NOT_IMPL_OUT, name + ".svg"), "w") as fh:
+				fh.write(svg_ni)
 			names.append(name)
-	print(len(names), "icons written to", os.path.normpath(OUT))
+	print(len(names), "icons written to", os.path.normpath(OUT), "(+ NotImplemented/ variants)")
 
 
 if __name__ == "__main__":

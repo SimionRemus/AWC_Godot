@@ -5,7 +5,7 @@ This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updat
 ## Detailed diagrams
 
 - [architecture-detail.svg](architecture-detail.svg): every script and node group, with the calls, signals, RPCs and replication between them.
-- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which one has code (only Disguise).
+- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which ones have code (Blink, Disguise, Hide).
 
 ## Scene and node layout (overview)
 
@@ -52,7 +52,7 @@ flowchart TD
 	- `World.set_scores(dict)` (authority = host, call_local): the host pushes the whole score dictionary after every change, and to each new peer on `peer_connected` (late joiners).
 	- `Player.snap_back(pos)` (any_peer, accepted only from peer 1): see the plausibility check below.
 - **Scores** live in `World.scores` (player name -> int), owned by the host. The HUD `Scoreboard` label (top right of `GameplayUI`) is rebuilt every frame from the players in group `Players`, highest first. A leaver's entry is currently erased; keeping it for rejoins needs a stable identity (Steam ID), because ENet gives a rejoining client a new peer id.
-- **Gold and skill purchases** (vertical slice, 2026-12-28): the host owns `World.gold`, `World.streak` and `World.skills`. Kills and suicides change gold in `arrow_hit` / `report_suicide`; each player receives only their own balance (`set_my_gold` by `rpc_id`, private on purpose). Clicking a skill sends `request_buy` / `request_refund` to the host, which checks price, gold and the parent rule and answers the owner with `set_skill_level`. Rules and numbers: [gold-economy.md](gold-economy.md).
+- **Gold and skill purchases** (vertical slice, 2026-12-28): the host owns `World.gold`, `World.streak` and `World.skills`. Kills and suicides change gold in `arrow_hit` / `report_suicide`; each player receives only their own balance (`set_my_gold` by `rpc_id`, private on purpose). Clicking a skill sends `request_buy` / `request_refund` to the host, which checks price, gold and the parent rule and answers the owner with `set_skill_level`. The host also owns the hotkey slots (`World.slots`, pushed with `set_slot`) and the skill cooldowns (`World.cooldowns`, pushed as a length in seconds with `set_cooldown`, because each process's tick clock starts at its own launch). Rules and numbers: [gold-economy.md](gold-economy.md). Known gap: late joiners do not get the skill state (a hidden or disguised player looks normal to them).
 - **Movement plausibility check** (D1). On the host, `Movement.host_check()` runs for every remote player. Once per `check_interval` (1 s) it compares the position with the last good one: more than `runSpeed * speed_margin` (15 m/s) horizontally, `jumpVelocity * speed_margin` (9 m/s) upwards or `max_fall_speed` (40 m/s) downwards is logged as `[PLAUSIBILITY]` and the host asks the owner to snap back to the last good position. Grace windows skip the check after a spawn (`spawn_grace_ms`, 3 s), while dead and after a respawn or snap-back (`respawn_grace_ms`, 2 s); both values are guesses, not measured over the internet. The host's own player is not checked (the host is the referee).
 - If the host quits, a client swaps in an offline peer, frees all player nodes and returns to the main menu (`server_lost`).
 - Arrows are not spawned through the network. Every peer creates its own local arrow when it receives `fire`. Flight and sticking are simulated on every copy (cosmetic); only the host's copy decides player hits.
@@ -63,8 +63,11 @@ flowchart TD
 2. The host places each new player at a free spawn point (none within 2 m, else any). A joining player asks the host for one (`request_spawn_point` / `set_spawn` RPCs).
 3. Hold RMB to aim (IK bends the chest towards the camera target). After the draw animation (1.07 s) LMB fires one arrow. The shot lowers the bow; RMB must be pressed again for the next arrow. A reload timer runs between shots.
 4. An arrow hitting a player (decided by the host) kills it and gives the shooter +1. The arrow sticks to the nearest bone and follows the death animation. The player respawns after the animation plus 5 s at a free spawn point (`L` is a debug kill). Falling below `kill_height` (-30 m, about 2.5 s of freefall from y = 0) kills the player the same way. A suicide (`L` or a fall) costs the player 1 point.
-5. Tab opens the skill tree. Left click buys the next level of a skill, right click refunds one (both checked by the host; the gold is shown top left of the HUD). With Disguise at level 1 or more, key 1 toggles Disguise. Level 1 / 2 / 3 gives 0% / 50% / 100% of walk, sprint and crouch speed. Your archer is hidden and a tree is shown instead. Disguise ends when you press 1 again, aim, dance or die (at the respawn). The key is the input action `Trigger_Skill_1` (rebindable); slots 2 to 4 do nothing yet.
-6. `P` starts a taunt (dance). It is refused while crouched. While it plays (about 20 s), movement, jump, mouse look, aiming, shooting and skills are blocked. Starting a dance ends an active disguise.
+5. Tab opens the skill tree. Left click buys the next level of a skill, right click refunds one (both checked by the host; the gold is shown top left of the HUD). Unimplemented skills show a grey icon. Buying an active skill puts it in the first free slot of the 4-slot hotkey bar (bottom of the HUD, keys `Trigger_Skill_1..4`, rebindable); a refund to 0 empties its slot without shifting the others; buying is refused when all slots are full. A slot shows a clock-style cooldown shade and the seconds left. Coded skills (all checked by the host, cooldowns counted from the start):
+	- **Blink** (cooldown 5 s): teleport along the aim line up to 8 / 12 / 16 m. The line passes through obstacles and stops on the ground layer (2, `grounds`); the end point steps back until the body fits and is not inside an obstacle. Refused while aiming. Ends Disguise.
+	- **Disguise** (cooldown 5 s): the key toggles it. Level 1 / 2 / 3 gives 0% / 50% / 100% of walk, sprint and crouch speed. Your archer is hidden and a tree is shown instead. Ends when you press the key again, aim, dance, die, blink or use Hide.
+	- **Hide** (cooldown 15 s): invisible to the others for 3 / 4.5 / 6 s at full speed (arrows still hit, the start sound is positional). Ends early on aim, dance, death or Disguise.
+6. `P` starts a taunt (dance). It is refused while crouched. While it plays (about 20 s), movement, jump, mouse look, aiming, shooting and skills are blocked. Starting a dance ends an active Disguise or Hide.
 7. Under a low roof (crouch ray hits) you stay crouched, cannot aim, shoot or stand up in the animation.
 
 ## Scripts
@@ -80,7 +83,7 @@ flowchart TD
 | `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
 | `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation, host-owned `scores` with RPCs `arrow_hit` / `report_suicide` / `set_scores`, scoreboard text | ~100 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
-| `Scripts/Skills/*` | skill tree buttons, `BaseSkill`, `Disguise` | small |
+| `Scripts/Skills/*` | skill tree buttons (`base_skill_button.gd`, `is_active` flag), `skill_tree.gd` (slot keys -> `use_slot`), `BaseSkill` (`skill_name`, `cooldown`), `Blink`, `Disguise`, `Hide`. Active-skill pattern: the owner calls `try_use(level)`, the host checks level (`World.skills`), cooldown and state and starts the cooldown (`World.start_cooldown` -> `set_cooldown` to the owner); Disguise and Hide are then broadcast by the host (`set_disguised` / `set_hidden`, accepted only from peer 1) and ended by the host's per-frame check; Blink teleports first and the host accepts it or snaps back | small |
 
 ## Player components (D4, done 2026-12-22)
 
