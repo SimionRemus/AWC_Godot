@@ -24,7 +24,6 @@ var paused:bool=false
 signal pause
 signal unpause
 @onready var signalRouter=get_node("/root/SignalRouter")
-@onready var spawn_points=get_node("/root/World/SpawnPoints")
 
 @export var on_floor:bool=false
 @export var input_dir:Vector2=Vector2.ZERO
@@ -150,12 +149,6 @@ func _physics_process(delta):
 
 func end_of_dance():
 	disable_movement=false;
-
-func spawn_rand_point():
-	var sp_array=spawn_points.get_children()
-	var spawnpoint=sp_array[randi() % sp_array.size()]
-	position=spawnpoint.position
-	rotation=spawnpoint.rotation
 	
 func respawn_timer():
 	await get_tree().create_timer(5.0).timeout

@@ -120,6 +120,7 @@ _data = {
 
 [node name="World" type="Node3D" unique_id=1789709024]
 script = ExtResource("1_ux20h")
+use_full_stage = true
 spawn_clear_distance = 5.0
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1428461900]
@@ -194,9 +195,20 @@ collision_mask = 255
 size = Vector3(20, 1, 20)
 material = SubResource("StandardMaterial3D_r7sya")
 
+[node name="SpawnPoints" type="Node3D" parent="Stage" unique_id=269674105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+
+[node name="SP_1" type="Node3D" parent="Stage/SpawnPoints" unique_id=46569768]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4414549, 13.5669)
+
+[node name="SP_2" type="Node3D" parent="Stage/SpawnPoints" unique_id=800128071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.356731, 2.964057, -20.222414)
+
+[node name="SP_3" type="Node3D" parent="Stage/SpawnPoints" unique_id=1256715245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.4414549, 0)
+
 [node name="Stage2" parent="." unique_id=476406491 instance=ExtResource("4_lb67m")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
-visible = false
 
 [node name="UI" type="Control" parent="." unique_id=520944256]
 layout_mode = 3
@@ -995,18 +1007,6 @@ volume_db = -25.0
 bus = &"Music"
 
 [node name="Arrow_Holder" type="Node" parent="." unique_id=760004337]
-
-[node name="SpawnPoints" type="Node3D" parent="." unique_id=269674105]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
-
-[node name="SP_1" type="Node3D" parent="SpawnPoints" unique_id=46569768]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4414549, 13.5669)
-
-[node name="SP_2" type="Node3D" parent="SpawnPoints" unique_id=800128071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.356731, 2.964057, -20.222414)
-
-[node name="SP_3" type="Node3D" parent="SpawnPoints" unique_id=1256715245]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0.4414549, 0)
 
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Play_Button" to="UI" method="_on_play_button_pressed"]
 [connection signal="pressed" from="UI/CanvasLayer/MainMenu/MarginContainer/VBoxContainer/Play_Button" to="UI/CanvasLayer/MainMenu" method="_on_play_button_pressed" flags=18]

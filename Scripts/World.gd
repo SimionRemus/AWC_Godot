@@ -1,7 +1,6 @@
 extends Node3D
 
 @onready var animation_player = $AnimationPlayer
-@onready var spawn_points = $SpawnPoints
 @export var use_full_stage:bool=false
 @export var spawn_clear_distance:float = 2.0
 @export var spawn_retry_delay:float=0.5
@@ -33,10 +32,14 @@ var spawn_point_array:Array[Node]
 func _ready():
 	print("Session "+str(self)+" started.")
 	randomize()
+	var stage:Node3D
 	if use_full_stage:
+		stage=$Stage2
 		$Stage.queue_free()
 	else:
+		stage=$Stage
 		$Stage2.queue_free()
+	stage.visible=true
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	my_gold = start_gold
@@ -44,7 +47,7 @@ func _ready():
 	my_slots.resize(slot_count)
 	my_slots.fill("")
 	
-	spawn_point_array=spawn_points.get_children()
+	spawn_point_array=stage.get_node("SpawnPoints").get_children()
 	NetworkManager.instance_player.connect(instance_player)
 	animation_player.play("MainScreenAnimation")
 

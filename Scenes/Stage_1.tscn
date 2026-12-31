@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://dx7e7heldjwmg" path="res://addons/proton_scatter/src/scatter_shape.gd" id="7_t0stj"]
 [ext_resource type="Script" uid="uid://devkng6iaf5do" path="res://addons/proton_scatter/src/shapes/box_shape.gd" id="8_30prv"]
 [ext_resource type="Script" uid="uid://stwgokpcvk0m" path="res://addons/proton_scatter/src/shapes/path_shape.gd" id="9_n5vgn"]
+[ext_resource type="Script" uid="uid://ba7ljvtfgk4cp" path="res://addons/proton_scatter/src/shapes/sphere_shape.gd" id="13_sph"]
 [ext_resource type="Script" uid="uid://c85i0481q4uog" path="res://addons/proton_scatter/src/scatter_item.gd" id="10_7nr8y"]
 [ext_resource type="Script" uid="uid://6mvg0gb77knh" path="res://addons/proton_scatter/src/cache/scatter_cache.gd" id="12_yln4n"]
 
@@ -21,7 +22,7 @@ uv1_triplanar = true
 
 [sub_resource type="Resource" id="Resource_xbh3k"]
 script = ExtResource("3_lad65")
-amount = 100
+amount = 400
 restrict_height = true
 reference_frame = 1
 
@@ -49,12 +50,12 @@ stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_xbh3k"), SubResourc
 
 [sub_resource type="Resource" id="Resource_ba0kw"]
 script = ExtResource("8_30prv")
-size = Vector3(100, 1, 100)
+size = Vector3(200, 1, 200)
 
 [sub_resource type="Curve3D" id="Curve3D_xxcqg"]
 bake_interval = 1.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.7026, 0, -36.6329, -6.67566, 0, -11.9283, 6.67566, 0, 11.9283, 32.3448, 0, -24.3811, 6.31372, 0, -12.7896, -6.31372, 0, 12.7896, 40.676, 0, 32.7123, 0, 0, 0, 0, 0, 0, -50.2324, 0, 51.5801),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -103.405, 0, -73.2658, -13.3513, 0, -23.8566, 13.3513, 0, 23.8566, 64.6896, 0, -48.7622, 12.6274, 0, -25.5792, -12.6274, 0, 25.5792, 81.352, 0, 65.4246, 0, 0, 0, 0, 0, 0, -100.465, 0, 103.16),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -62,12 +63,12 @@ point_count = 4
 [sub_resource type="Resource" id="Resource_m5wyt"]
 script = ExtResource("9_n5vgn")
 closed = false
-thickness = 5.0
+thickness = 8.0
 curve = SubResource("Curve3D_xxcqg")
 
 [sub_resource type="Resource" id="Resource_lascg"]
 script = ExtResource("3_lad65")
-amount = 100000
+amount = 200000
 restrict_height = true
 reference_frame = 1
 
@@ -96,7 +97,7 @@ stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_lascg"), SubResourc
 [sub_resource type="Curve3D" id="Curve3D_bc0i1"]
 bake_interval = 1.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.7026, 0, -36.6329, -6.67566, 0, -11.9283, 6.67566, 0, 11.9283, 32.3448, 0, -24.3811, 6.31372, 0, -12.7896, -6.31372, 0, 12.7896, 40.676, 0, 32.7123, 0, 0, 0, 0, 0, 0, -50.2324, 0, 51.5801),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -103.405, 0, -73.2658, -13.3513, 0, -23.8566, 13.3513, 0, 23.8566, 64.6896, 0, -48.7622, 12.6274, 0, -25.5792, -12.6274, 0, 25.5792, 81.352, 0, 65.4246, 0, 0, 0, 0, 0, 0, -100.465, 0, 103.16),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -104,16 +105,16 @@ point_count = 4
 [sub_resource type="Resource" id="Resource_fw8vp"]
 script = ExtResource("9_n5vgn")
 closed = false
-thickness = 5.0
+thickness = 8.0
 curve = SubResource("Curve3D_bc0i1")
 
 [sub_resource type="Resource" id="Resource_qgdba"]
 script = ExtResource("8_30prv")
-size = Vector3(100, 1, 100)
+size = Vector3(200, 1, 200)
 
 [sub_resource type="Resource" id="Resource_xa126"]
 script = ExtResource("3_lad65")
-amount = 100
+amount = 400
 override_global_seed = true
 custom_seed = 3
 restrict_height = true
@@ -143,12 +144,12 @@ stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_xa126"), SubResourc
 
 [sub_resource type="Resource" id="Resource_gya2w"]
 script = ExtResource("8_30prv")
-size = Vector3(100, 1, 100)
+size = Vector3(200, 1, 200)
 
 [sub_resource type="Curve3D" id="Curve3D_b7re6"]
 bake_interval = 1.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.7026, 0, -36.6329, -6.67566, 0, -11.9283, 6.67566, 0, 11.9283, 32.3448, 0, -24.3811, 6.31372, 0, -12.7896, -6.31372, 0, 12.7896, 40.676, 0, 32.7123, 0, 0, 0, 0, 0, 0, -50.2324, 0, 51.5801),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -103.405, 0, -73.2658, -13.3513, 0, -23.8566, 13.3513, 0, 23.8566, 64.6896, 0, -48.7622, 12.6274, 0, -25.5792, -12.6274, 0, 25.5792, 81.352, 0, 65.4246, 0, 0, 0, 0, 0, 0, -100.465, 0, 103.16),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -156,12 +157,12 @@ point_count = 4
 [sub_resource type="Resource" id="Resource_4m8ie"]
 script = ExtResource("9_n5vgn")
 closed = false
-thickness = 5.0
+thickness = 8.0
 curve = SubResource("Curve3D_b7re6")
 
 [sub_resource type="Resource" id="Resource_e0oj7"]
 script = ExtResource("3_lad65")
-amount = 700
+amount = 1000
 override_global_seed = true
 restrict_height = true
 reference_frame = 1
@@ -190,12 +191,12 @@ stack = Array[ExtResource("4_b8u72")]([SubResource("Resource_e0oj7"), SubResourc
 
 [sub_resource type="Resource" id="Resource_akuxg"]
 script = ExtResource("8_30prv")
-size = Vector3(100, 1, 100)
+size = Vector3(200, 1, 200)
 
 [sub_resource type="Curve3D" id="Curve3D_l6km3"]
 bake_interval = 1.0
 _data = {
-"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -51.7026, 0, -36.6329, -6.67566, 0, -11.9283, 6.67566, 0, 11.9283, 32.3448, 0, -24.3811, 6.31372, 0, -12.7896, -6.31372, 0, 12.7896, 40.676, 0, 32.7123, 0, 0, 0, 0, 0, 0, -50.2324, 0, 51.5801),
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -103.405, 0, -73.2658, -13.3513, 0, -23.8566, 13.3513, 0, 23.8566, 64.6896, 0, -48.7622, 12.6274, 0, -25.5792, -12.6274, 0, 25.5792, 81.352, 0, 65.4246, 0, 0, 0, 0, 0, 0, -100.465, 0, 103.16),
 "tilts": PackedFloat32Array(0, 0, 0, 0)
 }
 point_count = 4
@@ -203,8 +204,12 @@ point_count = 4
 [sub_resource type="Resource" id="Resource_foppo"]
 script = ExtResource("9_n5vgn")
 closed = false
-thickness = 5.0
+thickness = 8.0
 curve = SubResource("Curve3D_l6km3")
+
+[sub_resource type="Resource" id="Resource_clearing"]
+script = ExtResource("13_sph")
+radius = 15.0
 
 [node name="Stage" type="Node3D" unique_id=1022267965]
 
@@ -212,7 +217,7 @@ curve = SubResource("Curve3D_l6km3")
 use_collision = true
 collision_layer = 255
 collision_mask = 255
-size = Vector3(100, 10, 100)
+size = Vector3(200, 10, 200)
 material = SubResource("StandardMaterial3D_1moyx")
 
 [node name="Rocks" type="Node3D" parent="." unique_id=878642894]
@@ -234,6 +239,54 @@ transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_m5wyt")
+
+[node name="SpawnClearing1" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.2910, 0, 28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing2" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7013, 0, 69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing3" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7013, 0, 69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing4" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.2910, 0, 28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing5" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.2910, 0, -28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing6" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7013, 0, -69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing7" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7013, 0, -69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing8" type="Node3D" parent="Rocks"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.2910, 0, -28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
 
 [node name="ScatterItem" type="Node3D" parent="Rocks" unique_id=8435842]
 script = ExtResource("10_7nr8y")
@@ -306,23 +359,100 @@ script = ExtResource("7_t0stj")
 negative = true
 shape = SubResource("Resource_foppo")
 
+[node name="SpawnClearing1" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.2910, 0, 28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing2" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7013, 0, 69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing3" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7013, 0, 69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing4" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.2910, 0, 28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing5" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.2910, 0, -28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing6" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.7013, 0, -69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing7" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.7013, 0, -69.2910)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
+[node name="SpawnClearing8" type="Node3D" parent="Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 69.2910, 0, -28.7013)
+script = ExtResource("7_t0stj")
+negative = true
+shape = SubResource("Resource_clearing")
+
 [node name="ScatterItem" type="Node3D" parent="Trees" unique_id=1551484085]
 script = ExtResource("10_7nr8y")
-source_scale_multiplier = 2.0
+source_scale_multiplier = 4.0
 path = "res://addons/proton_scatter/demos/assets/pine_tree.tscn"
 
 [node name="ScatterItem2" type="Node3D" parent="Trees" unique_id=339563639]
 script = ExtResource("10_7nr8y")
+source_scale_multiplier = 2.3
 path = "res://_Assets/Props/scenes/oak_1.tscn"
 
 [node name="ScatterItem3" type="Node3D" parent="Trees" unique_id=1895225089]
 script = ExtResource("10_7nr8y")
+source_scale_multiplier = 2.3
 path = "res://_Assets/Props/scenes/maple_autumn_2.tscn"
 
 [node name="ScatterItem4" type="Node3D" parent="Trees" unique_id=1683881032]
 script = ExtResource("10_7nr8y")
+source_scale_multiplier = 3.4
 path = "res://_Assets/Props/scenes/oak_3.tscn"
+
+[node name="SpawnPoints" type="Node3D" parent="."]
+
+[node name="SP_1" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(0.38268, 0, 0.92388, 0, 1, 0, -0.92388, 0, 0.38268, 69.2910, 11, 28.7013)
+
+[node name="SP_2" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, 0.92388, 28.7013, 11, 69.2910)
+
+[node name="SP_3" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(0.92388, 0, -0.38268, 0, 1, 0, 0.38268, 0, 0.92388, -28.7013, 11, 69.2910)
+
+[node name="SP_4" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(0.38268, 0, -0.92388, 0, 1, 0, 0.92388, 0, 0.38268, -69.2910, 11, 28.7013)
+
+[node name="SP_5" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(-0.38268, 0, -0.92388, 0, 1, 0, 0.92388, 0, -0.38268, -69.2910, 11, -28.7013)
+
+[node name="SP_6" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(-0.92388, 0, -0.38268, 0, 1, 0, 0.38268, 0, -0.92388, -28.7013, 11, -69.2910)
+
+[node name="SP_7" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(-0.92388, 0, 0.38268, 0, 1, 0, -0.38268, 0, -0.92388, 28.7013, 11, -69.2910)
+
+[node name="SP_8" type="Node3D" parent="SpawnPoints"]
+transform = Transform3D(-0.38268, 0, 0.92388, 0, 1, 0, -0.92388, 0, -0.38268, 69.2910, 11, -28.7013)
 
 [node name="ScatterCache" type="Node3D" parent="." unique_id=1702942198]
 script = ExtResource("12_yln4n")
-cache_file = "res://Stage_1.tres"
+cache_file = "res://Stage_1_cache.res"
