@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cm0nk4cvm3sa3"]
+
+[ext_resource type="Script" uid="uid://tibmif4ipfjs" path="res://Scripts/Skills/arrow_swap.gd" id="1_e2ftj"]
+
+[node name="ArrowSwap" type="Node" unique_id=409100033]
+script = ExtResource("1_e2ftj")

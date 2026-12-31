@@ -1,14 +1,19 @@
 extends Control
 class_name SkillTree
 
-@onready var skill_disguise = $Skill_container/Disguise
-@onready var skill_blink = $Skill_container/Blink
-@onready var skill_hide = $Skill_container/Hide
 @onready var player = $".."
 #Skill buttons:
+@onready var skill_disguise = $Skill_container/Disguise
 @onready var disguise_button = $UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer/Disguise
+@onready var skill_blink = $Skill_container/Blink
 @onready var hide_button=$UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer/Hide
+@onready var skill_hide = $Skill_container/Hide
 @onready var blink_button = $UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Blink
+@onready var skill_dodge = $Skill_container/Dodge
+@onready var dodge_button = $UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Dodge
+@onready var skill_arrow_swap = $Skill_container/ArrowSwap
+@onready var arrow_swap_button = $UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer/Blink/ArrowSwap
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -34,3 +39,7 @@ func use_slot(index:int, skill_name:String):
 			skill_blink.try_use(blink_button.level)
 		"Hide":
 			skill_hide.try_use(hide_button.level)
+		"Dodge":
+			skill_dodge.try_use(dodge_button.level)
+		"ArrowSwap":
+			skill_arrow_swap.try_use(arrow_swap_button.level)

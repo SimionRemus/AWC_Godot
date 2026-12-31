@@ -10,6 +10,8 @@ var aiming_sound_started:bool=false
 
 var shooting_sound_started:bool=false
 var arrow_scene=preload("res://Scenes/arrow.tscn")
+var last_arrow:Node3D
+
 
 @onready var ap_nock = $"../AP_container/AP_nock"
 @onready var ap_release = $"../AP_container/AP_release"
@@ -44,6 +46,7 @@ func shoot_arrow(tf:Transform3D):
 	arrow.set_multiplayer_authority(player.name.to_int())
 	player.add_collision_exception_with(arrow)
 	player.add_child(arrow,true)
+	last_arrow=arrow
 	arrow.global_transform=tf
 	arrow.arrow_speed=10
 	player.ready_to_shoot.emit()
@@ -71,6 +74,8 @@ func update_aim_sound():
 var was_aiming:bool=false
 
 func update_aim_state():
+	if player.is_dead:
+		last_arrow = null
 	if aiming and not was_aiming:
 		aim_started_ms=Time.get_ticks_msec()
 		aim_ik.start()

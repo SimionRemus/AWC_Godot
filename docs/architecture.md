@@ -5,7 +5,7 @@ This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updat
 ## Detailed diagrams
 
 - [architecture-detail.svg](architecture-detail.svg): every script and node group, with the calls, signals, RPCs and replication between them.
-- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which ones have code (Blink, Disguise, Hide).
+- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which ones have code (Blink, Disguise, Hide, Dodge, Arrow Swap).
 
 ## Scene and node layout (overview)
 
@@ -33,7 +33,7 @@ flowchart TD
 
 - **World.tscn** is a single big scene: level, lighting, all menus, spawn points, the menu camera animation and music.
 - **player.tscn** (6.8 MB) has the character controller, the Mixamo skeleton and its animations embedded inline, bow and arrow attachments, IK, two audio players, a name label (debug, to be removed: it makes players easy to spot), a skill tree UI, and a decoy tree.
-- **arrow.tscn** is a `RigidBody3D` with a lifetime timer (no synchronizer, arrows are local).
+- **arrow.tscn** is a `RigidBody3D` with a lifetime timer (no synchronizer, arrows are local). Collision layer is 10 (512), mask 511: players (layer 9, mask 511) no longer see arrows through their own mask, so Dodge (player layer 0) lets arrows pass.
 
 ## Networking model
 
@@ -67,6 +67,8 @@ flowchart TD
 	- **Blink** (cooldown 5 s): teleport along the aim line up to 8 / 12 / 16 m. The line passes through obstacles and stops on the ground layer (2, `grounds`); the end point steps back until the body fits and is not inside an obstacle. Refused while aiming. Ends Disguise.
 	- **Disguise** (cooldown 5 s): the key toggles it. Level 1 / 2 / 3 gives 0% / 50% / 100% of walk, sprint and crouch speed. Your archer is hidden and a tree is shown instead. Ends when you press the key again, aim, dance, die, blink or use Hide.
 	- **Hide** (cooldown 15 s): invisible to the others for 3 / 4.5 / 6 s at full speed (arrows still hit, the start sound is positional). Ends early on aim, dance, death or Disguise.
+	- **Dodge** (cooldown 25 s): for 1 / 1.5 / 2 s the player's collision layer is 0 on every peer, so arrows (own layer 10) fly through and the player cannot be hit; a blue overlay tints the mesh. Aiming, shooting and moving still work. Other players also walk through the dodger.
+	- **Arrow Swap** (cooldown 30 / 20 / 10 s by level, child of Blink): the key teleports the owner to the tip of their latest arrow (`Bow.last_arrow`), flying or lodged, at any distance. The host reads its own copy of that arrow, searches back along the arrow's line (up to 2.5 m) for a spot where the capsule fits (Blink's `is_free`/`is_inside`), then sends `apply_swap` to the owner. Refused when the arrow no longer exists, the shooter is dead or dancing. `last_arrow` is cleared while `is_dead`.
 6. `P` starts a taunt (dance). It is refused while crouched. While it plays (about 20 s), movement, jump, mouse look, aiming, shooting and skills are blocked. Starting a dance ends an active Disguise or Hide.
 7. Under a low roof (crouch ray hits) you stay crouched, cannot aim, shoot or stand up in the animation.
 
@@ -83,7 +85,7 @@ flowchart TD
 | `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
 | `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation, host-owned `scores` with RPCs `arrow_hit` / `report_suicide` / `set_scores`, scoreboard text | ~100 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
-| `Scripts/Skills/*` | skill tree buttons (`base_skill_button.gd`, `is_active` flag), `skill_tree.gd` (slot keys -> `use_slot`), `BaseSkill` (`skill_name`, `cooldown`), `Blink`, `Disguise`, `Hide`. Active-skill pattern: the owner calls `try_use(level)`, the host checks level (`World.skills`), cooldown and state and starts the cooldown (`World.start_cooldown` -> `set_cooldown` to the owner); Disguise and Hide are then broadcast by the host (`set_disguised` / `set_hidden`, accepted only from peer 1) and ended by the host's per-frame check; Blink teleports first and the host accepts it or snaps back | small |
+| `Scripts/Skills/*` | skill tree buttons (`base_skill_button.gd`, `is_active` flag), `skill_tree.gd` (slot keys -> `use_slot`), `BaseSkill` (`skill_name`, `cooldown`), `Blink`, `Disguise`, `Hide`, `Dodge`, `arrow_swap.gd`. Active-skill pattern: the owner calls `try_use(level)`, the host checks level (`World.skills`), cooldown and state and starts the cooldown (`World.start_cooldown` -> `set_cooldown` to the owner); Disguise, Hide and Dodge are then broadcast by the host (`set_disguised` / `set_hidden` / `set_dodging`, accepted only from peer 1); Arrow Swap sends only the owner `apply_swap(dest)` and ended by the host's per-frame check; Blink teleports first and the host accepts it or snaps back | small |
 
 ## Player components (D4, done 2026-12-22)
 

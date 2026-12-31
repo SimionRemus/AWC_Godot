@@ -2,15 +2,17 @@
 
 [ext_resource type="Script" uid="uid://b6eai42u1p4ln" path="res://Scripts/Skills/skill_tree.gd" id="1_k2y27"]
 [ext_resource type="PackedScene" uid="uid://v45eqi828xw3" path="res://Scenes/Skills/base_skill_button.tscn" id="2_of2qv"]
+[ext_resource type="Texture2D" uid="uid://4kjb0dfvx22i" path="res://_Assets/UI/SkillIcons/ArrowSwap.svg" id="5_ylyn6"]
+[ext_resource type="Texture2D" uid="uid://bv7jl614yqvcl" path="res://_Assets/UI/SkillIcons/Dodge.svg" id="6_nx072"]
 [ext_resource type="PackedScene" uid="uid://corempl65ba8p" path="res://Scenes/Skills/Disguise.tscn" id="16_gccdw"]
 [ext_resource type="PackedScene" uid="uid://d0q2kvr7hbcp0" path="res://Scenes/Skills/Blink.tscn" id="30_g7xpu"]
 [ext_resource type="PackedScene" uid="uid://c75h0avsx3yje" path="res://Scenes/Skills/Hide.tscn" id="31_nx072"]
-[ext_resource type="Texture2D" uid="uid://cde3q0rtai2nm" path="res://_Assets/UI/SkillIcons/NotImplemented/ArrowSwap.svg" id="icon_ArrowSwap"]
+[ext_resource type="PackedScene" uid="uid://d0fd64mjx684k" path="res://Scenes/Skills/Dodge.tscn" id="32_nx072"]
+[ext_resource type="PackedScene" uid="uid://cm0nk4cvm3sa3" path="res://Scenes/Skills/Arrow_Swap.tscn" id="33_ylyn6"]
 [ext_resource type="Texture2D" uid="uid://ddvghmocacugx" path="res://_Assets/UI/SkillIcons/NotImplemented/Athlete.svg" id="icon_Athlete"]
 [ext_resource type="Texture2D" uid="uid://ewar2wc7rnk8" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
 [ext_resource type="Texture2D" uid="uid://bi6146id5xg2r" path="res://_Assets/UI/SkillIcons/NotImplemented/Blur.svg" id="icon_Blur"]
 [ext_resource type="Texture2D" uid="uid://cfonmp474ttha" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
-[ext_resource type="Texture2D" uid="uid://rx4760a0yjkv" path="res://_Assets/UI/SkillIcons/NotImplemented/Dodge.svg" id="icon_Dodge"]
 [ext_resource type="Texture2D" uid="uid://dmbimiheero7g" path="res://_Assets/UI/SkillIcons/NotImplemented/DrawStrength.svg" id="icon_DrawStrength"]
 [ext_resource type="Texture2D" uid="uid://bsjiti37byxfv" path="res://_Assets/UI/SkillIcons/NotImplemented/EldritchSight.svg" id="icon_EldritchSight"]
 [ext_resource type="Texture2D" uid="uid://be0l05vpcrra" path="res://_Assets/UI/SkillIcons/NotImplemented/EnsnaringShot.svg" id="icon_EnsnaringShot"]
@@ -125,17 +127,19 @@ anchor_bottom = 2.875
 offset_right = 0.0
 offset_bottom = 0.0
 tooltip_text = "Arrow Swap:
-Teleport where your arrow lands. Arrow speed is (50%/75%/100%) of your normal arrow speed."
-texture_normal = ExtResource("icon_ArrowSwap")
+Teleport to your latest arrow, flying or lodged, at any distance. Cooldown (30/20/10) seconds."
+texture_normal = ExtResource("5_ylyn6")
 skill_name = "ArrowSwap"
+is_active = true
 
 [node name="Dodge" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=1074164769 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Dodge:
 Become invulnerable for X*(1, 1.5, 2) seconds (TBD)"
 disabled = false
-texture_normal = ExtResource("icon_Dodge")
+texture_normal = ExtResource("6_nx072")
 skill_name = "Dodge"
+is_active = true
 
 [node name="UncannyReflexes" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=401073836 instance=ExtResource("2_of2qv")]
 layout_mode = 2
@@ -414,3 +418,9 @@ skill_name = "Investor"
 [node name="Hide" parent="Skill_container" unique_id=2094581029 instance=ExtResource("31_nx072")]
 skill_name = "Hide"
 cooldown = 15.0
+
+[node name="Dodge" parent="Skill_container" unique_id=1442263731 instance=ExtResource("32_nx072")]
+skill_name = "Dodge"
+
+[node name="ArrowSwap" parent="Skill_container" unique_id=409100033 instance=ExtResource("33_ylyn6")]
+skill_name = "ArrowSwap"

@@ -3,7 +3,7 @@
 <text x="24" y="34" font-size="22" font-weight="bold" fill="#111">AWC skill tree (as defined in Scenes/Skills/skill_tree.tscn)</text>
 <text x="24" y="56" font-size="12" fill="#333">Every skill has 3 levels (max_level = 3 in base_skill_button.gd). Level-dependent values are written (level 1 / level 2 / level 3). "TBD" and "X" come from the original tooltips.</text>
 <text x="24" y="76" font-size="12" fill="#333">Left click on a skill: +1 level. Right click: -1 level, only if none of its child skills has points. Dashed box = child skill, unlocked only when its parent is 3/3.</text>
-<text x="24" y="96" font-size="12" fill="#333">Green thick border = has working code (Disguise, Blink, Hide). All other skills are UI-only (grey "not implemented" icon in game). Levels cost gold: root 1/2/3, child 2/3/4, host-validated; right click refunds.</text>
+<text x="24" y="96" font-size="12" fill="#333">Green thick border = has working code (Disguise, Blink, Hide, Dodge, Arrow Swap). All other skills are UI-only (grey "not implemented" icon in game). Levels cost gold: root 1/2/3, child 2/3/4, host-validated; right click refunds.</text>
 <text x="24" y="116" font-size="12" fill="#333">Open with Tab in game. 26 skills in 5 categories (21 root + 5 child). Buying an active skill puts it in the first free slot of the 4-slot hotkey bar (keys Trigger_Skill_1..4); a refund to 0 empties its slot.</text>
 <rect x="24" y="142" width="300" height="28" rx="6" fill="#2f6f9f"/>
 <text x="174.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Mobility</text>
@@ -20,19 +20,19 @@
 <text x="32" y="300" font-size="11" fill="#333">Teleport along the aim line up to 8*(1, 1.5, 2) m,</text>
 <text x="32" y="314" font-size="11" fill="#333">through obstacles, onto ground. Cooldown 5 s.</text>
 <line x1="46" y1="336" x2="46" y2="350" stroke="#2f6f9f" stroke-width="2"/>
-<rect x="46" y="350" width="278" height="88" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5" stroke-dasharray="5 3"/>
-<rect x="46" y="350" width="278" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<rect x="46" y="350" width="278" height="88" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3" stroke-dasharray="5 3"/>
+<rect x="46" y="350" width="278" height="22" rx="6" fill="#1a9a3a" opacity="0.18"/>
 <text x="54" y="366" font-size="13" font-weight="bold" fill="#222">Arrow Swap</text>
-<text x="316" y="366" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
-<text x="54" y="388" font-size="11" fill="#333">Teleport where your arrow lands. Arrow</text>
-<text x="54" y="402" font-size="11" fill="#333">speed is (50%/75%/100%) of your normal</text>
-<text x="54" y="416" font-size="11" fill="#333">arrow speed.</text>
-<rect x="24" y="450" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
-<rect x="24" y="450" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<text x="316" y="366" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
+<text x="54" y="388" font-size="11" fill="#333">Teleport to your latest arrow, flying or</text>
+<text x="54" y="402" font-size="11" fill="#333">lodged, at any distance. Cooldown</text>
+<text x="54" y="416" font-size="11" fill="#333">(30 s / 20 s / 10 s).</text>
+<rect x="24" y="450" width="300" height="74" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3"/>
+<rect x="24" y="450" width="300" height="22" rx="6" fill="#1a9a3a" opacity="0.18"/>
 <text x="32" y="466" font-size="13" font-weight="bold" fill="#222">Dodge</text>
-<text x="316" y="466" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
-<text x="32" y="488" font-size="11" fill="#333">Become invulnerable for X*(1, 1.5, 2)</text>
-<text x="32" y="502" font-size="11" fill="#333">seconds. (TBD)</text>
+<text x="316" y="466" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
+<text x="32" y="488" font-size="11" fill="#333">Arrows pass through you for 1*(1, 1.5, 2) s</text>
+<text x="32" y="502" font-size="11" fill="#333">(blue tint). Cooldown 25 s.</text>
 <rect x="24" y="536" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
 <rect x="24" y="536" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
 <text x="32" y="552" font-size="13" font-weight="bold" fill="#222">Uncanny Reflexes</text>
@@ -194,7 +194,7 @@
 <text x="34" y="942" font-size="11" fill="#222" font-weight="bold">Observations for the redesign:</text>
 <text x="34" y="956" font-size="11" fill="#222" >- 'Uncanny Reflexes' and 'Blur' share the same text on purpose: each chance is rolled one by one, and a build can use both to be very elusive.</text>
 <text x="34" y="970" font-size="11" fill="#222" >- Gold exists (host-owned, private, 1 per kill, 2 from the 4th kill in a streak); the Mercantilism skills that modify it have no code yet. Rules: docs/gold-economy.md.</text>
-<text x="34" y="984" font-size="11" fill="#222" >- Skill levels and slots are kept by the host (World.skills, World.slots) and pushed to the owner; Blink use and cooldowns are host-checked, Disguise still reads the owner's button level.</text>
+<text x="34" y="984" font-size="11" fill="#222" >- Skill levels and slots are kept by the host (World.skills, World.slots) and pushed to the owner; use and cooldowns of all five coded skills are host-checked (Arrow Swap and Dodge: the host decides, Blink: the owner teleports and the host accepts or snaps back).</text>
 <text x="34" y="998" font-size="11" fill="#222" >- Category label typos in the scene: 'Marskmanship', 'Marcantilism'.</text>
-<text x="34" y="1012" font-size="11" fill="#222" >- Active skills are flagged with "Is Active" on the tree button (set so far: Disguise, Blink, Hide). Planned actives (15, docs/gold-economy.md): Blink, Arrow Swap, Dodge, Quickshot, Explosive Shot, Ensnaring Shot, all Deception except Blur, all Detection.</text>
+<text x="34" y="1012" font-size="11" fill="#222" >- Active skills are flagged with "Is Active" on the tree button (set so far: Disguise, Blink, Hide, Dodge, Arrow Swap). Planned actives (15, docs/gold-economy.md): Blink, Arrow Swap, Dodge, Quickshot, Explosive Shot, Ensnaring Shot, all Deception except Blur, all Detection.</text>
 </svg>
