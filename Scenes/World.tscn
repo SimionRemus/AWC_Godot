@@ -120,6 +120,7 @@ _data = {
 
 [node name="World" type="Node3D" unique_id=1789709024]
 script = ExtResource("1_ux20h")
+use_full_stage = true
 spawn_clear_distance = 5.0
 
 [node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1428461900]
@@ -148,8 +149,7 @@ directional_shadow_mode = 1
 
 [node name="FogVolume" type="FogVolume" parent="Environment" unique_id=688099081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
-visible = false
-size = Vector3(120, 10, 120)
+size = Vector3(240, 30, 240)
 material = SubResource("ShaderMaterial_slr3f")
 
 [node name="Stage" type="Node3D" parent="." unique_id=1164760997]
@@ -737,6 +737,23 @@ offset_right = 40.0
 offset_bottom = 23.0
 offset_transform_enabled = true
 offset_transform_position = Vector2(16, 16)
+
+[node name="Message" type="Label" parent="UI/CanvasLayer/GameplayUI" unique_id=1332325168]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+theme_override_font_sizes/font_size = 24
 
 [node name="SlotBar" type="HBoxContainer" parent="UI/CanvasLayer/GameplayUI" unique_id=227470974]
 layout_mode = 1

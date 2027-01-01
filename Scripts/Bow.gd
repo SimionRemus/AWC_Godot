@@ -3,6 +3,7 @@ class_name Bow
 
 @onready var player: Player = get_parent()
 const draw_time:float=1.07 #this is directly tied to the animation drawing the bow. ONLY CHANGE TOGETHER.
+@export var base_speed:float=10.0
 @export var aiming:bool=false
 var reloading:bool=false
 var aim_started_ms:int=0
@@ -55,7 +56,9 @@ func shoot_arrow(tf:Transform3D, shot_id:int=0):
 
 	last_arrow=arrow
 	arrow.global_transform=tf
-	arrow.arrow_speed=10
+	var draw = player.get_node("Skill_tree/Skill_container/DrawStrength")
+	arrow.arrow_speed =base_speed * draw.get_mult(player.draw_level)
+
 	player.ready_to_shoot.emit()
 	reload_timer.start()
 	reloading=true

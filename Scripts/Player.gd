@@ -46,6 +46,8 @@ var shooting:bool=false
 @export var is_dead:bool
 @onready var arrows_hit = $ArrowsHit
 
+var draw_level:int=0	# set by World.set_draw_level (host-sent), read by Bow.shoot_arrow
+
 
 
 func _enter_tree():
@@ -197,6 +199,7 @@ func set_spawn(tf:Transform3D):
 	transform=tf
 	velocity=Vector3.ZERO
 	set_physics_process(true)
+	get_node("/root/World").request_skill_state.rpc_id(1)
 	spawn_debug_frames=6
 	#print("spawned at ", tf.origin)
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1260" viewBox="0 0 1700 1260" xml:space="preserve" font-family="DejaVu Sans, Arial, sans-serif"><rect width="100%" height="100%" fill="#ffffff"/>
 <defs><marker id="m_call" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#222222"/></marker><marker id="m_signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1f6fd1"/></marker><marker id="m_rpc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d12b2b"/></marker><marker id="m_repl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1a9a3a"/></marker><marker id="m_tree" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#888888"/></marker></defs>
-<text x="20" y="30" font-size="22" font-weight="bold" fill="#111">AWC architecture: what connects to what (state of 2026-12-28)</text>
+<text x="20" y="30" font-size="22" font-weight="bold" fill="#111">AWC architecture: what connects to what (state of 2027-01-01)</text>
 <text x="20" y="50" font-size="12" fill="#444">Godot 4.7 build of the original 4.1 project. Boxes are nodes or scripts, lines are the real calls, signals and network messages found in the code.</text>
 <rect x="20" y="60" width="1660" height="165" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
 <text x="32" y="80" font-size="13" font-weight="bold" fill="#3a4a63" text-anchor="start">AUTOLOADS (always loaded, global singletons)</text>
@@ -58,20 +58,20 @@
 <text x="588" y="404" font-size="10.5" fill="#333">  window_mode_control:</text>
 <text x="588" y="417" font-size="10.5" fill="#333">  DisplayServer</text>
 <rect x="40" y="470" width="250" height="200" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="48" y="487" font-size="12" font-weight="bold" fill="#111">World.gd</text>
-<text x="48" y="503" font-size="10.5" fill="#333">instance_player(node): await a</text>
-<text x="48" y="516" font-size="10.5" fill="#333">  free SpawnPoints child, add_child</text>
-<text x="48" y="529" font-size="10.5" fill="#333">  (deferred), place the player there.</text>
-<text x="48" y="542" font-size="10.5" fill="#333">get_free_spawn_transform(): waits</text>
-<text x="48" y="555" font-size="10.5" fill="#333">  while all points are taken.</text>
-<text x="48" y="568" font-size="10.5" fill="#333">Frees Stage or Stage2 (use_full_stage).</text>
-<text x="48" y="581" font-size="10.5" fill="#333">Plays MainScreenAnimation.</text>
-<text x="48" y="594" font-size="10.5" fill="#333">scores {player name: int}, host-owned:</text>
-<text x="48" y="607" font-size="10.5" fill="#333">  arrow_hit RPC: is_dead, shooter +1</text>
-<text x="48" y="620" font-size="10.5" fill="#333">  report_suicide RPC: sender -1</text>
-<text x="48" y="633" font-size="10.5" fill="#333">  set_scores RPC: push to everyone,</text>
-<text x="48" y="646" font-size="10.5" fill="#333">  and to joiners on peer_connected</text>
-<text x="48" y="659" font-size="10.5" fill="#333">_process: HUD Scoreboard label text</text>
+<text x="48" y="487" font-size="12" font-weight="bold" fill="#111">World.gd</text><text x="48" y="503" font-size="10.5" fill="#333">instance_player(node): await a free</text><text x="48" y="516" font-size="10.5" fill="#333">  SpawnPoints child, add_child (deferred),</text><text x="48" y="529" font-size="10.5" fill="#333">  place the player there.</text><text x="48" y="542" font-size="10.5" fill="#333">get_free_spawn_transform(): waits while</text><text x="48" y="555" font-size="10.5" fill="#333">  all points are taken.</text><text x="48" y="568" font-size="10.5" fill="#333">Frees Stage or Stage2 (use_full_stage).</text><text x="48" y="581" font-size="10.5" fill="#333">Plays MainScreenAnimation.</text><text x="48" y="594" font-size="10.5" fill="#333">HUD: Scoreboard, Gold, Message, SlotBar</text><text x="48" y="607" font-size="10.5" fill="#333">Host-owned state: scores, gold, streak,</text><text x="48" y="620" font-size="10.5" fill="#333">  skills, slots, cooldowns (box below)</text><text x="48" y="633" font-size="10.5" fill="#333">arrow_hit / report_suicide / set_scores RPCs</text><text x="48" y="646" font-size="10.5" fill="#333">show_message RPC: refusal to owner</text><text x="48" y="659" font-size="10.5" fill="#333">_process: HUD text, slot cooldown shades</text>
+
+
+
+
+
+
+
+
+
+
+
+
+
 <rect x="310" y="470" width="250" height="75" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="318" y="487" font-size="12" font-weight="bold" fill="#111">MultiplayerSpawner</text>
 <text x="318" y="503" font-size="10.5" fill="#333">spawn_path = World, scene =</text>
@@ -97,7 +97,7 @@
 <text x="588" y="701" font-size="10.5" fill="#333">  AnimationPlayer + music</text>
 <text x="588" y="714" font-size="10.5" fill="#333">  AudioStreamPlayer (Music bus).</text>
 <rect x="40" y="740" width="760" height="70" rx="6" fill="#fffbe8" stroke="#b59a2a" stroke-width="1.5" stroke-dasharray="6 4"/>
-<text x="48" y="757" font-size="12" font-weight="bold" fill="#111">World/&lt;peer id&gt;  Player nodes (added at runtime)</text>
+<rect x="40" y="830" width="760" height="215" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/><text x="48" y="847" font-size="12" font-weight="bold" fill="#111">World.gd: host-owned economy, skills and slots (the host validates, the owner only sees its own copy)</text><text x="48" y="867" font-size="10.5" fill="#333">Host only: scores{name:int}, gold{name:int, private}, streak{}, skills{name:{skill:level}}, slots{name:[4 names]}, cooldowns{}.</text><text x="48" y="881" font-size="10.5" fill="#333">Owner copies (pushed by RPC to that player only): my_gold, my_levels, my_slots, my_cooldowns. HUD reads these.</text><text x="48" y="895" font-size="10.5" fill="#333">request_buy / request_refund (any_peer, call_local): price (root 1/2/3, child 2/3/4), gold, max level, parent 3/3,</text><text x="48" y="909" font-size="10.5" fill="#333">  free slot. Answers to the owner: set_skill_level, set_my_gold, set_slot; a refusal sends show_message instead.</text><text x="48" y="923" font-size="10.5" fill="#333">set_draw_level(name, level): host to ALL peers (every peer simulates every arrow, so all need the shooter's level).</text><text x="48" y="937" font-size="10.5" fill="#333">request_skill_state (any_peer): a joiner asks once from Player.set_spawn; the host answers with rpc_id(joiner):</text><text x="48" y="951" font-size="10.5" fill="#333">  draw levels, and set_hidden / set_disguised / set_dodging for skills that are active (late-joiner state).</text><text x="48" y="965" font-size="10.5" fill="#333">roll_reflexes(shooter, shot_id) (host, called from Bow.shoot_arrow): per other player rolls Uncanny Reflexes, then</text><text x="48" y="979" font-size="10.5" fill="#333">  Blur; first success -&gt; arrow_ignores RPC to all; pending_ignores + apply_ignores park verdicts that arrive early.</text><text x="48" y="993" font-size="10.5" fill="#333">arrow_hit(victim, shooter) (host): is_dead, score +1, gold +1 (2 from the 4th kill), streak. report_suicide: -1.</text><text x="48" y="1007" font-size="10.5" fill="#333">start_cooldown(id, skill, s): host clock, set_cooldown RPC (seconds) to the owner; skill_ready / my_skill_ready.</text><text x="48" y="1021" font-size="10.5" fill="#333">Skill scripts (Skill_tree/Skill_container) hold tunables and effects; World only calls into them by node path.</text><text x="48" y="757" font-size="12" font-weight="bold" fill="#111">World/&lt;peer id&gt;  Player nodes (added at runtime)</text>
 <text x="48" y="773" font-size="10.5" fill="#333">Host player is node '1'. Each client player is named with its peer id. Name = authority id. Present on all peers.</text>
 <text x="48" y="786" font-size="10.5" fill="#333">A joiner keeps physics off until the host answers request_spawn_point with set_spawn (prevents a launch off the host's copy).</text>
 <rect x="850" y="240" width="830" height="665" rx="10" fill="#f3f6fa" stroke="#b8c4d4" stroke-width="1.5"/>
@@ -116,9 +116,9 @@
 <text x="878" y="435" font-size="10.5" fill="#333">  Shoot -&gt; bow.rpc(fire, nocked arrow transform), Esc pause</text>
 <text x="878" y="448" font-size="10.5" fill="#333">Synced facts (@export): on_floor, input_dir,</text>
 <text x="878" y="461" font-size="10.5" fill="#333">  crouching, sprinting, dancing, is_dead</text>
-<text x="878" y="474" font-size="10.5" fill="#333">State: disable_movement, crouch_raycast</text>
+<text x="878" y="474" font-size="10.5" fill="#333">State: disable_movement, crouch_raycast, draw_level</text>
 <text x="878" y="487" font-size="10.5" fill="#333">respawn_timer(): 5 s, free SP, clears is_dead</text>
-<text x="878" y="500" font-size="10.5" fill="#333">request_spawn_point / set_spawn RPCs (joiner)</text>
+<text x="878" y="500" font-size="10.5" fill="#333">spawn RPCs (joiner); set_spawn asks skill state</text>
 <text x="878" y="513" font-size="10.5" fill="#333">snap_back RPC (any_peer, only from the host)</text>
 <rect x="1270" y="285" width="390" height="120" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="1278" y="302" font-size="12" font-weight="bold" fill="#111">Bow.gd  (child node Bow)</text>
@@ -150,15 +150,15 @@
 <text x="1278" y="731" font-size="10.5" fill="#333">ON CHANGE (reliable, Spawn on): on_floor, input_dir,</text>
 <text x="1278" y="744" font-size="10.5" fill="#333">  crouching, sprinting, dancing, is_dead, Bow:aiming</text>
 <rect x="870" y="575" width="380" height="200" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
-<text x="878" y="592" font-size="12" font-weight="bold" fill="#111">Skill_tree  (skill_tree.gd, Control)</text>
-<text x="878" y="608" font-size="10.5" fill="#333">UI of SkillNode buttons (see skill-tree.svg).</text>
-<text x="878" y="621" font-size="10.5" fill="#333">_process (owner): key 1 -&gt; Disguise.rpc('use_skill',</text>
-<text x="878" y="634" font-size="10.5" fill="#333">  my_id); Tab toggles the tree</text>
-<text x="878" y="647" font-size="10.5" fill="#333">Skill_container/Disguise.gd (RPC any_peer, call_local,</text>
-<text x="878" y="660" font-size="10.5" fill="#333">  runs on every peer): scales player.movement speeds,</text>
-<text x="878" y="673" font-size="10.5" fill="#333">  hides Archer_packed, shows Decoy.</text>
-<text x="878" y="686" font-size="10.5" fill="#333">Ends on player_disguise_finished (via SignalRouter,</text>
-<text x="878" y="699" font-size="10.5" fill="#333">  sent on aim, dance, key 1 or respawn) -&gt; skill_ended.</text>
+<text x="878" y="592" font-size="12" font-weight="bold" fill="#111">Skill_tree  (skill_tree.gd, Control)</text><text x="878" y="608" font-size="10.5" fill="#333">UI of SkillNode buttons (see skill-tree.svg), price label N● each.</text><text x="878" y="621" font-size="10.5" fill="#333">Tab toggles the tree. Left click -&gt; World.request_buy,</text><text x="878" y="634" font-size="10.5" fill="#333">  right click -&gt; request_refund (both to the host).</text><text x="878" y="647" font-size="10.5" fill="#333">Trigger_Skill_1..4 -&gt; use_slot -&gt; &lt;skill&gt;.try_use(level).</text><text x="878" y="660" font-size="10.5" fill="#333">Skill_container: one node per skill with code.</text><text x="878" y="673" font-size="10.5" fill="#333">  Actives: Disguise, Blink, Hide, Dodge, Arrow Swap: owner</text><text x="878" y="686" font-size="10.5" fill="#333">    try_use -&gt; host request_* checks -&gt; set_* RPC to all.</text><text x="878" y="699" font-size="10.5" fill="#333">  Passives: Athlete, Uncanny Reflexes, Blur, Draw Strength</text><text x="878" y="712" font-size="10.5" fill="#333">    (no slot; effect where the outcome is decided).</text><text x="878" y="725" font-size="10.5" fill="#333">Levels, gold, slots and cooldowns live on the host</text><text x="878" y="738" font-size="10.5" fill="#333">  (World.skills/gold/slots/cooldowns), see box below.</text>
+
+
+
+
+
+
+
+
 <rect x="870" y="790" width="380" height="110" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="878" y="807" font-size="12" font-weight="bold" fill="#111">Other children of the player</text>
 <text x="878" y="823" font-size="10.5" fill="#333">Head/Camera3D (current only on the owner's peer)</text>
@@ -180,9 +180,9 @@
 <rect x="870" y="960" width="410" height="125" rx="6" fill="#ffffff" stroke="#44546a" stroke-width="1.5"/>
 <text x="878" y="977" font-size="12" font-weight="bold" fill="#111">arrow.gd  (RigidBody3D)</text>
 <text x="878" y="993" font-size="10.5" fill="#333">child of the shooter until it flies: await ready_to_shoot,</text>
-<text x="878" y="1006" font-size="10.5" fill="#333">  top_level, apply_impulse (about 10 m/s)</text>
+<text x="878" y="1006" font-size="10.5" fill="#333">  top_level, apply_impulse (10 m/s x Draw Strength)</text>
 <text x="878" y="1019" font-size="10.5" fill="#333">_integrate_forces: turn along velocity, ray from the tip.</text>
-<text x="878" y="1032" font-size="10.5" fill="#333">  World hit: place tip, freeze, reparent to the body.</text>
+<text x="878" y="1032" font-size="10.5" fill="#333">  World hit: freeze, reparent (null collider: stay)</text>
 <text x="878" y="1045" font-size="10.5" fill="#333">body_entered: player hit -&gt; attach_to_bone (every</text>
 <text x="878" y="1058" font-size="10.5" fill="#333">  peer, cosmetic); host only: World.arrow_hit RPC</text>
 <text x="878" y="1071" font-size="10.5" fill="#333">Timer 100 s: queue_free if nothing was hit</text>
@@ -230,8 +230,8 @@
 <text x="870" y="919" font-size="10" font-weight="bold" fill="#222222" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="3">reparent, attach_to_bone (arrow hit)</text>
 <path d="M 870 1062 L 830 1062 L 830 652" fill="none" stroke="#d12b2b" stroke-width="1.8"/>
 <path d="M 870 540 L 830 540 L 830 652 L 292 652" fill="none" stroke="#d12b2b" stroke-width="1.8" marker-end="url(#m_rpc)"/>
-<text x="822" y="1000" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">RPC to the host (World.gd): arrow_hit from arrow.gd,</text>
-<text x="822" y="1013" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">report_suicide from Player.gd</text>
+<text x="822" y="1055" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">RPC to the host (World.gd): arrow_hit from arrow.gd,</text>
+<text x="822" y="1068" font-size="10" font-weight="bold" fill="#d12b2b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="3">report_suicide from Player.gd</text>
 <path d="M 1270 510 L 1252 510" fill="none" stroke="#d12b2b" stroke-width="1.8" marker-end="url(#m_rpc)"/>
 <rect x="20" y="1110" width="1660" height="140" rx="10" fill="#ffffff" stroke="#b8c4d4"/>
 <text x="32" y="1130" font-size="13" font-weight="bold" fill="#3a4a63">Legend</text>
@@ -247,6 +247,6 @@
 <text x="462" y="1174" font-size="11" fill="#222">scene-tree instancing / adding nodes</text>
 <text x="32" y="1198" font-size="10.5" fill="#333">Reading guide: every peer (host and clients) loads the same scenes. A player node is simulated by its authority peer only; the other peers receive its state through the synchronizer.</text>
 <text x="32" y="1211" font-size="10.5" fill="#333">The host is also a player (peer 1). Only the host creates player nodes; MultiplayerSpawner copies them to clients. Arrows are created independently on each peer; only the host's copy decides player hits.</text>
-<text x="32" y="1224" font-size="10.5" fill="#333">RPC list (all reliable): Bow.fire(tf) (authority, call_local; once per shot), World.arrow_hit / set_scores (host, call_local), World.report_suicide (any_peer, call_local), Player.snap_back (any_peer, accepted only from the host),</text>
-<text x="32" y="1237" font-size="10.5" fill="#333">Player.request_spawn_point / set_spawn (any_peer), Disguise.use_skill / skill_ended (any_peer, call_local). Animation, aim IK and the nocked arrow are derived from the synced facts on every peer (D3).</text>
+<text x="32" y="1224" font-size="10.5" fill="#333">RPC list (all reliable): Bow.fire(tf) (authority, call_local; once per shot), World.arrow_hit / set_scores / set_draw_level / show_message (host, call_local), World.report_suicide (any_peer, call_local), Player.snap_back (any_peer, accepted only from the host),</text>
+<text x="32" y="1237" font-size="10.5" fill="#333">Player.request_spawn_point / set_spawn (any_peer), World.request_buy / request_refund / request_skill_state (any_peer), skill request_* and set_* RPCs (see the skills box). Animation, aim IK and the nocked arrow are derived from the synced facts on every peer (D3).</text>
 </svg>

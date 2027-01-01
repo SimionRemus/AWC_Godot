@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlpxtvd3yge5c"]
+
+[ext_resource type="Script" uid="uid://fr3p1edqllou" path="res://Scripts/Skills/draw_strength.gd" id="1_vf0ty"]
+
+[node name="Athlete" type="Node" unique_id=822018000]
+script = ExtResource("1_vf0ty")

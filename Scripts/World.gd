@@ -7,6 +7,7 @@ extends Node3D
 
 var scores:Dictionary = {}
 @onready var scoreboard = $UI/CanvasLayer/GameplayUI/Scoreboard
+@onready var message_label = $UI/CanvasLayer/GameplayUI/Message
 
 @export var start_gold:int=50
 var gold:Dictionary = {}
@@ -147,14 +148,17 @@ func roll_reflexes(shooter_name:String, shot_id:int):
 	for p in get_tree().get_nodes_in_group("Players"):
 		if p.name == shooter_name:
 			continue
-		var lvl:int = skill_level(p.name, "UncannyReflexes")
-		if p.get_node("Skill_tree/Skill_container/UncannyReflexes").roll(lvl):
-			arrow_ignores.rpc(shooter_name, shot_id, p.name)
+		# rolled one after the other: Uncanny Reflexes first, Blur only if it failed
+		for skill in ["UncannyReflexes", "Blur"]:
+			var lvl:int = skill_level(p.name, skill)
+			if p.get_node("Skill_tree/Skill_container/" + skill).roll(lvl):
+				arrow_ignores.rpc(shooter_name, shot_id, p.name, skill)
+				break
 
 func apply_ignores(arrow):
 	var key:String = str(arrow.get_parent().name) + "/" + str(arrow.name)
-	for victim_name in pending_ignores.get(key, []):
-		arrow.ignore_player(victim_name)
+	for v in pending_ignores.get(key, []):
+		arrow.ignore_player(v[0], v[1])
 	pending_ignores.erase(key)
 
 
@@ -165,6 +169,15 @@ func set_cooldown(skill_name:String, seconds:float):
 @rpc("authority","call_local","reliable")
 func set_my_gold(amount:int):
 	my_gold = amount
+
+@rpc("authority","call_local","reliable")
+func show_message(text:String):
+	message_label.text = text
+	message_label.visible = true
+	await get_tree().create_timer(2.0).timeout
+	if message_label.text == text:	# a newer message replaces it, do not hide that one
+		message_label.visible = false
+
 
 @rpc("authority","call_local","reliable")
 func arrow_hit(victim_name:String,shooter_name:String):
@@ -209,18 +222,22 @@ func request_buy(skill_name:String):
 	var levels:Dictionary = skills.get_or_add(id, {})
 	var level:int = levels.get(skill_name, 0)
 	if level >= button.max_level:
+		show_message.rpc_id(id.to_int(), "Already at max level")
 		return
 	var is_child:bool = button.get_parent() is SkillNode
 	if is_child and levels.get(button.get_parent().skill_name, 0) < button.get_parent().max_level:
+		show_message.rpc_id(id.to_int(), "Max the parent skill first")
 		return
 	var cost:int = level + (2 if is_child else 1)
 	var g:int = gold.get(id, start_gold)
 	if g < cost:
+		show_message.rpc_id(id.to_int(), "Not enough gold (need %d)" % cost)
 		return
 	var slot_index:int = -1
 	if button.is_active and level == 0:
 		slot_index = get_slots(id).find("")
 		if slot_index == -1:
+			show_message.rpc_id(id.to_int(), "No free skill slot")
 			return
 
 	gold[id] = g - cost
@@ -228,6 +245,8 @@ func request_buy(skill_name:String):
 	print("[BUY] host: player ",id," bought ",skill_name," level ",level+1," for ",cost," gold, t=",Time.get_ticks_msec()," ms") # TEMP debug
 	push_gold(id)
 	set_skill_level.rpc_id(id.to_int(), skill_name, level + 1)
+	if skill_name == "DrawStrength":
+		set_draw_level.rpc(id, level + 1)
 	if slot_index != -1:
 		get_slots(id)[slot_index] = skill_name
 		set_slot.rpc_id(id.to_int(), slot_index, skill_name)
@@ -243,16 +262,21 @@ func request_refund(skill_name:String):
 	var levels:Dictionary = skills.get_or_add(id, {})
 	var level:int = levels.get(skill_name, 0)
 	if level == 0:
+		show_message.rpc_id(id.to_int(), "Nothing to sell (level 0)")
 		return
 	for child in button.get_children():
 		if child is SkillNode and levels.get(child.skill_name, 0) > 0:
+			show_message.rpc_id(id.to_int(), "Sell the child skill first")
 			return
+
 	var is_child:bool = button.get_parent() is SkillNode
 	var refund:int = level - 1 + (2 if is_child else 1)
 	gold[id] = gold.get(id, start_gold) + refund
 	levels[skill_name] = level - 1
 	push_gold(id)
 	set_skill_level.rpc_id(id.to_int(), skill_name, level - 1)
+	if skill_name == "DrawStrength":
+		set_draw_level.rpc(id, level - 1)
 	if button.is_active and level == 1:
 		var slot_index:int = get_slots(id).find(skill_name)
 		if slot_index != -1:
@@ -268,6 +292,29 @@ func set_skill_level(skill_name:String, level:int):
 	var button = me.skill_tree.find_child(skill_name, true, false)
 	if button is SkillNode:
 		button.level = level
+
+@rpc("authority","call_local","reliable")
+func set_draw_level(player_name:String, level:int):
+	var p = get_node_or_null(player_name)
+	if p != null:
+		p.draw_level = level
+	print("[DRAWLVL] peer ",multiplayer.get_unique_id()," player ",player_name," level ",level) # TEMP debug
+
+@rpc("any_peer","reliable")
+func request_skill_state():
+	if not multiplayer.is_server():
+		return
+	var joiner:int = multiplayer.get_remote_sender_id()
+	for p in get_tree().get_nodes_in_group("Players"):
+		var n:String = p.name
+		set_draw_level.rpc_id(joiner, n, skill_level(n, "DrawStrength"))
+		var skill_vessel = p.get_node("Skill_tree/Skill_container")
+		if skill_vessel.get_node("Hide").active:
+			skill_vessel.get_node("Hide").set_hidden.rpc_id(joiner, true)
+		if skill_vessel.get_node("Disguise").active:
+			skill_vessel.get_node("Disguise").set_disguised.rpc_id(joiner, true, skill_level(n, "Disguise"))
+		if skill_vessel.get_node("Dodge").active:
+			skill_vessel.get_node("Dodge").set_dodging.rpc_id(joiner, true)
 
 @rpc("authority","call_local","reliable")
 func set_slot(index:int, skill_name:String):
@@ -299,9 +346,9 @@ func update_slot_cooldowns():
 			slot.get_node("Time").text = str(ceili(left / 1000.0))
 
 @rpc("authority","call_local","reliable")
-func arrow_ignores(shooter_name:String, shot_id:int, victim_name:String):
+func arrow_ignores(shooter_name:String, shot_id:int, victim_name:String, skill:String):
 	var key:String = shooter_name + "/Arrow_" + str(shot_id)
-	pending_ignores.get_or_add(key, []).append(victim_name)
+	pending_ignores.get_or_add(key, []).append([victim_name, skill])
 	var arrow = get_node_or_null(key)
 	if arrow != null:
 		apply_ignores(arrow)

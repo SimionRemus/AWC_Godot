@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://4kjb0dfvx22i" path="res://_Assets/UI/SkillIcons/ArrowSwap.svg" id="5_ylyn6"]
 [ext_resource type="Texture2D" uid="uid://bv7jl614yqvcl" path="res://_Assets/UI/SkillIcons/Dodge.svg" id="6_nx072"]
 [ext_resource type="Texture2D" uid="uid://byily8vj72gpf" path="res://_Assets/UI/SkillIcons/UncannyReflexes.svg" id="7_ylyn6"]
+[ext_resource type="Texture2D" uid="uid://b1l17sygrk1vo" path="res://_Assets/UI/SkillIcons/DrawStrength.svg" id="12_miy1p"]
 [ext_resource type="PackedScene" uid="uid://corempl65ba8p" path="res://Scenes/Skills/Disguise.tscn" id="16_gccdw"]
 [ext_resource type="PackedScene" uid="uid://d0q2kvr7hbcp0" path="res://Scenes/Skills/Blink.tscn" id="30_g7xpu"]
 [ext_resource type="PackedScene" uid="uid://c75h0avsx3yje" path="res://Scenes/Skills/Hide.tscn" id="31_nx072"]
@@ -13,10 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://cm0nk4cvm3sa3" path="res://Scenes/Skills/Arrow_Swap.tscn" id="33_ylyn6"]
 [ext_resource type="PackedScene" path="res://Scenes/Skills/UncannyReflexes.tscn" id="34_unc"]
 [ext_resource type="PackedScene" uid="uid://iat5smvo0k2e" path="res://Scenes/Skills/Athlete.tscn" id="35_1lhio"]
+[ext_resource type="PackedScene" path="res://Scenes/Skills/Blur.tscn" id="36_blur"]
+[ext_resource type="PackedScene" uid="uid://dlpxtvd3yge5c" path="res://Scenes/Skills/DrawStrength.tscn" id="37_miy1p"]
 [ext_resource type="Texture2D" uid="uid://ewar2wc7rnk8" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
-[ext_resource type="Texture2D" uid="uid://bi6146id5xg2r" path="res://_Assets/UI/SkillIcons/NotImplemented/Blur.svg" id="icon_Blur"]
+[ext_resource type="Texture2D" uid="uid://cm5n73pi7dfcm" path="res://_Assets/UI/SkillIcons/Blur.svg" id="icon_Blur"]
 [ext_resource type="Texture2D" uid="uid://cfonmp474ttha" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
-[ext_resource type="Texture2D" uid="uid://dmbimiheero7g" path="res://_Assets/UI/SkillIcons/NotImplemented/DrawStrength.svg" id="icon_DrawStrength"]
 [ext_resource type="Texture2D" uid="uid://bsjiti37byxfv" path="res://_Assets/UI/SkillIcons/NotImplemented/EldritchSight.svg" id="icon_EldritchSight"]
 [ext_resource type="Texture2D" uid="uid://be0l05vpcrra" path="res://_Assets/UI/SkillIcons/NotImplemented/EnsnaringShot.svg" id="icon_EnsnaringShot"]
 [ext_resource type="Texture2D" uid="uid://c723nhe2nmsrr" path="res://_Assets/UI/SkillIcons/NotImplemented/EtherealShot.svg" id="icon_EtherealShot"]
@@ -213,9 +215,9 @@ skill_name = "ExplosiveShot"
 [node name="DrawStrength" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer" unique_id=353521661 instance=ExtResource("2_of2qv")]
 layout_mode = 2
 tooltip_text = "Draw Strength:
-Arrow speed is increased by (1.5,2,2.5)"
+Arrow speed is multiplied by (1.5/2/2.5)"
 disabled = false
-texture_normal = ExtResource("icon_DrawStrength")
+texture_normal = ExtResource("12_miy1p")
 skill_name = "DrawStrength"
 
 [node name="PiercingShot" parent="UI_skill_tree/MarginContainer/SkillTree/Marskmanship/GridContainer/DrawStrength" unique_id=1826909724 instance=ExtResource("2_of2qv")]
@@ -430,5 +432,11 @@ skill_name = "ArrowSwap"
 [node name="UncannyReflexes" parent="Skill_container" unique_id=1404537976 instance=ExtResource("34_unc")]
 skill_name = "UncannyReflexes"
 
+[node name="Blur" parent="Skill_container" unique_id=1404537977 instance=ExtResource("36_blur")]
+skill_name = "Blur"
+
 [node name="Athlete" parent="Skill_container" unique_id=822018000 instance=ExtResource("35_1lhio")]
 skill_name = "Athlete"
+
+[node name="DrawStrength" parent="Skill_container" unique_id=2006914263 instance=ExtResource("37_miy1p")]
+skill_name = "DrawStrength"

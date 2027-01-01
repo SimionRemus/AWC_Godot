@@ -1,6 +1,6 @@
 # Gold economy (design rules and numbers)
 
-Status (2026-12-28): gold, streak reward, suicide penalty, prices, buying, refunds and the parent rule are implemented and host-validated (see "Implemented" below). Not implemented: the hotkey bar / slots, the Marcantilism skills, match setup and the vote. Rules come from the owner (2026-12-18). Skill facts come from `docs/skill-tree.svg`.
+Status (2027-01-01): gold, streak reward, suicide penalty, prices, buying, refunds, the parent rule, the hotkey slots and the purchase UI (prices on buttons, refusal messages) are implemented and host-validated (see "Implemented" below). Not implemented: the Marcantilism skills, match setup and the vote. Rules come from the owner (2026-12-18). Skill facts come from `docs/skill-tree.svg`.
 
 ## Rules
 - Gold is separate from `score`. `score` counts kills and is the end-of-match trigger (first to X). Gold is a spendable balance.
@@ -90,7 +90,7 @@ Payback in kills (cost / expected gain) for Greed Is Good: level 1 about 2 norma
 - ~~Host-computed gold, streak, score (D1/D2).~~ Done 2026-12-28.
 - ~~Kill plane or y-limit check to detect suicide by falling.~~ Done (`kill_height` -30 m).
 - Streak announcements (double kill, triple kill, ...), later.
-- Skill purchase UI: costs on buttons, "not enough gold" feedback, bar slots, blocked purchase when the bar is full. (A plain gold counter exists on the HUD.)
+- ~~Skill purchase UI: costs on buttons, "not enough gold" feedback, bar slots, blocked purchase when the bar is full.~~ Done 2027-01-01 (see below). A plain gold counter exists on the HUD; making the gold and scoreboard look nicer is postponed.
 
 ## Implemented (2026-12-28)
 - Host-only state in `World.gd`: `gold`, `streak`, `skills` (player -> skill -> level). Missing entries count as `start_gold` (export on the World root; set to 50 in `World.tscn` for testing, the design value is 1).
@@ -98,3 +98,10 @@ Payback in kills (cost / expected gain) for Greed Is Good: level 1 about 2 norma
 - The host sends each player only their own balance (`set_my_gold`, by `rpc_id`); the HUD label `Gold` shows it.
 - Left click on a skill asks the host (`request_buy`), right click asks for a refund (`request_refund`). The host checks the price, the gold, the max level, the parent rule (child needs its parent at 3/3; a parent cannot be refunded while a child has points), changes the gold and answers with `set_skill_level`. A refused click does nothing visible yet.
 - Tests: `dev/buy_test.gd` (prices, refunds, rules) and the gold checks in `dev/watch_death.gd` (`aimkill`, `hostkill`, `suicide`, `streak`).
+
+## Implemented (2026-12-29 to 2027-01-01)
+- Hotkey slots (host-owned, `World.slots`, pushed with `set_slot`): a bought active skill takes the first free slot, a refund to 0 empties it without shifting, buying is refused when all 4 slots are full (checked before gold is taken). Actives are the tree buttons with `is_active` ticked.
+- Refused clicks now answer the owner with `World.show_message` (shown for 2 s in `GameplayUI/Message`): already at max level, parent skill not maxed, not enough gold (shows the price), no free skill slot, nothing to sell (level 0), child skill still has points. Locked child buttons still send their click so the host can explain.
+- Each skill button shows its next price (`Price` label, gold, for example `2●`), computed by the button with the same rule as the host (`level + 1` for roots, `level + 2` for children) and hidden at max level. Display only; the host computes the real price.
+- Skills with code: actives Disguise, Blink, Hide, Dodge, Arrow Swap; passives Athlete, Uncanny Reflexes, Blur, Draw Strength. Marcantilism skills have no code yet.
+- `start_gold` is still 50 in `World.tscn` for testing; set it back to 1 before a real match.

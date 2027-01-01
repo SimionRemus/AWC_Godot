@@ -52,3 +52,9 @@ inclusion: always
 ## Update 2026-12-24: synced gameplay facts (D3 steps 1-6 done; the "Not synced ... `aiming`, `is_dead`" bullet above is outdated)
 - `Player` exports `on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead` (On Change, reliable, Spawn on). Remote copies run `_physics_process` but return early, so everything remote peers need comes from these facts. `AnimationDriver.update_synced()` derives all AnimationTree conditions from them on every peer; the 15 old animation-parameter rows were removed from the synchronizer. Still replicated: position, rotations, `Nocked_arrow:visible`, name/score text, and (until step 7) the `Aim`/`NotAim` conditions. `aiming` is still set by the `updateAim` RPC only (step 7 replaces it).
 - Rule: AnimationTree transitions must be driven by levels read at evaluation time. A one-physics-tick pulse is lost when several physics ticks run per rendered frame (30 fps is enough); this caused the stuck falling/dance/death animations.
+
+## Update 2027-01-01: passives, late joiners, feedback (see `docs/architecture.md` for the full text)
+- Passives now coded: Athlete, Uncanny Reflexes, Blur (rolled after Uncanny), Draw Strength (host sends the level to all peers with `World.set_draw_level`, stored in `Player.draw_level`, not synced by the synchronizer). Arrow speed is `Bow.base_speed` x the Draw Strength multiplier.
+- Late joiners: `Player.set_spawn` -> `World.request_skill_state` on the host -> per-player `set_draw_level` / `set_hidden` / `set_disguised` / `set_dodging` with `rpc_id(joiner, ...)`.
+- Refused buys/sells answer with `World.show_message`. Skill buttons show the next price (`Price` label).
+- Rule: a ray query against the forest map can return `collider = null` (ProtonScatter's raw physics body); always guard it.
