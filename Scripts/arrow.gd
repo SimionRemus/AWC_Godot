@@ -1,10 +1,13 @@
 extends RigidBody3D
 
-
 @export var arrow_speed:float
 var hit_something:bool=false
 var player:Node3D
 const tip_offset:float=0.3828
+
+var ignored:Array[String]=[]
+@export var pass_radius:float=0.4	# tip-to-body distance (m) that counts as "passing through" an ignored player
+var passed:Array[String]=[]
 
 #var gravity:float =ProjectSettings.get_setting("physics/3d/default_gravity")
 # Called when the node enters the scene tree for the first time.
@@ -33,13 +36,30 @@ func _integrate_forces(state):
 		state.angular_velocity=Vector3.ZERO
 		call_deferred("stick_to",hit.collider)
 
+func _physics_process(_delta):
+	if hit_something or ignored.is_empty():
+		return
+	var tip=global_position+global_transform.basis.y*tip_offset
+	for n in ignored:
+		if passed.has(n):
+			continue
+		var victim=get_node_or_null("/root/World/"+n)
+		if victim==null:
+			continue
+		var closest=Geometry3D.get_closest_point_to_segment(tip,victim.global_position+Vector3(0,0.3,0),victim.global_position+Vector3(0,1.6,0))
+		if closest.distance_to(tip)<pass_radius:
+			passed.append(n)
+			victim.get_node("Skill_tree/Skill_container/UncannyReflexes").play_fx()
+
+
 func stick_to(body):
 	freeze=true
 	top_level=false
 	reparent(body)
 
-
 func _on_body_entered(body):
+	if ignored.has(str(body.name)):
+		return
 	if hit_something:
 		return
 	hit_something=true
@@ -75,8 +95,13 @@ func attach_to_bone(victim):
 	reparent(holder,false)
 	transform=bone_global.affine_inverse()*arrow_global
 
-
-
 func _on_timer_timeout():
 	if(hit_something==false):
 		queue_free()
+
+func ignore_player(victim_name:String):
+	var victim=get_node_or_null("/root/World/"+victim_name)
+	if victim==null:
+		return
+	ignored.append(victim_name)
+	add_collision_exception_with(victim)

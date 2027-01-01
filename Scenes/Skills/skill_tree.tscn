@@ -2,14 +2,17 @@
 
 [ext_resource type="Script" uid="uid://b6eai42u1p4ln" path="res://Scripts/Skills/skill_tree.gd" id="1_k2y27"]
 [ext_resource type="PackedScene" uid="uid://v45eqi828xw3" path="res://Scenes/Skills/base_skill_button.tscn" id="2_of2qv"]
+[ext_resource type="Texture2D" uid="uid://cmt37yfnyldcg" path="res://_Assets/UI/SkillIcons/Athlete.svg" id="3_o42uo"]
 [ext_resource type="Texture2D" uid="uid://4kjb0dfvx22i" path="res://_Assets/UI/SkillIcons/ArrowSwap.svg" id="5_ylyn6"]
 [ext_resource type="Texture2D" uid="uid://bv7jl614yqvcl" path="res://_Assets/UI/SkillIcons/Dodge.svg" id="6_nx072"]
+[ext_resource type="Texture2D" uid="uid://byily8vj72gpf" path="res://_Assets/UI/SkillIcons/UncannyReflexes.svg" id="7_ylyn6"]
 [ext_resource type="PackedScene" uid="uid://corempl65ba8p" path="res://Scenes/Skills/Disguise.tscn" id="16_gccdw"]
 [ext_resource type="PackedScene" uid="uid://d0q2kvr7hbcp0" path="res://Scenes/Skills/Blink.tscn" id="30_g7xpu"]
 [ext_resource type="PackedScene" uid="uid://c75h0avsx3yje" path="res://Scenes/Skills/Hide.tscn" id="31_nx072"]
 [ext_resource type="PackedScene" uid="uid://d0fd64mjx684k" path="res://Scenes/Skills/Dodge.tscn" id="32_nx072"]
 [ext_resource type="PackedScene" uid="uid://cm0nk4cvm3sa3" path="res://Scenes/Skills/Arrow_Swap.tscn" id="33_ylyn6"]
-[ext_resource type="Texture2D" uid="uid://ddvghmocacugx" path="res://_Assets/UI/SkillIcons/NotImplemented/Athlete.svg" id="icon_Athlete"]
+[ext_resource type="PackedScene" path="res://Scenes/Skills/UncannyReflexes.tscn" id="34_unc"]
+[ext_resource type="PackedScene" uid="uid://iat5smvo0k2e" path="res://Scenes/Skills/Athlete.tscn" id="35_1lhio"]
 [ext_resource type="Texture2D" uid="uid://ewar2wc7rnk8" path="res://_Assets/UI/SkillIcons/Blink.svg" id="icon_Blink"]
 [ext_resource type="Texture2D" uid="uid://bi6146id5xg2r" path="res://_Assets/UI/SkillIcons/NotImplemented/Blur.svg" id="icon_Blur"]
 [ext_resource type="Texture2D" uid="uid://cfonmp474ttha" path="res://_Assets/UI/SkillIcons/Disguise.svg" id="icon_Disguise"]
@@ -32,7 +35,6 @@
 [ext_resource type="Texture2D" uid="uid://cjt2ndutfs7ay" path="res://_Assets/UI/SkillIcons/NotImplemented/Quickdraw.svg" id="icon_Quickdraw"]
 [ext_resource type="Texture2D" uid="uid://7al8n4fsh4ip" path="res://_Assets/UI/SkillIcons/NotImplemented/Quickshot.svg" id="icon_Quickshot"]
 [ext_resource type="Texture2D" uid="uid://bfmps32oxs05m" path="res://_Assets/UI/SkillIcons/NotImplemented/SoundDecoy.svg" id="icon_SoundDecoy"]
-[ext_resource type="Texture2D" uid="uid://u4jq7io3g8ha" path="res://_Assets/UI/SkillIcons/NotImplemented/UncannyReflexes.svg" id="icon_UncannyReflexes"]
 
 [node name="Skill_tree" type="Control" unique_id=1645059419]
 layout_mode = 3
@@ -105,7 +107,7 @@ size_flags_vertical = 3
 tooltip_text = "Athlete: 
 Increase movement and sprint speed by X*(1.1, 1.25, 1.5)  (TBD)"
 disabled = false
-texture_normal = ExtResource("icon_Athlete")
+texture_normal = ExtResource("3_o42uo")
 skill_name = "Athlete"
 
 [node name="Blink" parent="UI_skill_tree/MarginContainer/SkillTree/Mobility/GridContainer" unique_id=776216221 instance=ExtResource("2_of2qv")]
@@ -146,7 +148,7 @@ layout_mode = 2
 tooltip_text = "Uncanny Reflexes:
 Has a chance of (3%/7%/10%) of not being killed when hit"
 disabled = false
-texture_normal = ExtResource("icon_UncannyReflexes")
+texture_normal = ExtResource("7_ylyn6")
 skill_name = "UncannyReflexes"
 
 [node name="Marskmanship" type="Label" parent="UI_skill_tree/MarginContainer/SkillTree" unique_id=1366335820]
@@ -424,3 +426,9 @@ skill_name = "Dodge"
 
 [node name="ArrowSwap" parent="Skill_container" unique_id=409100033 instance=ExtResource("33_ylyn6")]
 skill_name = "ArrowSwap"
+
+[node name="UncannyReflexes" parent="Skill_container" unique_id=1404537976 instance=ExtResource("34_unc")]
+skill_name = "UncannyReflexes"
+
+[node name="Athlete" parent="Skill_container" unique_id=822018000 instance=ExtResource("35_1lhio")]
+skill_name = "Athlete"

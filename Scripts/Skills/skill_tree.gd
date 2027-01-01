@@ -2,7 +2,7 @@ extends Control
 class_name SkillTree
 
 @onready var player = $".."
-#Skill buttons:
+#Active Skill Buttons:
 @onready var skill_disguise = $Skill_container/Disguise
 @onready var disguise_button = $UI_skill_tree/MarginContainer/SkillTree/Deception/GridContainer/Disguise
 @onready var skill_blink = $Skill_container/Blink

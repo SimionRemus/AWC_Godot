@@ -19,11 +19,14 @@ var skills:Dictionary = {}
 var slots:Dictionary = {}	# host only: player id -> Array of skill names, "" = empty slot
 var my_slots:Array = []	# this peer's own slots, pushed by the host
 @onready var slot_bar = $UI/CanvasLayer/GameplayUI/SlotBar
+var my_levels:Dictionary = {}	# owner copy: skill name -> level, filled by set_skill_level
+
 
 var cooldowns:Dictionary = {}	# host only: player id -> {skill name: ready time in ms, host clock}
 var my_cooldowns:Dictionary = {}	# this peer's own: skill name -> ready time in ms, local clock
 var my_cooldown_len:Dictionary = {}	# this peer's own: skill name -> full cooldown length in ms (for the slot shade)
 
+var pending_ignores:Dictionary = {}	# "shooter/Arrow_id" -> victim names, filled by verdicts, consumed by apply_ignores
 
 
 var spawn_point_array:Array[Node]
@@ -138,12 +141,26 @@ func start_my_cooldown(skill_name:String, seconds:float):
 	my_cooldowns[skill_name] = Time.get_ticks_msec() + int(seconds * 1000)
 	my_cooldown_len[skill_name] = int(seconds * 1000)
 
+func roll_reflexes(shooter_name:String, shot_id:int):
+	if not multiplayer.is_server():
+		return
+	for p in get_tree().get_nodes_in_group("Players"):
+		if p.name == shooter_name:
+			continue
+		var lvl:int = skill_level(p.name, "UncannyReflexes")
+		if p.get_node("Skill_tree/Skill_container/UncannyReflexes").roll(lvl):
+			arrow_ignores.rpc(shooter_name, shot_id, p.name)
+
+func apply_ignores(arrow):
+	var key:String = str(arrow.get_parent().name) + "/" + str(arrow.name)
+	for victim_name in pending_ignores.get(key, []):
+		arrow.ignore_player(victim_name)
+	pending_ignores.erase(key)
+
 
 @rpc("authority","call_local","reliable")
 func set_cooldown(skill_name:String, seconds:float):
 	start_my_cooldown(skill_name, seconds)
-
-
 
 @rpc("authority","call_local","reliable")
 func set_my_gold(amount:int):
@@ -164,7 +181,6 @@ func arrow_hit(victim_name:String,shooter_name:String):
 		gold[shooter_name] = gold.get(shooter_name, start_gold) + reward
 		streak[victim_name] = 0
 		push_gold(shooter_name)
-
 
 @rpc("authority","call_local","reliable")
 func set_scores(new_scores:Dictionary):
@@ -216,7 +232,6 @@ func request_buy(skill_name:String):
 		get_slots(id)[slot_index] = skill_name
 		set_slot.rpc_id(id.to_int(), slot_index, skill_name)
 
-
 @rpc("any_peer","call_local","reliable")
 func request_refund(skill_name:String):
 	if not multiplayer.is_server():
@@ -244,10 +259,9 @@ func request_refund(skill_name:String):
 			get_slots(id)[slot_index] = ""
 			set_slot.rpc_id(id.to_int(), slot_index, "")
 
-
-
 @rpc("authority","call_local","reliable")
 func set_skill_level(skill_name:String, level:int):
+	my_levels[skill_name] = level
 	var me = get_node_or_null(str(multiplayer.get_unique_id()))
 	if me == null:
 		return
@@ -283,3 +297,11 @@ func update_slot_cooldowns():
 			slot.get_node("Shade").visible = true
 			slot.get_node("Shade").value = float(left) / total
 			slot.get_node("Time").text = str(ceili(left / 1000.0))
+
+@rpc("authority","call_local","reliable")
+func arrow_ignores(shooter_name:String, shot_id:int, victim_name:String):
+	var key:String = shooter_name + "/Arrow_" + str(shot_id)
+	pending_ignores.get_or_add(key, []).append(victim_name)
+	var arrow = get_node_or_null(key)
+	if arrow != null:
+		apply_ignores(arrow)

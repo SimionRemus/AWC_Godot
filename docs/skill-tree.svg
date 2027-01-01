@@ -7,10 +7,10 @@
 <text x="24" y="116" font-size="12" fill="#333">Open with Tab in game. 26 skills in 5 categories (21 root + 5 child). Buying an active skill puts it in the first free slot of the 4-slot hotkey bar (keys Trigger_Skill_1..4); a refund to 0 empties its slot.</text>
 <rect x="24" y="142" width="300" height="28" rx="6" fill="#2f6f9f"/>
 <text x="174.0" y="161" font-size="15" font-weight="bold" fill="#fff" text-anchor="middle">Mobility</text>
-<rect x="24" y="176" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
-<rect x="24" y="176" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<rect x="24" y="176" width="300" height="74" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3"/>
+<rect x="24" y="176" width="300" height="22" rx="6" fill="#1a9a3a" opacity="0.18"/>
 <text x="32" y="192" font-size="13" font-weight="bold" fill="#222">Athlete</text>
-<text x="316" y="192" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="316" y="192" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
 <text x="32" y="214" font-size="11" fill="#333">Increase movement and sprint speed by</text>
 <text x="32" y="228" font-size="11" fill="#333">X*(1.1, 1.25, 1.5). (TBD)</text>
 <rect x="24" y="262" width="300" height="74" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3"/>
@@ -33,10 +33,10 @@
 <text x="316" y="466" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
 <text x="32" y="488" font-size="11" fill="#333">Arrows pass through you for 1*(1, 1.5, 2) s</text>
 <text x="32" y="502" font-size="11" fill="#333">(blue tint). Cooldown 25 s.</text>
-<rect x="24" y="536" width="300" height="74" rx="6" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.5"/>
-<rect x="24" y="536" width="300" height="22" rx="6" fill="#2f6f9f" opacity="0.18"/>
+<rect x="24" y="536" width="300" height="74" rx="6" fill="#ffffff" stroke="#1a9a3a" stroke-width="3"/>
+<rect x="24" y="536" width="300" height="22" rx="6" fill="#1a9a3a" opacity="0.18"/>
 <text x="32" y="552" font-size="13" font-weight="bold" fill="#222">Uncanny Reflexes</text>
-<text x="316" y="552" font-size="10" text-anchor="end" fill="#555">levels 0/3</text>
+<text x="316" y="552" font-size="10" text-anchor="end" fill="#1a7a2a">levels 0/3  |  IMPLEMENTED</text>
 <text x="32" y="574" font-size="11" fill="#333">Has a chance of (3%/7%/10%) of not being</text>
 <text x="32" y="588" font-size="11" fill="#333">killed when hit.</text>
 <rect x="342" y="142" width="300" height="28" rx="6" fill="#9f4f2f"/>

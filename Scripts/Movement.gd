@@ -24,6 +24,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 @onready var ray_cast_3d = $"../RayCast3D"
 @onready var collShape = $"../CollisionShape3D"
 @onready var collShapeCrouch = $"../CollisionShape3D_crouch"
+@onready var athlete = $"../Skill_tree/Skill_container/Athlete"
 
 ### host_check vars (used to prevent teleportation)
 @export var check_interval:float=1.0
@@ -39,10 +40,10 @@ var grace_until_ms:int=0
 func update(delta)->Vector2:
 	var dancing:bool = player.is_dancing()
 	var locked:bool = player.is_dead or dancing
-
+	var athlete_mult:float=athlete.get_mult(get_node("/root/World").my_levels.get("Athlete",0))
 	player.crouch_raycast=ray_cast_3d.is_colliding()
 	if Input.is_action_pressed("Crouch") and not dancing:
-		currentSpeed=crouchSpeed
+		currentSpeed=crouchSpeed*athlete_mult
 		head.position.y=lerp(head.position.y,1.8-crouchDepth,delta*lerp_speed)
 		head.position.z=lerp(head.position.z,-0.35,delta*lerp_speed)
 		collShape.disabled=true
@@ -53,9 +54,9 @@ func update(delta)->Vector2:
 		head.position.y=lerp(head.position.y,1.8,delta*lerp_speed)
 		head.position.z=lerp(head.position.z,0.0,delta*lerp_speed)
 		if Input.is_action_pressed("Sprint"):
-			currentSpeed=runSpeed
+			currentSpeed=runSpeed*athlete_mult
 		else:
-			currentSpeed=walkSpeed
+			currentSpeed=walkSpeed*athlete_mult
 
 	if not player.is_on_floor():
 		player.velocity.y -= gravity * delta
@@ -126,7 +127,8 @@ func host_check(delta):
 	var moved:Vector3=player.position-last_good_pos
 	var horizontal:float=Vector2(moved.x,moved.z).length()/check_timer
 	var vertical:float=moved.y/check_timer
-	if horizontal>default_runSpeed*speed_margin or vertical>default_jumpVelocity*speed_margin or vertical<-max_fall_speed:
+	var athlete_mult:float=athlete.get_mult(get_node("/root/World").skill_level(player.name,"Athlete"))
+	if horizontal>default_runSpeed*athlete_mult*speed_margin or vertical>default_jumpVelocity*speed_margin or vertical<-max_fall_speed:
 		print("[PLAUSIBILITY] player ",player.name," moved ",moved," in ",check_timer," s (h ",horizontal," m/s, v ",vertical," m/s)")
 		player.snap_back.rpc_id(player.name.to_int(), last_good_pos)
 		grace_until_ms=now+respawn_grace_ms

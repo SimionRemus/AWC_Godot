@@ -11,6 +11,8 @@ var aiming_sound_started:bool=false
 var shooting_sound_started:bool=false
 var arrow_scene=preload("res://Scenes/arrow.tscn")
 var last_arrow:Node3D
+var shot_counter:int=0	# owner only: id of the next shot
+
 
 
 @onready var ap_nock = $"../AP_container/AP_nock"
@@ -36,7 +38,7 @@ func cancel_aim():
 	aiming=false
 	aim_ik.stop()
 
-func shoot_arrow(tf:Transform3D):
+func shoot_arrow(tf:Transform3D, shot_id:int=0):
 	if player.pause_mouse_movement:
 		return
 	if (ap_release.playing==false and shooting_sound_started==false):
@@ -44,8 +46,13 @@ func shoot_arrow(tf:Transform3D):
 		shooting_sound_started=true
 	var arrow=arrow_scene.instantiate()
 	arrow.set_multiplayer_authority(player.name.to_int())
+	arrow.name="Arrow_"+str(shot_id)
+	get_node("/root/World").roll_reflexes(player.name, shot_id)
 	player.add_collision_exception_with(arrow)
+
 	player.add_child(arrow,true)
+	get_node("/root/World").apply_ignores(arrow)
+
 	last_arrow=arrow
 	arrow.global_transform=tf
 	arrow.arrow_speed=10
@@ -56,6 +63,8 @@ func shoot_arrow(tf:Transform3D):
 	aiming=false
 	aim_ik.stop()
 	general_skeleton.clear_bones_global_pose_override()
+	print("[ARROW] ", player.name, "/", arrow.name)
+
 
 func _on_reload_timer():
 	await reload_timer.timeout
@@ -89,5 +98,5 @@ func update_aim_state():
 
 
 @rpc("reliable","authority","call_local")
-func fire(tf:Transform3D):
-	shoot_arrow(tf)
+func fire(tf:Transform3D, shot_id:int):
+	shoot_arrow(tf, shot_id)

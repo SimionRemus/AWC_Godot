@@ -5,7 +5,7 @@ This describes how the game works today (Godot 4.7, after the 4.1 upgrade; updat
 ## Detailed diagrams
 
 - [architecture-detail.svg](architecture-detail.svg): every script and node group, with the calls, signals, RPCs and replication between them.
-- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which ones have code (Blink, Disguise, Hide, Dodge, Arrow Swap).
+- [skill-tree.svg](skill-tree.svg): the 26 skills defined in `skill_tree.tscn`, their levels, descriptions and which ones have code (Blink, Disguise, Hide, Dodge, Arrow Swap, Uncanny Reflexes, Athlete).
 
 ## Scene and node layout (overview)
 
@@ -46,7 +46,8 @@ flowchart TD
 - Each player node is named after its peer id. `_enter_tree` sets the multiplayer authority to that id, so **each client simulates its own movement** and the `MultiplayerSynchronizer` sends it to the others.
 - The synchronizer replicates position, rotation, head pitch, the name label text and seven gameplay facts (`on_floor`, `input_dir`, `crouching`, `sprinting`, `dancing`, `is_dead` on `Player`, `aiming` on `Bow`; On Change and reliable). Every peer derives its AnimationTree conditions, the aim IK and the nocked arrow from those facts (`AnimationDriver.update_synced()`, `Bow.update_aim_state()`; D3, done 2026-12-28).
 - **Combat RPCs** (phase 4, done 2026-12-28; all reliable and event-driven):
-	- `Bow.fire(tf)` (authority, call_local): the shooter sends the arrow's start `Transform3D` once per shot; every peer spawns a local arrow from it, so all copies start at the same place.
+	- `Bow.fire(tf, shot_id)` (authority, call_local): the shooter sends the arrow's start `Transform3D` and a per-shooter counter (`Bow.shot_counter`) once per shot; every peer spawns a local arrow from it, named `Arrow_<shot_id>` under the shooter, so all copies start at the same place and have the same node name.
+	- `World.arrow_ignores(shooter, shot_id, victim)` (authority = host, call_local): Uncanny Reflexes verdict, see the skills list. Stored in `World.pending_ignores` when it arrives before that peer has spawned the arrow, applied by `World.apply_ignores` from `Bow.shoot_arrow`.
 	- `World.arrow_hit(victim, shooter)` (authority = host, call_local): only the host's arrow copy decides a player hit; this RPC sets `is_dead` on every peer and adds 1 to the shooter's score. A hit on an already dead player is ignored.
 	- `World.report_suicide()` (any_peer, call_local): the owner sends it when it kills itself (`L` key or falling below `kill_height`); the host subtracts 1 from the sender's score. The sender id comes from the network layer, so a client cannot change someone else's score.
 	- `World.set_scores(dict)` (authority = host, call_local): the host pushes the whole score dictionary after every change, and to each new peer on `peer_connected` (late joiners).
@@ -69,6 +70,9 @@ flowchart TD
 	- **Hide** (cooldown 15 s): invisible to the others for 3 / 4.5 / 6 s at full speed (arrows still hit, the start sound is positional). Ends early on aim, dance, death or Disguise.
 	- **Dodge** (cooldown 25 s): for 1 / 1.5 / 2 s the player's collision layer is 0 on every peer, so arrows (own layer 10) fly through and the player cannot be hit; a blue overlay tints the mesh. Aiming, shooting and moving still work. Other players also walk through the dodger.
 	- **Arrow Swap** (cooldown 30 / 20 / 10 s by level, child of Blink): the key teleports the owner to the tip of their latest arrow (`Bow.last_arrow`), flying or lodged, at any distance. The host reads its own copy of that arrow, searches back along the arrow's line (up to 2.5 m) for a spot where the capsule fits (Blink's `is_free`/`is_inside`), then sends `apply_swap` to the owner. Refused when the arrow no longer exists, the shooter is dead or dancing. `last_arrow` is cleared while `is_dead`.
+	- **Passive skills** (no slot, no key; bought and refunded like the others). Each has a node under `Skill_container` that holds its tunables and effect. The host reads the level from `World.skills`; the owner's own copy reads `World.my_levels` (filled by `set_skill_level`).
+	- **Uncanny Reflexes** (3 / 7 / 10 % per arrow): when a shot is created, the host (only) rolls once for every other player in `World.roll_reflexes` using `UncannyReflexes.roll(level)`, and broadcasts `arrow_ignores`. Each peer then calls `add_collision_exception_with(victim)` on its own arrow copy, so the arrow flies on with no damage and stays valid for Arrow Swap. When the arrow's tip passes within `pass_radius` (0.4 m) of the victim, `play_fx()` flashes the victim gold on that peer. The host's `_on_body_entered` also ignores victims in the arrow's `ignored` list. The chance per hit equals the table value because the roll only matters if the arrow reaches that player.
+	- **Athlete** (walk, sprint and crouch speed x 1.1 / 1.25 / 1.5, table in `Athlete.mult_by_level`): applied by the owner in `Movement.update`; the host's plausibility check (`Movement.host_check`) scales its horizontal limit with the host's record of the level.
 6. `P` starts a taunt (dance). It is refused while crouched. While it plays (about 20 s), movement, jump, mouse look, aiming, shooting and skills are blocked. Starting a dance ends an active Disguise or Hide.
 7. Under a low roof (crouch ray hits) you stay crouched, cannot aim, shoot or stand up in the animation.
 
@@ -77,7 +81,7 @@ flowchart TD
 | Script | Role | Lines |
 |---|---|---|
 | `Scripts/Player.gd` | player root: shared state (`is_dead`, `disable_movement`, `crouch_raycast`, synced facts), pause and skill-tree toggle, Aim input and the `fire` RPC call, suicide report, `snap_back` RPC, per-frame call order in `_physics_process`, fall kill, respawn, spawn RPCs, `is_dancing()` / `is_crouching()` | ~270 |
-| `Scripts/Bow.gd` | child node `Bow`: aim state, draw time, reload, nocked arrow, IK start/stop, `shoot_arrow`, synced `aiming`, `update_aim_state()` (IK, `Aim`/`NotAim`, nocked arrow, on every peer), RPC `fire(tf)`, `can_shoot()`, `cancel_aim()`, aim sound | ~110 |
+| `Scripts/Bow.gd` | child node `Bow`: aim state, draw time, reload, nocked arrow, IK start/stop, `shoot_arrow`, synced `aiming`, `update_aim_state()` (IK, `Aim`/`NotAim`, nocked arrow, on every peer), RPC `fire(tf, shot_id)`, `can_shoot()`, `cancel_aim()`, aim sound | ~110 |
 | `Scripts/Movement.gd` | child node `Movement`: mouse look, speeds, crouch collider and head height, gravity, jump, `update(delta)` returns the input direction, `apply_lock()`, host-side `host_check()` (plausibility check) | ~140 |
 | `Scripts/animation_driver.gd` | child node `AnimationDriver`: `update_synced()` derives every AnimationTree condition from the synced facts on all peers; `update(crouching)` (owner only) arms the dance request | ~45 |
 | `Scripts/arrow.gd` | arrow flight (turn along velocity, ray from the tip), world sticking, bone attachment on player hits; on the host a player hit calls `World.arrow_hit` | ~80 |
@@ -85,7 +89,7 @@ flowchart TD
 | `Scripts/Autoloads/Signal_Router.gd` | relays pause/unpause/disguise signals | ~30 |
 | `Scripts/World.gd` | places new players at free spawn points, stage switch, menu animation, host-owned `scores` with RPCs `arrow_hit` / `report_suicide` / `set_scores`, scoreboard text | ~100 |
 | `Scripts/MainMenu.gd`, `PlayMenu.gd`, `OptionsMenu.gd`, `Environ_Options.gd`, `UI/*` | menus and settings | small |
-| `Scripts/Skills/*` | skill tree buttons (`base_skill_button.gd`, `is_active` flag), `skill_tree.gd` (slot keys -> `use_slot`), `BaseSkill` (`skill_name`, `cooldown`), `Blink`, `Disguise`, `Hide`, `Dodge`, `arrow_swap.gd`. Active-skill pattern: the owner calls `try_use(level)`, the host checks level (`World.skills`), cooldown and state and starts the cooldown (`World.start_cooldown` -> `set_cooldown` to the owner); Disguise, Hide and Dodge are then broadcast by the host (`set_disguised` / `set_hidden` / `set_dodging`, accepted only from peer 1); Arrow Swap sends only the owner `apply_swap(dest)` and ended by the host's per-frame check; Blink teleports first and the host accepts it or snaps back | small |
+| `Scripts/Skills/*` | skill tree buttons (`base_skill_button.gd`, `is_active` flag), `skill_tree.gd` (slot keys -> `use_slot`), `BaseSkill` (`skill_name`, `cooldown`), `Blink`, `Disguise`, `Hide`, `Dodge`, `arrow_swap.gd`, passives `UncannyReflexes` and `Athlete`. Active-skill pattern: the owner calls `try_use(level)`, the host checks level (`World.skills`), cooldown and state and starts the cooldown (`World.start_cooldown` -> `set_cooldown` to the owner); Disguise, Hide and Dodge are then broadcast by the host (`set_disguised` / `set_hidden` / `set_dodging`, accepted only from peer 1); Arrow Swap sends only the owner `apply_swap(dest)` and ended by the host's per-frame check; Blink teleports first and the host accepts it or snaps back | small |
 
 ## Player components (D4, done 2026-12-22)
 

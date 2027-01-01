@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://iat5smvo0k2e"]
+
+[ext_resource type="Script" uid="uid://c3xbxg42ioe2a" path="res://Scripts/Skills/Athlete.gd" id="1_0np3r"]
+
+[node name="Athlete" type="Node" unique_id=822018000]
+script = ExtResource("1_0np3r")

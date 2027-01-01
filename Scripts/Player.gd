@@ -85,7 +85,8 @@ func _input(event):
 	if Input.is_action_just_pressed("Aim") or Input.is_action_just_released("Aim"):
 		bow.aiming=Input.is_action_pressed("Aim") and not pause_mouse_movement and not crouch_raycast and not is_dancing()
 	if Input.is_action_just_pressed("Shoot") and bow.can_shoot():
-		bow.rpc("fire",bow.nocked_arrow.global_transform)
+		bow.shot_counter+=1
+		bow.rpc("fire",bow.nocked_arrow.global_transform, bow.shot_counter)
 	if Input.is_action_just_pressed("ToggleMouseCaptured"):
 		if mouse_mode_captured:
 			Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)

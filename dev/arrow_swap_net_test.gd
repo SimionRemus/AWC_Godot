@@ -58,7 +58,8 @@ func basis_along(dir: Vector3) -> Basis:
 	return Basis(x, y, z)
 
 func fire(from: Vector3, dir: Vector3):
-	me.bow.rpc("fire", Transform3D(basis_along(dir), from))
+	me.bow.shot_counter += 1
+	me.bow.rpc("fire", Transform3D(basis_along(dir), from), me.bow.shot_counter)
 
 func swap_level() -> int:
 	return me.skill_tree.arrow_swap_button.level
